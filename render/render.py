@@ -18,6 +18,7 @@ from PIL import Image
 
 from render.scene import (
     SIZE,
+    Altered,
     Bools,
     Bytes,
     Camera,
@@ -38,7 +39,8 @@ STEEPEST = 60.0
 LEAST_SHARE = 0.80
 """A change must show at least this much of the part of it that the reference picture shows."""
 LEAST_AREA = 0.01
-"""A visible change must also cover at least this share of the pack's area in the picture."""
+"""A visible change must also cover at least this share of the pack's area in the picture. For words
+and logos, the boxes around them are counted."""
 PATCHES = 1024
 """The texture is divided into this many patches each way to measure how much of it is seen."""
 
@@ -114,6 +116,33 @@ def _changed_pixels(mesh: Mesh, seen: Look, changed: Bools, finer: int) -> Bools
     hit[label] = changed[_pixels(seen.uv[label], changed.shape)]
     found: Bools = hit.reshape(SIZE, finer, SIZE, finer).any(axis=(1, 3))
     return found
+
+
+def _not_steep(mesh: Mesh, seen: Look, camera: Camera, finer: int) -> Bools:
+    """Pixels that show the pack at under 60 degrees."""
+    middles = (np.arange(SIZE * finer) + 0.5) / finer - SIZE / 2
+    rays = (
+        camera.axes[2] * camera.focal
+        + middles[:, None] * camera.axes[0]
+        + middles[:, None, None] * camera.axes[1]
+    )
+    rays /= np.linalg.norm(rays, axis=-1, keepdims=True)
+    cosine = -np.einsum("ijk,ijk->ij", rays, mesh.normals[seen.face])
+    open_ = seen.mask & (cosine > np.cos(np.radians(STEEPEST)))
+    found: Bools = open_.reshape(SIZE, finer, SIZE, finer).any(axis=(1, 3))
+    return found
+
+
+def _box_mask(altered: Altered) -> Bools | None:
+    """The boxes of a change on the texture. Boxes that overlap count once."""
+    if altered.boxes is None:
+        return None
+    area: Bools = np.zeros(altered.changed.shape, dtype=bool)
+    for box in altered.boxes:
+        box.cover(area)
+    if (altered.changed & ~area).any():
+        raise ValueError("something changed outside the boxes of the change")
+    return area
 
 
 @dataclass(frozen=True)
@@ -289,6 +318,10 @@ class RenderResult:
     changed: Bools
     share: Share | None
     """None without a change."""
+    changed_area: float
+    """What differs and is seen at under 60 degrees, as a share of the pack's area in it."""
+    box_area: float | None
+    """The same for the boxes around changed words or a logo. None for any other change."""
     letter_height: float | None
     """Capitals of the name or of the given letter, in pixels. None if no letter is known. Small
     letters are reported like any others: whether a change counts as clear is decided later."""
@@ -302,17 +335,12 @@ class RenderResult:
         return hashlib.sha256(self.picture).hexdigest()
 
     @property
-    def changed_area(self) -> float:
-        """The visible changed area, as a share of the pack's area in the picture."""
-        return float(self.changed.sum() / self.mask.sum())
-
-    @property
     def visible_enough(self) -> bool:
         """Whether a change is in view well enough to be called clear, whatever its kind."""
         return (
             self.share is not None
             and self.share.of_reference >= LEAST_SHARE
-            and self.changed_area >= LEAST_AREA
+            and (self.changed_area if self.box_area is None else self.box_area) >= LEAST_AREA
         )
 
     def image(self) -> Bytes:
@@ -349,19 +377,27 @@ def render(
     seen = look(drawn.mesh, camera, finer=finer)
     mask: Bools = seen.mask.reshape(SIZE, finer, SIZE, finer).any(axis=(1, 3))
     changed: Bools = np.zeros((SIZE, SIZE), dtype=bool)
-    share = None
+    share, changed_area, box_area = None, 0.0, None
     if altered:
+        boxes = _box_mask(altered)
+        flat = _not_steep(drawn.mesh, seen, camera, finer)
         front = aim(scene.mesh, shot.model_copy(update={"turn": 0.0, "tilt": 0.0}))
         share = changed_share(drawn.mesh, altered.changed, camera, front)
         if altered.mesh is scene.mesh:
             changed = _changed_pixels(drawn.mesh, seen, altered.changed, finer)
         else:
             changed = mask | look(scene.mesh, camera).mask
+        changed_area = float((changed & flat).sum() / mask.sum())
+        if boxes is not None:
+            around = _changed_pixels(drawn.mesh, seen, boxes, finer)
+            box_area = float((around & flat).sum() / mask.sum())
     return RenderResult(
         picture=body.getvalue(),
         mask=mask,
         changed=changed,
         share=share,
+        changed_area=changed_area,
+        box_area=box_area,
         letter_height=letter_height(drawn.mesh, camera, letter) if letter else None,
         seconds=seconds,
         peak_memory=engine.peak_memory(),

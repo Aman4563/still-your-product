@@ -38,9 +38,17 @@ this happens to one product, the carton of twelve Fresca cans.
   the part that the reference picture shows. A colour change goes all the way round, so its whole share
   is about a third at most on a round pack.
 - **Two limits**, fixed on 24 December 2026, before any checker existed. At least 80% of the part
-  that the reference picture shows must be visible. And the visible change must cover at least 1% of
-  the pack's area in the picture. A change that misses the 1% isn't called clear. Both shares are
-  recorded and will be published for every changed picture.
+  that the reference picture shows must be visible. And the change must cover at least 1% of the
+  pack's area in the picture. A change that misses either limit isn't called clear.
+- For words and logos, the 1% counts the visible part of the box around them. A change in several
+  places has a box for each, and their areas are added up. A change of colour or shape has no box: its
+  own visible area counts.
+- We chose the box after measuring the largest name line on the eight invented development packs, seen
+  from the front. Its letters alone cover 0.6% to 2.1% of the pack, and the box around it 1.9% to 4.0%.
+  Counting letters would have ruled out most changes of a word, even in large print. No checker and no
+  score existed then.
+- Both figures, letters and box, are recorded for every changed picture, and so are both shares above.
+  They will be published.
 - When the shape changes, the map covers the whole pack, before and after.
 - The camera is always set by the unchanged pack. A stretched pack comes out taller instead of being
   moved away.

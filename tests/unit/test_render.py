@@ -2,6 +2,7 @@
 
 import io
 import math
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -13,6 +14,7 @@ from render.scene import (
     LIGHTS,
     SIZE,
     Altered,
+    Box,
     Camera,
     Letter,
     Scene,
@@ -183,21 +185,20 @@ def test_same_shot_gives_the_same_bytes() -> None:
 
 
 class Patch:
-    """A black patch on the label, given in parts of its width and height."""
+    """Black patches on the label. Each is a box, of which the patch fills a part of the height."""
 
-    def __init__(self, left: float, top: float, right: float, bottom: float) -> None:
-        self.box = (left, top, right, bottom)
+    def __init__(self, *boxes: tuple[float, float, float, float], filled: float = 1) -> None:
+        self.boxes = tuple(Box(*box) for box in boxes)
+        self.filled = filled
 
     def apply(self, scene: Scene) -> Altered:
         texture = scene.texture.copy()
-        height, width = texture.shape[:2]
-        left, top, right, bottom = self.box
-        mask = np.zeros((height, width), dtype=bool)
-        mask[int(top * height) : int(bottom * height), int(left * width) : int(right * width)] = (
-            True
-        )
+        mask = np.zeros(texture.shape[:2], dtype=bool)
+        for box in self.boxes:
+            bottom = box.top + (box.bottom - box.top) * self.filled
+            Box(box.left, box.top, box.right, bottom).cover(mask)
         texture[mask] = 0
-        return Altered(texture=texture, mesh=scene.mesh, changed=mask)
+        return Altered(texture=texture, mesh=scene.mesh, changed=mask, boxes=self.boxes)
 
 
 class Stretch:
@@ -211,6 +212,7 @@ class Stretch:
             texture=scene.texture,
             mesh=mesh,
             changed=np.ones(shape, dtype=bool),
+            boxes=None,
         )
 
 
@@ -218,11 +220,11 @@ def test_the_map_covers_what_differs_and_nothing_else() -> None:
     spot = shot(JAR, turn=10, tilt=8)
     scene = load_scene(JAR)
     camera = aim(scene.mesh, spot)
-    altered = Patch(0.46, 0.4, 0.54, 0.6).apply(scene)
+    altered = Patch((0.46, 0.4, 0.54, 0.6)).apply(scene)
     before = FlatEngine().draw(scene, camera, spot).astype(int)
     after = FlatEngine().draw(scene.with_change(altered), camera, spot).astype(int)
     differs = np.abs(before - after).max(axis=2) > 40
-    result = render(JAR, spot, Patch(0.46, 0.4, 0.54, 0.6), engine=FlatEngine())
+    result = render(JAR, spot, Patch((0.46, 0.4, 0.54, 0.6)), engine=FlatEngine())
     assert differs.sum() > 1000
     assert (differs & ~result.changed).sum() <= 0.01 * differs.sum()
     assert result.changed.sum() <= 1.15 * differs.sum() + 400
@@ -236,28 +238,57 @@ def test_no_change_gives_an_empty_map() -> None:
     assert result.mask.any()
 
 
-def test_a_sliver_is_not_visible_enough() -> None:
-    """All of a small mark may be in view and still be too little of the pack to count."""
-    small = render(JAR, reference_shot(JAR), Patch(0.49, 0.45, 0.51, 0.52), engine=FlatEngine())
-    large = render(JAR, reference_shot(JAR), Patch(0.42, 0.4, 0.58, 0.6), engine=FlatEngine())
-    assert small.share is not None and small.share.of_reference > 0.95
-    assert 0 < small.changed_area < LEAST_AREA
-    assert not small.visible_enough
-    assert large.changed_area > LEAST_AREA
-    assert large.visible_enough
+def test_the_box_counts_for_words_and_logos() -> None:
+    """Thin letters change few pixels. The box around them says how large the word is."""
+    box = (0.42, 0.4, 0.58, 0.6)
+    thin = render(JAR, reference_shot(JAR), Patch(box, filled=0.1), engine=FlatEngine())
+    full = render(JAR, reference_shot(JAR), Patch(box), engine=FlatEngine())
+    assert thin.box_area == full.box_area
+    assert full.box_area == pytest.approx(full.changed_area, rel=0.01)
+    assert thin.changed_area < LEAST_AREA < full.changed_area
+    assert thin.visible_enough
+
+
+def test_small_spots_far_apart_are_added_up_and_stay_small() -> None:
+    one, two = (0.42, 0.2, 0.43, 0.26), (0.57, 0.8, 0.58, 0.86)
+    each = [render(JAR, reference_shot(JAR), Patch(b), engine=FlatEngine()) for b in (one, two)]
+    both = render(JAR, reference_shot(JAR), Patch(one, two), engine=FlatEngine())
+    assert both.box_area == pytest.approx(sum(r.box_area or 0 for r in each), rel=0.01)
+    assert both.box_area is not None and both.box_area < LEAST_AREA
+    assert both.share is not None and both.share.of_reference > 0.95
+    assert not both.visible_enough
+
+
+def test_a_box_must_hold_the_whole_change() -> None:
+    altered = Patch((0.4, 0.4, 0.6, 0.6)).apply(load_scene(JAR))
+    wrong = replace(altered, boxes=(Box(0.4, 0.4, 0.5, 0.6),))
+
+    class Wrong:
+        def apply(self, scene: Scene) -> Altered:
+            return wrong
+
+    with pytest.raises(ValueError, match="outside"):
+        render(JAR, reference_shot(JAR), Wrong(), engine=FlatEngine())
+
+
+def test_shape_counts_as_it_is() -> None:
+    taller = render(BOX, reference_shot(BOX), Stretch(0.08), engine=FlatEngine())
+    assert taller.box_area is None
+    assert taller.changed_area > 0.9
+    assert taller.visible_enough
 
 
 def test_a_change_that_turns_out_of_sight_is_not_visible_enough() -> None:
-    patch = Patch(0.59, 0.1, 0.65, 0.9)
+    patch = Patch((0.59, 0.1, 0.65, 0.9))
     assert render(JAR, shot(JAR, turn=20), patch, engine=FlatEngine()).visible_enough
-    away = render(JAR, shot(JAR, turn=-25), patch, engine=FlatEngine())
-    assert away.changed_area > LEAST_AREA
+    away = render(JAR, shot(JAR, turn=-15), patch, engine=FlatEngine())
+    assert away.box_area is not None and away.box_area > LEAST_AREA
     assert away.share is not None and away.share.of_reference < LEAST_SHARE
     assert not away.visible_enough
 
 
 def test_a_change_on_the_back_is_not_visible() -> None:
-    result = render(JAR, reference_shot(JAR), Patch(0, 0.2, 0.08, 0.8), engine=FlatEngine())
+    result = render(JAR, reference_shot(JAR), Patch((0, 0.2, 0.08, 0.8)), engine=FlatEngine())
     assert result.share is not None
     assert result.share.whole == 0
     assert not result.changed.any()
@@ -266,7 +297,7 @@ def test_a_change_on_the_back_is_not_visible() -> None:
 def test_a_change_on_the_front_is_visible_until_it_turns_past_sixty_degrees() -> None:
     """On a round pack 0.1 of the way round is 36 degrees."""
     scene = load_scene(JAR)
-    patch = Patch(0.59, 0.3, 0.61, 0.7).apply(scene)
+    patch = Patch((0.59, 0.3, 0.61, 0.7)).apply(scene)
     shares = [
         changed_share(scene.mesh, patch.changed, aim(scene.mesh, shot(JAR, turn=turn))).whole
         for turn in (30, 0, -15, -30)

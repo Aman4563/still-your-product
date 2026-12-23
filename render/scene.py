@@ -164,11 +164,32 @@ class Scene:
 
 
 @dataclass(frozen=True)
+class Box:
+    """An area of the texture, in parts of its width and height."""
+
+    left: float
+    top: float
+    right: float
+    bottom: float
+
+    def cover(self, area: Bools) -> None:
+        """Mark this box in an area as large as the texture."""
+        height, width = area.shape
+        area[
+            math.floor(self.top * height) : math.ceil(self.bottom * height),
+            math.floor(self.left * width) : math.ceil(self.right * width),
+        ] = True
+
+
+@dataclass(frozen=True)
 class Altered:
     texture: Bytes
     mesh: Mesh
     changed: Bools
     """Where the texture differs. All of it, when the shape changed."""
+    boxes: tuple[Box, ...] | None
+    """Around the changed words or logo, one for each separate place. None for a change of colour or
+    shape, which counts as it is."""
 
 
 class Change(Protocol):
