@@ -42,7 +42,9 @@ class Product(Model):
     """For a scanned product, the item's name in the dataset."""
     origin: Literal["invented", "scanned"]
     brand: Text
-    """The house brand, read from the pack. Lines of one house count as one brand."""
+    """The house brand, read from the pack. Lines of one house count as one brand.
+
+    Packs of one brand aren't independent: group by this field when working out uncertainty."""
     shape: Shape
     part: Part
     source: Source
@@ -55,6 +57,8 @@ class Exclusion(Model):
     reason: Literal[
         "person", "medicine", "intimate", "no_label", "unreadable", "duplicate", "shape", "spare"
     ]
+    note: Text | None = None
+    """What was in doubt, when the reason isn't certain."""
 
 
 def read_lock(root: Path = ROOT) -> dict[str, tuple[str, int]]:

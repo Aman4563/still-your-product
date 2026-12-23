@@ -8,8 +8,8 @@ Picture tools can move a product into a new scene and quietly change it on the w
 
 ## What is here so far
 
-- `products/products.json`: 48 scanned products, 16 for development and 32 for the final test. No brand is in both parts.
-- `products/exclusions.json`: the 291 other items that were looked at, each with the reason it was left out.
+- `products/products.json`: 42 scanned products, 14 for development and 28 for the final test. No brand is in both parts.
+- `products/exclusions.json`: the 297 other items that were looked at, each with the reason it was left out.
 - `sources.lock`: the size and SHA-256 of every download and of both lists.
 - [Data terms](docs/DATA_TERMS.md) and [credits](docs/CREDITS.md), including the limits of this choice.
 

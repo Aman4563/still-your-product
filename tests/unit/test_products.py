@@ -44,8 +44,8 @@ def write(root: Path, data: Any) -> None:
 
 def test_counts() -> None:
     scanned = [p for p in load_products() if p.origin == "scanned"]
-    assert len(scanned) == 48
-    assert Counter(p.part for p in scanned) == {"dev": 16, "test": 32}
+    assert len(scanned) == 42
+    assert Counter(p.part for p in scanned) == {"dev": 14, "test": 28}
     assert [p for p in load_products("dev") if p.part != "dev"] == []
     assert len(load_products("dev")) + len(load_products("test")) == len(load_products())
 
@@ -59,7 +59,7 @@ def test_brands() -> None:
 
 def test_the_locked_split_is_the_one_the_seed_gives() -> None:
     products = [p for p in load_products() if p.origin == "scanned"]
-    assert assign_parts([(p.brand, p.shape) for p in products], 16) == {
+    assert assign_parts([(p.brand, p.shape) for p in products], 14) == {
         p.brand: p.part for p in products
     }
 
@@ -74,7 +74,7 @@ def test_every_listed_item_is_chosen_or_left_out_once() -> None:
 
 def test_unchanged_copy_loads(copy: Path) -> None:
     write(copy, read(copy))
-    assert len(load_products(root=copy)) == 48
+    assert len(load_products(root=copy)) == 42
 
 
 @pytest.mark.parametrize("field", ["licence", "credit", "sha256", "bytes", "link", "read_on"])
@@ -137,6 +137,13 @@ def test_fifth_product_of_a_brand_fails(copy: Path) -> None:
     write(copy, data)
     with pytest.raises(ValueError, match="more than 4"):
         load_products(root=copy)
+
+
+def test_a_doubtful_exclusion_says_so() -> None:
+    notes = {e.id: e.note for e in load_exclusions() if e.note}
+    assert notes["Hasbro_Trivial_Pursuit_Family_Edition_Game"] == (
+        "possible, too blurred to rule out"
+    )
 
 
 def test_repeated_id_fails(copy: Path) -> None:

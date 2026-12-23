@@ -154,7 +154,7 @@
     "origin": "scanned",
     "brand": "Epson",
     "shape": "box",
-    "part": "test",
+    "part": "dev",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Epson_LabelWorks_LC5WBN9_Tape_reel_labels_071_x_295_Roll_Black_on_White/1/Epson_LabelWorks_LC5WBN9_Tape_reel_labels_071_x_295_Roll_Black_on_White.zip",
       "licence": "CC BY 4.0",
@@ -169,7 +169,7 @@
     "origin": "scanned",
     "brand": "Epson",
     "shape": "box",
-    "part": "test",
+    "part": "dev",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Epson_T5803_Ink_Cartridge_Magenta_1pack/1/Epson_T5803_Ink_Cartridge_Magenta_1pack.zip",
       "licence": "CC BY 4.0",
@@ -184,7 +184,7 @@
     "origin": "scanned",
     "brand": "Epson",
     "shape": "box",
-    "part": "test",
+    "part": "dev",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Epson_UltraChrome_T0548_Ink_Cartridge_Matte_Black_1pack/1/Epson_UltraChrome_T0548_Ink_Cartridge_Matte_Black_1pack.zip",
       "licence": "CC BY 4.0",
@@ -207,21 +207,6 @@
       "sha256": "e1ef75d36bae12b1abfd4a6ea9f51dfb08241a07257f96a05978efcbcb3392e0",
       "bytes": 14380589,
       "read_on": "2026-12-23"
-    }
-  },
-  {
-    "id": "Hasbro_Trivial_Pursuit_Family_Edition_Game",
-    "origin": "scanned",
-    "brand": "Hasbro",
-    "shape": "box",
-    "part": "test",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Hasbro_Trivial_Pursuit_Family_Edition_Game/1/Hasbro_Trivial_Pursuit_Family_Edition_Game.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Hasbro Trivial Pursuit Family Edition Game\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "732e9d1d570f73b96c83861ec993e3e1b6974b03c386a055219d3b5cd32ba3e8",
-      "bytes": 12567970,
-      "read_on": "2026-12-24"
     }
   },
   {
@@ -345,21 +330,6 @@
     }
   },
   {
-    "id": "Office_Depot_Canon_CLI_8Y_Ink_Cartridge_Yellow_0623B002",
-    "origin": "scanned",
-    "brand": "Office Depot",
-    "shape": "box",
-    "part": "dev",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Office_Depot_Canon_CLI_8Y_Ink_Cartridge_Yellow_0623B002/1/Office_Depot_Canon_CLI_8Y_Ink_Cartridge_Yellow_0623B002.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Office Depot Canon CLI 8Y Ink Cartridge, Yellow (0623B002)\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "96ed2b3856755c2c46eccc131e101ecdcb0f25c35dd4007750a7072e6ce63abc",
-      "bytes": 8342955,
-      "read_on": "2026-12-24"
-    }
-  },
-  {
     "id": "Office_Depot_Dell_Series_5_Remanufactured_Ink_Cartridge_Black",
     "origin": "scanned",
     "brand": "Office Depot",
@@ -372,66 +342,6 @@
       "sha256": "16826c94fe6324d58a911a3055d56ec87d4f9d0827b86f6ab602f270b2002de0",
       "bytes": 7904811,
       "read_on": "2026-12-24"
-    }
-  },
-  {
-    "id": "Office_Depot_HP_61Tricolor_Ink_Cartridge",
-    "origin": "scanned",
-    "brand": "Office Depot",
-    "shape": "box",
-    "part": "dev",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Office_Depot_HP_61Tricolor_Ink_Cartridge/1/Office_Depot_HP_61Tricolor_Ink_Cartridge.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Office Depot HP 61Tricolor Ink Cartridge\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "ee9b6b4393643b94f80ddd22ff8f2d0a4da37933b65bc07a31041383e1d4162a",
-      "bytes": 8401370,
-      "read_on": "2026-12-24"
-    }
-  },
-  {
-    "id": "Office_Depot_HP_950XL_Ink_Cartridge_Black_CN045AN",
-    "origin": "scanned",
-    "brand": "Office Depot",
-    "shape": "box",
-    "part": "dev",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Office_Depot_HP_950XL_Ink_Cartridge_Black_CN045AN/1/Office_Depot_HP_950XL_Ink_Cartridge_Black_CN045AN.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Office Depot HP 950XL Ink Cartridge, Black (CN045AN)\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "b0a67a8b2014d79ffefe4452fcd5cd101725d27eafa24c7fffec9d48b65ef61d",
-      "bytes": 6473975,
-      "read_on": "2026-12-23"
-    }
-  },
-  {
-    "id": "Pepsi_Cola_Caffeine_Free_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt",
-    "origin": "scanned",
-    "brand": "Pepsi",
-    "shape": "box",
-    "part": "test",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Pepsi_Cola_Caffeine_Free_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt/1/Pepsi_Cola_Caffeine_Free_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Pepsi Cola, Caffeine Free - 12 - 12 fl oz (355 ml) cans [144 fl oz (4.26 lt)]\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "171dc687ee488a0ed4d9e397a547ad8060e1ef5e70629424d42507b5be06c90a",
-      "bytes": 9911526,
-      "read_on": "2026-12-23"
-    }
-  },
-  {
-    "id": "Pepsi_Cola_Wild_Cherry_Diet_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt",
-    "origin": "scanned",
-    "brand": "Pepsi",
-    "shape": "box",
-    "part": "test",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Pepsi_Cola_Wild_Cherry_Diet_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt/1/Pepsi_Cola_Wild_Cherry_Diet_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Pepsi Cola, Wild Cherry, Diet - 12 - 12 fl oz (355 ml) cans [144 fl oz (4.26 lt)]\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "d0c6a1a8162d19f13205373f3b1db41c80b65649f71a2ff5bd23fab8dd624b8a",
-      "bytes": 13061996,
-      "read_on": "2026-12-23"
     }
   },
   {
@@ -634,7 +544,7 @@
     "origin": "scanned",
     "brand": "Van's",
     "shape": "box",
-    "part": "dev",
+    "part": "test",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Vans_Cereal_Honey_Nut_Crunch_11_oz_box/1/Vans_Cereal_Honey_Nut_Crunch_11_oz_box.zip",
       "licence": "CC BY 4.0",
@@ -649,7 +559,7 @@
     "origin": "scanned",
     "brand": "Van's",
     "shape": "box",
-    "part": "dev",
+    "part": "test",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/1/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE.zip",
       "licence": "CC BY 4.0",
