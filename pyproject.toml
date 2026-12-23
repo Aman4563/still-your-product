@@ -8,7 +8,10 @@ license-files = ["LICENSE"]
 authors = [{ name = "Aman Yadav" }]
 requires-python = ">=3.12"
 dependencies = [
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
     "pydantic>=2.14.4",
+    "resvg-py>=0.5.0",
 ]
 
 [project.urls]
@@ -23,7 +26,9 @@ packages = ["src/stillyourproduct"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--strict-markers"
+pythonpath = ["."]
+addopts = "--strict-markers -m 'not blender'"
+markers = ["blender: draws with Blender, which must be installed. Run with -m blender."]
 
 [tool.ruff]
 target-version = "py312"
@@ -43,6 +48,7 @@ plugins = ["pydantic.mypy"]
 
 [dependency-groups]
 dev = [
+    "fonttools>=4.69.1",
     "mypy>=2.5.0",
     "pytest>=9.0.2",
     "ruff>=0.17.8",

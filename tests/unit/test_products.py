@@ -74,7 +74,7 @@ def test_every_listed_item_is_chosen_or_left_out_once() -> None:
 
 def test_unchanged_copy_loads(copy: Path) -> None:
     write(copy, read(copy))
-    assert len(load_products(root=copy)) == 42
+    assert len(load_products(root=copy)) == 42 + 24
 
 
 @pytest.mark.parametrize("field", ["licence", "credit", "sha256", "bytes", "link", "read_on"])
@@ -108,6 +108,13 @@ def test_source_that_differs_from_the_lock_fails(copy: Path) -> None:
     data[0]["source"]["sha256"] = "0" * 64
     write(copy, data)
     with pytest.raises(ValueError, match="lock"):
+        load_products(root=copy)
+
+
+def test_changed_label_fails(copy: Path) -> None:
+    label = next((copy / "products/invented").glob("*.svg"))
+    label.write_text(label.read_text(encoding="utf-8") + " ", encoding="utf-8")
+    with pytest.raises(ValueError, match="changed"):
         load_products(root=copy)
 
 

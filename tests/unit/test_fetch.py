@@ -87,5 +87,16 @@ def test_download_names_itself_honestly(monkeypatch: pytest.MonkeyPatch) -> None
         return io.BytesIO(b"body")
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    assert fetch.download(source(b"body")) == b"body"
+    assert fetch.download("https://example.com/a.zip", 4) == b"body"
     assert sent == ["research-script/1.0"]
+
+
+def test_changed_backdrop_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    link = fetch.ASSET_SITE + "a/wood.jpg"
+    good = hashlib.sha256(b"good").hexdigest()
+    monkeypatch.setattr(fetch, "read_lock", lambda: {link: (good, 4), "b.json": (good, 4)})
+    (tmp_path / "wood.jpg").write_bytes(b"good")
+    fetch.fetch_assets(tmp_path)
+    (tmp_path / "wood.jpg").write_bytes(b"evil")
+    with pytest.raises(ValueError, match="changed"):
+        fetch.fetch_assets(tmp_path)

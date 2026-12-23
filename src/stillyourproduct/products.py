@@ -28,13 +28,14 @@ class Model(BaseModel):
 class Source(Model):
     """Where a file came from, under what terms, and what it must be byte for byte."""
 
-    link: str = Field(pattern=r"^https://")
+    link: str = Field(pattern=r"^(https://|products/invented/)")
+    """A web address, or the path of the label in this repository for an invented product."""
     licence: Text
     credit: Text
     sha256: Sha256
     bytes: int = Field(gt=0)
     read_on: date
-    """When the item's page and terms were read."""
+    """When the item's page and terms were read. For an invented product, the day it was drawn."""
 
 
 class Product(Model):
@@ -95,6 +96,8 @@ def load_products(part: Part | None = None, *, root: Path = ROOT) -> list[Produc
             raise ValueError(f"{product.id} was left out")
         if locked.get(product.source.link) != (product.source.sha256, product.source.bytes):
             raise ValueError(f"the source of {product.id} differs from the lock file")
+        if product.origin == "invented":
+            _read_locked(root, product.source.link)
     if len({product.id for product in products}) != len(products):
         raise ValueError("a product is listed twice")
     for brand, count in Counter(product.brand for product in products).items():

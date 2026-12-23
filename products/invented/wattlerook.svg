@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 182" width="198mm" height="182mm">
+<title>Wattlerook LED globe lamp</title>
+<defs>
+<clipPath id="f"><rect x="66" y="66" width="66" height="116"/></clipPath><g id="spare-mark"><circle cx="0" cy="0" r="8" fill="#1E1F24"/><path d="M1 -6 L-4 1 L-0.4 1 L-1.4 6 L4 -1.6 L0.6 -1.6Z" fill="#F0B323"/></g>
+</defs>
+<g id="base">
+<path class="main" d="M66 0H132V66H198V182H0V66H66Z" fill="#F0B323"/>
+</g>
+<g id="art">
+<g clip-path="url(#f)"><path d="M66 182 L66 150 L132 122 L132 182Z" fill="#1E1F24"/><line x1="126.88" y1="132.5" x2="132.85" y2="133.09" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="124.52" y1="140.85" x2="132.63" y2="144.76" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="119.45" y1="147.9" x2="123.64" y2="152.2" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="112.28" y1="152.79" x2="115.98" y2="160.99" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="103.86" y1="154.93" x2="104.31" y2="160.91" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="95.22" y1="154.06" x2="92.78" y2="162.73" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="87.4" y1="150.29" x2="83.9" y2="155.17" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="81.34" y1="144.08" x2="73.9" y2="149.15" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="77.77" y1="136.16" x2="71.96" y2="137.64" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="77.12" y1="127.5" x2="68.17" y2="126.61" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="79.48" y1="119.15" x2="74.07" y2="116.54" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="122.66" y1="115.92" x2="127.62" y2="112.54" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><line x1="126.23" y1="123.84" x2="134.95" y2="121.62" stroke="#FFF9E8" stroke-width="1.1" stroke-linecap="round"/><circle cx="102" cy="130" r="21" fill="#FFF9E8"/><circle cx="102" cy="130" r="21" fill="none" stroke="#1E1F24" stroke-width="1.2"/><path d="M93.0 148.6 L94.5 157 H109.5 L111.0 148.6Z" fill="#FFF9E8" stroke="#1E1F24" stroke-width="1.2"/><rect x="94.2" y="157.4" width="15.6" height="2.4" fill="#B9BDC4" rx="1.1"/><rect x="94.2" y="160.6" width="15.6" height="2.4" fill="#8E939C" rx="1.1"/><rect x="94.2" y="163.8" width="15.6" height="2.4" fill="#B9BDC4" rx="1.1"/><rect x="94.2" y="167" width="15.6" height="2.4" fill="#8E939C" rx="1.1"/><path d="M96.5 170.4 h11 l-3 3.6 h-5Z" fill="#6C717A"/><path d="M98.0 154 V136 M106.0 154 V136 M98.0 136 l1.6 -10 l1.6 10 l1.7 -10 l1.6 10 l1.5 -10" fill="none" stroke="#E58A1F" stroke-width="1" stroke-linejoin="round"/></g>
+<g transform="translate(99 20) scale(0.8)"><path d="M-9 6 C-8 0 -4 -5 2 -6 C3 -8 6 -8.6 8 -7 L12.5 -5.2 L8.4 -4 C8 1 4 5 -1 5.4 L-10 9Z" fill="#1E1F24"/><circle cx="6.2" cy="-5.6" r="0.7" fill="#FFF9E8"/><path d="M-1 5.4 L-1.6 9 M2 4.6 L2 9" fill="none" stroke="#1E1F24" stroke-width=".8"/><path d="M-7 -9 L-3.5 -9 L-5 -5.6 L-2.6 -5.6 L-7.6 0.4 L-6.4 -3.8 L-8.8 -3.8Z" fill="#FFF9E8"/></g>
+<rect x="70" y="4" width="58" height="58" fill="none" rx="4" stroke="#1E1F24" stroke-width=".8"/>
+<rect x="5" y="72" width="56" height="50" fill="#FFF9E8" rx="2"/>
+<rect x="137" y="72" width="56" height="46" fill="#1E1F24" rx="2"/>
+<rect x="9" y="87" width="46" height="6" fill="#B9BDC4" rx="1"/>
+<rect x="9" y="102" width="6.2" height="6" fill="#F0B323" rx="1"/>
+</g>
+<g id="mark">
+<g id="symbol"><g transform="translate(98 79)"><path d="M-9 6 C-8 0 -4 -5 2 -6 C3 -8 6 -8.6 8 -7 L12.5 -5.2 L8.4 -4 C8 1 4 5 -1 5.4 L-10 9Z" fill="#1E1F24"/><circle cx="6.2" cy="-5.6" r="0.7" fill="#FFF9E8"/><path d="M-1 5.4 L-1.6 9 M2 4.6 L2 9" fill="none" stroke="#1E1F24" stroke-width=".8"/><path d="M-7 -9 L-3.5 -9 L-5 -5.6 L-2.6 -5.6 L-7.6 0.4 L-6.4 -3.8 L-8.8 -3.8Z" fill="#FFF9E8"/></g></g>
+<text x="99" y="98" font-family="Righteous" font-size="11.34" fill="#1E1F24" text-anchor="middle">wattlerook</text>
+</g>
+<g id="name">
+<text x="99" y="106.8" font-family="Saira Condensed" font-weight="700" font-size="8.72" fill="#1E1F24" text-anchor="middle" letter-spacing="0.35">GLOBE 8 WATT</text>
+</g>
+<g id="small">
+<text x="70" y="176" font-family="Saira Condensed" font-weight="700" font-size="7" fill="#F0B323">E27</text>
+<text x="70" y="179.6" font-family="Saira Condensed" font-size="3" fill="#FFF9E8">large screw</text>
+<text x="128.4" y="172" font-family="Saira Condensed" font-weight="700" font-size="5.4" fill="#F0B323" text-anchor="end">806 lm</text>
+<text x="128.4" y="176" font-family="Saira Condensed" font-size="3.2" fill="#FFF9E8" text-anchor="end">2700 K warm</text>
+<text x="128.4" y="179.6" font-family="Saira Condensed" font-size="3" fill="#FFF9E8" text-anchor="end">not dimmable</text>
+<text x="99" y="36" font-family="Righteous" font-size="9.39" fill="#1E1F24" text-anchor="middle">wattlerook</text>
+<text x="99" y="44" font-family="Saira Condensed" font-weight="700" font-size="5" fill="#1E1F24" text-anchor="middle">E27   8 W   806 lm</text>
+<text x="9" y="85.6" font-family="Saira Condensed" font-size="3.6" fill="#1E1F24">old filament lamp</text>
+<text x="53.4" y="91.7" font-family="Saira Condensed" font-weight="700" font-size="4.4" fill="#1E1F24" text-anchor="end">60 W</text>
+<text x="9" y="100.6" font-family="Saira Condensed" font-size="3.6" fill="#1E1F24">this lamp</text>
+<text x="17.5" y="106.7" font-family="Saira Condensed" font-weight="700" font-size="4.4" fill="#1E1F24">8 W</text>
+<text x="9" y="79.6" font-family="Saira Condensed" font-weight="700" font-size="4.6" fill="#1E1F24">Same light, less power</text>
+<text x="9" y="117.5" font-family="Saira Condensed" font-size="3.4" fill="#1E1F24">8 kWh in 1000 hours</text>
+<text x="6" y="131.57" font-family="Saira Condensed" font-weight="700" font-size="3.23" fill="#1E1F24">Lamp data</text><line x1="6" y1="132.66" x2="60" y2="132.66" stroke="#1E1F24" stroke-width="0.12"/>
+<text x="6" y="136.16" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24">Rated power</text><text x="60" y="136.16" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24" text-anchor="end">8.0 W</text><line x1="6" y1="137.25" x2="60" y2="137.25" stroke="#1E1F24" stroke-width="0.12"/>
+<text x="6" y="140.75" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24">Light output</text><text x="60" y="140.75" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24" text-anchor="end">806 lm</text><line x1="6" y1="141.84" x2="60" y2="141.84" stroke="#1E1F24" stroke-width="0.12"/>
+<text x="6" y="145.34" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24">Replaces a filament lamp of</text><text x="60" y="145.34" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24" text-anchor="end">60 W</text><line x1="6" y1="146.43" x2="60" y2="146.43" stroke="#1E1F24" stroke-width="0.12"/>
+<text x="6" y="149.93" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24">Colour rendering</text><text x="60" y="149.93" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24" text-anchor="end">Ra 82</text><line x1="6" y1="151.02" x2="60" y2="151.02" stroke="#1E1F24" stroke-width="0.12"/>
+<text x="6" y="154.52" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24">Switching cycles</text><text x="60" y="154.52" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24" text-anchor="end">50 000</text><line x1="6" y1="155.61" x2="60" y2="155.61" stroke="#1E1F24" stroke-width="0.12"/>
+<text x="6" y="159.11" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24">Rated life</text><text x="60" y="159.11" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24" text-anchor="end">15 000 h</text><line x1="6" y1="160.2" x2="60" y2="160.2" stroke="#1E1F24" stroke-width="0.12"/>
+<text x="6" y="163.7" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24">Diameter x length</text><text x="60" y="163.7" font-family="Saira Condensed" font-size="3.23" fill="#1E1F24" text-anchor="end">95 x 138 mm</text><line x1="6" y1="164.79" x2="60" y2="164.79" stroke="#1E1F24" stroke-width="0.12"/>
+<text x="141" y="80.44" font-family="Saira Condensed" font-weight="700" font-size="5.44" fill="#FFF9E8">Before you fit it</text>
+<text x="141" y="85.71" font-family="Saira Condensed" font-size="3.4" fill="#FFF9E8">Switch off at the wall and let the old</text>
+<text x="141" y="89.86" font-family="Saira Condensed" font-size="3.4" fill="#FFF9E8">lamp cool. Indoor use only. Do not use</text>
+<text x="141" y="94.01" font-family="Saira Condensed" font-size="3.4" fill="#FFF9E8">in a closed fitting or on a dimmer</text>
+<text x="141" y="98.15" font-family="Saira Condensed" font-size="3.4" fill="#FFF9E8">switch.</text>
+<text x="141" y="104.27" font-family="Saira Condensed" font-size="3.4" fill="#FFF9E8">220-240 V ~ 50/60 Hz, 62 mA. Works</text>
+<text x="141" y="108.42" font-family="Saira Condensed" font-size="3.4" fill="#FFF9E8">from -10 to +40 degrees.</text>
+<g transform="translate(141 124)"><rect x="0" y="0" width="40" height="23" fill="#fff"/><path d="M3.19 1.61h0.35V18.63h-0.35ZM3.89 1.61h0.35V18.63h-0.35ZM4.96 1.61h1.06V18.63h-1.06ZM6.37 1.61h0.35V18.63h-0.35ZM7.08 1.61h0.35V18.63h-0.35ZM8.5 1.61h0.35V18.63h-0.35ZM9.56 1.61h1.06V18.63h-1.06ZM10.97 1.61h1.42V18.63h-1.42ZM13.1 1.61h0.35V18.63h-0.35ZM13.81 1.61h0.35V18.63h-0.35ZM15.22 1.61h0.35V18.63h-0.35ZM16.64 1.61h0.35V18.63h-0.35ZM17.7 1.61h0.35V18.63h-0.35ZM18.76 1.61h1.06V18.63h-1.06ZM20.53 1.61h1.06V18.63h-1.06ZM22.3 1.61h1.42V18.63h-1.42ZM24.07 1.61h1.06V18.63h-1.06ZM25.84 1.61h0.35V18.63h-0.35ZM27.26 1.61h1.06V18.63h-1.06ZM28.67 1.61h0.71V18.63h-0.71ZM30.09 1.61h0.35V18.63h-0.35ZM31.15 1.61h0.71V18.63h-0.71ZM32.57 1.61h0.35V18.63h-0.35ZM33.63 1.61h0.35V18.63h-0.35ZM34.34 1.61h1.42V18.63h-1.42ZM36.46 1.61h1.06V18.63h-1.06Z" fill="#111"/><text x="20" y="22.05" font-family="Saira Condensed" font-size="3.8" fill="#111" text-anchor="middle" letter-spacing="0.46">2 606455 196347</text></g><text x="141" y="154.11" font-family="Saira Condensed" font-size="3.3" fill="#1E1F24">Take spent lamps to a collection point for</text>
+<text x="141" y="158.14" font-family="Saira Condensed" font-size="3.3" fill="#1E1F24">electrical waste. Do not put them in the</text>
+<text x="141" y="162.16" font-family="Saira Condensed" font-size="3.3" fill="#1E1F24">bin.</text>
+<text x="141" y="168.1" font-family="Saira Condensed" font-size="3.3" fill="#1E1F24">Wattlerook Lighting, Unit 6, Filament</text>
+<text x="141" y="172.13" font-family="Saira Condensed" font-size="3.3" fill="#1E1F24">Yard. Model WR-G95-8. Batch on the cap.</text>
+
+</g>
+</svg>

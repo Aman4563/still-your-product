@@ -45,5 +45,5 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy --strict src scripts
+      - run: uv run mypy --strict src scripts render
       - run: uv run pytest

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 195" width="260mm" height="195mm">
+<title>Tarrowmere evening black tea</title>
+<defs>
+<g id="spare-mark"><circle cx="0" cy="0" r="11" fill="#F6EEDC" stroke="#D9B46A" stroke-width=".9"/><g transform="translate(-6 5) rotate(-55)"><path d="M0 0 C3.5 -4 10.5 -3.2 14 0 C10.5 3.2 3.5 4 0 0Z" fill="#2E5E4B"/><line x1="1.12" y1="0" x2="12.32" y2="0" stroke="#F6EEDC" stroke-width="0.28"/></g><g transform="translate(-1 6) rotate(-10)"><path d="M0 0 C2.5 -3 7.5 -2.4 10 0 C7.5 2.4 2.5 3 0 0Z" fill="#A6402F"/><line x1="0.8" y1="0" x2="8.8" y2="0" stroke="#F6EEDC" stroke-width="0.21"/></g></g>
+</defs>
+<g id="base">
+<path class="main" d="M70 0H190V70H260V195H0V70H70Z" fill="#2E5E4B"/>
+</g>
+<g id="art">
+<rect x="74" y="74" width="112" height="117" fill="none" rx="3" stroke="#D9B46A" stroke-width="0.9"/>
+<rect x="76" y="76" width="108" height="113" fill="none" rx="3" stroke="#D9B46A" stroke-width="0.3"/>
+<g transform="translate(76 76)"><path d="M1.5 16 C2 8 8 2 16 1.5 M1.5 10 C6 11 11 6 10 1.5" fill="none" stroke="#D9B46A" stroke-width=".5"/><circle cx="4.5" cy="4.5" r="1.4" fill="#D9B46A"/><g transform="translate(5.6 5.6) rotate(45)"><path d="M0 0 C2 -1.5 6 -1.2 8 0 C6 1.2 2 1.5 0 0Z" fill="#D9B46A"/></g></g>
+<g transform="translate(184 76) rotate(90)"><path d="M1.5 16 C2 8 8 2 16 1.5 M1.5 10 C6 11 11 6 10 1.5" fill="none" stroke="#D9B46A" stroke-width=".5"/><circle cx="4.5" cy="4.5" r="1.4" fill="#D9B46A"/><g transform="translate(5.6 5.6) rotate(45)"><path d="M0 0 C2 -1.5 6 -1.2 8 0 C6 1.2 2 1.5 0 0Z" fill="#D9B46A"/></g></g>
+<g transform="translate(184 189) rotate(180)"><path d="M1.5 16 C2 8 8 2 16 1.5 M1.5 10 C6 11 11 6 10 1.5" fill="none" stroke="#D9B46A" stroke-width=".5"/><circle cx="4.5" cy="4.5" r="1.4" fill="#D9B46A"/><g transform="translate(5.6 5.6) rotate(45)"><path d="M0 0 C2 -1.5 6 -1.2 8 0 C6 1.2 2 1.5 0 0Z" fill="#D9B46A"/></g></g>
+<g transform="translate(76 189) rotate(270)"><path d="M1.5 16 C2 8 8 2 16 1.5 M1.5 10 C6 11 11 6 10 1.5" fill="none" stroke="#D9B46A" stroke-width=".5"/><circle cx="4.5" cy="4.5" r="1.4" fill="#D9B46A"/><g transform="translate(5.6 5.6) rotate(45)"><path d="M0 0 C2 -1.5 6 -1.2 8 0 C6 1.2 2 1.5 0 0Z" fill="#D9B46A"/></g></g>
+<path d="M84.0 104 h92 c0 5 4 7 7 7 v43 c-3 0 -7 2 -7 7 h-92 c0 -5 -4 -7 -7 -7 v-43 c3 0 7 -2 7 -7Z" fill="#F6EEDC" stroke="#D9B46A" stroke-width="1"/>
+<g transform="translate(116.0 178) scale(-0.95 .95)"><path d="M0 0 C10 -3 20 -2 30 -8" fill="none" stroke="#D9B46A" stroke-width=".6"/><g transform="translate(6 -1.6) rotate(-58)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(6 -1.6) rotate(38)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(12 -2.4) rotate(-58)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(12 -2.4) rotate(38)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(18 -3.4) rotate(-58)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(18 -3.4) rotate(38)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(24 -5.6) rotate(-58)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(24 -5.6) rotate(38)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(30 -8) rotate(-18)"><path d="M0 0 C2.25 -2.4 6.75 -1.92 9 0 C6.75 1.92 2.25 2.4 0 0Z" fill="#D9B46A"/><line x1="0.72" y1="0" x2="7.92" y2="0" stroke="#17362B" stroke-width="0.17"/></g></g>
+<g transform="translate(144.0 178) scale(0.95 .95)"><path d="M0 0 C10 -3 20 -2 30 -8" fill="none" stroke="#D9B46A" stroke-width=".6"/><g transform="translate(6 -1.6) rotate(-58)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(6 -1.6) rotate(38)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(12 -2.4) rotate(-58)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(12 -2.4) rotate(38)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(18 -3.4) rotate(-58)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(18 -3.4) rotate(38)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(24 -5.6) rotate(-58)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(24 -5.6) rotate(38)"><path d="M0 0 C2.12 -2.4 6.38 -1.92 8.5 0 C6.38 1.92 2.12 2.4 0 0Z" fill="#D9B46A"/><line x1="0.68" y1="0" x2="7.48" y2="0" stroke="#17362B" stroke-width="0.17"/></g><g transform="translate(30 -8) rotate(-18)"><path d="M0 0 C2.25 -2.4 6.75 -1.92 9 0 C6.75 1.92 2.25 2.4 0 0Z" fill="#D9B46A"/><line x1="0.72" y1="0" x2="7.92" y2="0" stroke="#17362B" stroke-width="0.17"/></g></g>
+<circle cx="130" cy="175" r="13" fill="#17362B" stroke="#D9B46A" stroke-width=".8"/>
+<line x1="96" y1="130" x2="126" y2="130" stroke="#D9B46A" stroke-width="0.4"/>
+<line x1="134" y1="130" x2="164" y2="130" stroke="#D9B46A" stroke-width="0.4"/>
+<path d="M130 128.6 L131.6 130 L130 131.4 L128.4 130Z" fill="#D9B46A"/>
+<rect x="75" y="5" width="110" height="60" fill="none" rx="3" stroke="#D9B46A" stroke-width=".7"/>
+<rect x="4" y="74" width="62" height="117" fill="none" rx="3" stroke="#D9B46A" stroke-width=".5"/>
+<rect x="194" y="74" width="62" height="117" fill="none" rx="3" stroke="#D9B46A" stroke-width=".5"/>
+</g>
+<g id="mark">
+<g id="symbol"><g transform="translate(127 89)"><circle cx="0" cy="0" r="11" fill="#F6EEDC" stroke="#D9B46A" stroke-width=".9"/><path d="M-9.4 2 L-4 -5.5 L-.5 -1 L4.5 -7 L10 2Z" fill="#2E5E4B"/><path d="M-9.6 3.6 h15 M-8 5.6 h11 M-5.6 7.6 h9" fill="none" stroke="#2E5E4B" stroke-width=".9"/><circle cx="-6" cy="-6" r="1.7" fill="#A6402F"/></g></g>
+<text x="130" y="121" font-family="Cinzel Decorative" font-weight="700" font-size="11.92" fill="#17362B" text-anchor="middle">Tarrowmere</text>
+<text x="130" y="127.2" font-family="Crimson Text" font-weight="600" font-size="4.4" fill="#A6402F" text-anchor="middle" letter-spacing="1.6">TEA MERCHANTS</text>
+</g>
+<g id="name">
+<text x="130" y="143" font-family="Crimson Text" font-weight="600" font-size="13.92" fill="#17362B" text-anchor="middle">Evening Black</text>
+<text x="130" y="152.5" font-family="Crimson Text" font-style="italic" font-size="6.8" fill="#A6402F" text-anchor="middle">malty leaf with orange peel</text>
+</g>
+<g id="small">
+<text x="130" y="172.6" font-family="Crimson Text" font-weight="600" font-size="10" fill="#F6EEDC" text-anchor="middle">40</text>
+<text x="130" y="177.4" font-family="Crimson Text" font-size="4.4" fill="#F6EEDC" text-anchor="middle">tea bags</text>
+<text x="130" y="181.6" font-family="Crimson Text" font-style="italic" font-size="4" fill="#D9B46A" text-anchor="middle">100 g</text>
+<text x="130" y="31" font-family="Cinzel Decorative" font-weight="700" font-size="11.92" fill="#D9B46A" text-anchor="middle">Tarrowmere</text>
+<text x="130" y="41" font-family="Crimson Text" font-style="italic" font-size="8" fill="#F6EEDC" text-anchor="middle">Evening Black</text>
+<text x="130" y="52" font-family="Crimson Text" font-style="italic" font-size="5" fill="#D9B46A" text-anchor="middle">lift, pour, wait four minutes</text>
+<text x="35" y="86.24" font-family="Crimson Text" font-weight="600" font-size="6.24" fill="#F6EEDC" text-anchor="middle">A quiet cup</text>
+<text x="35" y="92.28" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">We blend this one for the last pot</text>
+<text x="35" y="97.04" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">of the day: broad Assam leaf for</text>
+<text x="35" y="101.8" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">depth, a little Ceylon for</text>
+<text x="35" y="106.56" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">brightness, and strips of dried</text>
+<text x="35" y="111.32" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">orange peel.</text>
+<line x1="9" y1="116.44" x2="61" y2="116.44" stroke="#D9B46A" stroke-width="0.3"/><text x="35" y="126.02" font-family="Crimson Text" font-weight="600" font-size="6.24" fill="#F6EEDC" text-anchor="middle">To make it</text>
+<text x="35" y="132.06" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">One bag for each cup. Pour on</text>
+<text x="35" y="136.82" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">water that has just boiled and</text>
+<text x="35" y="141.58" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">leave it for four minutes. It takes</text>
+<text x="35" y="146.34" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">milk well, and lemon better.</text>
+<line x1="9" y1="151.46" x2="61" y2="151.46" stroke="#D9B46A" stroke-width="0.3"/><text x="35" y="161.04" font-family="Crimson Text" font-weight="600" font-size="6.24" fill="#F6EEDC" text-anchor="middle">Ingredients</text>
+<text x="35" y="167.08" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">Black tea (92%), orange peel (6%),</text>
+<text x="35" y="171.84" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">natural orange flavouring.</text>
+<text x="225" y="86.24" font-family="Crimson Text" font-weight="600" font-size="6.24" fill="#F6EEDC" text-anchor="middle">The merchants</text>
+<text x="225" y="92.28" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">Tarrowmere &amp; Daughters keep a</text>
+<text x="225" y="97.04" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">tasting room above the old</text>
+<text x="225" y="101.8" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">boathouse. Every chest is cupped</text>
+<text x="225" y="106.56" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">twice, on arrival and again before</text>
+<text x="225" y="111.32" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">it is blended.</text>
+<line x1="199" y1="115.94" x2="251" y2="115.94" stroke="#D9B46A" stroke-width="0.3"/><text x="225" y="123.18" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">Store in a cool, dry place away</text>
+<text x="225" y="127.94" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">from spices. Sip within eighteen</text>
+<text x="225" y="132.69" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">months of the date on the base.</text>
+<text x="225" y="139.71" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">40 bags, net weight 100 g.</text>
+<text x="225" y="144.47" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">Contains caffeine.</text>
+<g transform="translate(206 149.59)"><rect x="0" y="0" width="38" height="22" fill="#fff"/><path d="M3.03 1.54h0.67V17.85h-0.67ZM4.04 1.54h1.01V17.85h-1.01ZM5.38 1.54h0.67V17.85h-0.67ZM6.39 1.54h0.67V17.85h-0.67ZM7.73 1.54h0.34V17.85h-0.34ZM8.74 1.54h0.34V17.85h-0.34ZM9.42 1.54h0.34V17.85h-0.34ZM10.42 1.54h0.34V17.85h-0.34ZM11.43 1.54h0.67V17.85h-0.67ZM13.12 1.54h1.01V17.85h-1.01ZM14.8 1.54h0.34V17.85h-0.34ZM15.81 1.54h0.34V17.85h-0.34ZM16.48 1.54h1.35V17.85h-1.35ZM18.5 1.54h0.67V17.85h-0.67ZM19.5 1.54h0.34V17.85h-0.34ZM20.18 1.54h0.34V17.85h-0.34ZM21.19 1.54h0.67V17.85h-0.67ZM22.53 1.54h0.34V17.85h-0.34ZM23.54 1.54h1.01V17.85h-1.01ZM25.22 1.54h1.01V17.85h-1.01ZM26.57 1.54h1.35V17.85h-1.35ZM28.92 1.54h1.35V17.85h-1.35ZM30.94 1.54h1.35V17.85h-1.35ZM33.29 1.54h0.34V17.85h-0.34ZM33.96 1.54h1.01V17.85h-1.01ZM35.31 1.54h0.34V17.85h-0.34Z" fill="#111"/><text x="19" y="21.1" font-family="Crimson Text" font-size="3.61" fill="#111" text-anchor="middle" letter-spacing="0.43">8 736922 868768</text></g><text x="225" y="179.22" font-family="Crimson Text" font-size="3.9" fill="#F6EEDC" text-anchor="middle">Box and bags go in the paper bin.</text>
+
+</g>
+</svg>

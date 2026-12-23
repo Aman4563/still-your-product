@@ -1,0 +1,794 @@
+[
+  {
+    "name": "Rugsvarde",
+    "trade": "crispbread",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Rugsvarde"
+      },
+      {
+        "where": "web search",
+        "words": "Rugsvarde crispbread knäckebröd"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "rugsvarde"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Rugsvarde"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "rugsvarde"
+      }
+    ],
+    "found": "No page with this name. Nearest: Rugaard, a Danish manor; rugbrød, a bread. None of these web addresses is registered."
+  },
+  {
+    "name": "Tarrowmere",
+    "trade": "tea",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Tarrowmere"
+      },
+      {
+        "where": "web search",
+        "words": "Tarrowmere tea"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "tarrowmere"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Tarrowmere"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "tarrowmere"
+      }
+    ],
+    "found": "No page with this name. Nearest: Tarn Hows, a lake; Tregothnan, a tea company with another name. None of these web addresses is registered."
+  },
+  {
+    "name": "Quillavert",
+    "trade": "soap",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Quillavert"
+      },
+      {
+        "where": "web search",
+        "words": "Quillavert soap"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "quillavert"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Quillavert"
+      }
+    ],
+    "found": "No page with this name. Nearest: quillaja, the soap bark tree. None of these web addresses is registered."
+  },
+  {
+    "name": "Semolando",
+    "trade": "pasta",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Semolando"
+      },
+      {
+        "where": "web search",
+        "words": "\"Semolando\" pasta"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "semolando"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Semolando"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "semolando"
+      }
+    ],
+    "found": "No page with this name. Nearest: semola and semolino, the Italian words for semolina. None of these web addresses is registered."
+  },
+  {
+    "name": "Wattlerook",
+    "trade": "light bulbs",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Wattlerook"
+      },
+      {
+        "where": "web search",
+        "words": "Wattlerook LED bulb"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "wattlerook"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Wattlerook"
+      }
+    ],
+    "found": "No page with this name. Nearest: WattNott, a lamp range with another name; the wattlebird. None of these web addresses is registered."
+  },
+  {
+    "name": "Clayvaroo",
+    "trade": "modelling clay",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Clayvaroo"
+      },
+      {
+        "where": "web search",
+        "words": "Clayvaroo modelling clay toy"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "clayvaroo"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Clayvaroo"
+      }
+    ],
+    "found": "No page with this name. Nearest: Clayotic and Hey Clay, clays with other names. None of these web addresses is registered."
+  },
+  {
+    "name": "Collemurra",
+    "trade": "olive oil",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Collemurra"
+      },
+      {
+        "where": "web search",
+        "words": "\"Collemurra\" olive oil"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "collemurra"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Collemurra"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "collemurra"
+      }
+    ],
+    "found": "No page with this name. Nearest: Colmurano, a town; Collemassari and Muraglia, oils with other names. None of these web addresses is registered."
+  },
+  {
+    "name": "Glimskog",
+    "trade": "washing-up liquid",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Glimskog"
+      },
+      {
+        "where": "web search",
+        "words": "Glimskog washing-up liquid diskmedel"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "glimskog"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Glimskog"
+      }
+    ],
+    "found": "No page with this name. Nearest: Glimåkra and Glaskogen, places in Sweden. None of these web addresses is registered."
+  },
+  {
+    "name": "Oonavie",
+    "trade": "shampoo",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Oonavie"
+      },
+      {
+        "where": "web search",
+        "words": "Oonavie shampoo"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "oonavie"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Oonavie"
+      }
+    ],
+    "found": "No page with this name. Nearest: Oneka and OUAI, hair care brands with other names; the given name Oona. None of these web addresses is registered."
+  },
+  {
+    "name": "Chispadora",
+    "trade": "hot sauce",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Chispadora"
+      },
+      {
+        "where": "web search",
+        "words": "Chispadora hot sauce salsa"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "chispadora"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Chispadora"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "chispadora"
+      }
+    ],
+    "found": "No page with this name. Nearest: chispa and chispear, the Spanish words for spark and to spark. None of these web addresses is registered."
+  },
+  {
+    "name": "Tenonworth",
+    "trade": "wood glue",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Tenonworth"
+      },
+      {
+        "where": "web search",
+        "words": "Tenonworth wood glue"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "tenonworth"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Tenonworth"
+      }
+    ],
+    "found": "No page with this name. Nearest: Tanworth and Tenbury, places in England. None of these web addresses is registered."
+  },
+  {
+    "name": "Hivernook",
+    "trade": "honey",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Hivernook"
+      },
+      {
+        "where": "web search",
+        "words": "Hivernook honey"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "hivernook"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Hivernook"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "hivernook"
+      }
+    ],
+    "found": "No page with this name. Nearest: hivernant, a French word for a winter visitor. None of these web addresses is registered."
+  },
+  {
+    "name": "Nuttalong",
+    "trade": "peanut butter",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Nuttalong"
+      },
+      {
+        "where": "web search",
+        "words": "Nuttalong peanut butter"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "nuttalong"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Nuttalong"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "nuttalong"
+      }
+    ],
+    "found": "No page with this name. Nearest: ButtaNutt, a peanut butter with another name. None of these web addresses is registered."
+  },
+  {
+    "name": "Quincewick",
+    "trade": "marmalade",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Quincewick"
+      },
+      {
+        "where": "web search",
+        "words": "Quincewick marmalade"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "quincewick"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Quincewick"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "quincewick"
+      }
+    ],
+    "found": "No page with this name. Nearest: the family name Quincey. None of these web addresses is registered."
+  },
+  {
+    "name": "Brundavola",
+    "trade": "instant coffee",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Brundavola"
+      },
+      {
+        "where": "web search",
+        "words": "Brundavola coffee"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "brundavola"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Brundavola"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "brundavola"
+      }
+    ],
+    "found": "No page with this name. Nearest: Brundavan and similar place names in India. None of these web addresses is registered."
+  },
+  {
+    "name": "Waxenby",
+    "trade": "furniture wax",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Waxenby"
+      },
+      {
+        "where": "web search",
+        "words": "Waxenby wood wax polish"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "waxenby"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Waxenby"
+      }
+    ],
+    "found": "No page with this name. Nearest: Waxholme and Claxby, places in England. None of these web addresses is registered."
+  },
+  {
+    "name": "Popplewyn",
+    "trade": "soft drink",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Popplewyn"
+      },
+      {
+        "where": "web search",
+        "words": "Popplewyn sparkling drink"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "popplewyn"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Popplewyn"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "popplewyn"
+      }
+    ],
+    "found": "No page with this name. Nearest: the family name Popplewell; Popwtr, a drink with another name. None of these web addresses is registered."
+  },
+  {
+    "name": "Pomodessa",
+    "trade": "canned tomatoes",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Pomodessa"
+      },
+      {
+        "where": "web search",
+        "words": "Pomodessa tomatoes"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "pomodessa"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Pomodessa"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "pomodessa"
+      }
+    ],
+    "found": "No page with this name. Nearest: pomodoro, the Italian word for tomato. None of these web addresses is registered."
+  },
+  {
+    "name": "Harrowlime",
+    "trade": "wall paint",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Harrowlime"
+      },
+      {
+        "where": "web search",
+        "words": "Harrowlime paint"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "harrowlime"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Harrowlime"
+      }
+    ],
+    "found": "No page with this name. Nearest: lime paint in general. None of these web addresses is registered."
+  },
+  {
+    "name": "Legumarra",
+    "trade": "canned chickpeas",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Legumarra"
+      },
+      {
+        "where": "web search",
+        "words": "Legumarra chickpeas"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "legumarra"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Legumarra"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "legumarra"
+      }
+    ],
+    "found": "No page with this name. Nearest: Legarra, a Basque family name; Pangkarra, chickpeas with another name. None of these web addresses is registered."
+  },
+  {
+    "name": "Sorrelaine",
+    "trade": "hand cream",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Sorrelaine"
+      },
+      {
+        "where": "web search",
+        "words": "Sorrelaine hand cream"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "sorrelaine"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Sorrelaine"
+      }
+    ],
+    "found": "No page with this name. Nearest: Marc Sorrel, a wine estate. None of these web addresses is registered."
+  },
+  {
+    "name": "Senapetta",
+    "trade": "mustard",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Senapetta"
+      },
+      {
+        "where": "web search",
+        "words": "Senapetta mustard senape"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "senapetta"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Senapetta"
+      },
+      {
+        "where": "Open Food Facts, brands",
+        "words": "senapetta"
+      }
+    ],
+    "found": "No page with this name. Nearest: senape, the Italian word for mustard. None of these web addresses is registered."
+  },
+  {
+    "name": "Ochrevane",
+    "trade": "artist paint",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Ochrevane"
+      },
+      {
+        "where": "web search",
+        "words": "Ochrevane acrylic paint"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "ochrevane"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Ochrevane"
+      }
+    ],
+    "found": "No page with this name. Nearest: ochre, a pigment. None of these web addresses is registered."
+  },
+  {
+    "name": "Klinkspoke",
+    "trade": "bicycle grease",
+    "kept": true,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Klinkspoke"
+      },
+      {
+        "where": "web search",
+        "words": "Klinkspoke bicycle grease"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "klinkspoke"
+      },
+      {
+        "where": "Wikidata",
+        "words": "Klinkspoke"
+      }
+    ],
+    "found": "No page with this name. Nearest: Kink, a bicycle brand with another name that sells a spoke wrench. None of these web addresses is registered."
+  },
+  {
+    "name": "Rugvarda",
+    "trade": "crispbread",
+    "kept": false,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "\"Rugvarda\" crispbread"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "rugvarda"
+      }
+    ],
+    "found": "No page with this name, but the address is registered under .it. We did not look at who owns it, and chose another name."
+  },
+  {
+    "name": "Pellowmere",
+    "trade": "tea",
+    "kept": false,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "\"Pellowmere\" tea"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "pellowmere"
+      }
+    ],
+    "found": "No page with this name, but the address is registered under .com. We did not look at who owns it, and chose another name."
+  },
+  {
+    "name": "Nerolune",
+    "trade": "soap",
+    "kept": false,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "\"Nerolune\" soap"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "nerolune"
+      }
+    ],
+    "found": "No page with this name, but the address is registered under .com, .co.uk and .de. We did not look at who owns it, and chose another name."
+  },
+  {
+    "name": "Wattlark",
+    "trade": "light bulbs",
+    "kept": false,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "\"Wattlark\" light bulbs"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "wattlark"
+      }
+    ],
+    "found": "No page with this name, but the address is registered under .com. We did not look at who owns it, and chose another name."
+  },
+  {
+    "name": "Squidgeroo",
+    "trade": "modelling clay",
+    "kept": false,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "\"Squidgeroo\" modelling clay"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "squidgeroo"
+      }
+    ],
+    "found": "No page with this name, but the address is registered under .com. We did not look at who owns it, and chose another name."
+  },
+  {
+    "name": "Glimsk",
+    "trade": "washing-up liquid",
+    "kept": false,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "\"Glimsk\" washing-up liquid"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "glimsk"
+      }
+    ],
+    "found": "No page with this name, but the address is registered under .com. We did not look at who owns it, and chose another name."
+  },
+  {
+    "name": "Savonnade",
+    "trade": "soap",
+    "kept": false,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Savonnade"
+      },
+      {
+        "where": "web search",
+        "words": "Savonnade soap brand"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "savonnade"
+      }
+    ],
+    "found": "Too close to Savonnable, a French brand of soap."
+  },
+  {
+    "name": "Cicerola",
+    "trade": "canned chickpeas",
+    "kept": false,
+    "searched_on": "2026-12-24",
+    "searches": [
+      {
+        "where": "web search",
+        "words": "Cicerola chickpeas ceci"
+      },
+      {
+        "where": "registered web addresses (.com .co.uk .de .it .fr .es .se)",
+        "words": "cicerola"
+      }
+    ],
+    "found": "Too close to Cicerale, an Italian town whose chickpeas are sold under its name."
+  }
+]
