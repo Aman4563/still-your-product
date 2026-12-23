@@ -20,6 +20,8 @@ from stillyourproduct.products import ROOT, Source, load_products
 
 SCANS = ROOT / ".cache" / "scans"
 PAUSE_S = 2
+USER_AGENT = "research-script/1.0"
+"""Says what this is, a script, without naming its owner."""
 UNPACKED_LIMIT = 200_000_000
 FREE_DISK = 12_000_000_000
 
@@ -55,7 +57,7 @@ def unpack(body: bytes, folder: Path, *, limit: int = UNPACKED_LIMIT) -> None:
 
 
 def download(source: Source) -> bytes:
-    request = urllib.request.Request(source.link, headers={"User-Agent": "Mozilla/5.0"})  # noqa: S310
+    request = urllib.request.Request(source.link, headers={"User-Agent": USER_AGENT})  # noqa: S310
     with urllib.request.urlopen(request, timeout=120) as reply:  # noqa: S310
         body: bytes = reply.read(source.bytes + 1)
     return body

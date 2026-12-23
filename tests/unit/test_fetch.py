@@ -2,6 +2,7 @@ import hashlib
 import importlib.util
 import io
 import stat
+import urllib.request
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -76,3 +77,15 @@ def test_changed_download_is_refused() -> None:
     fetch.check(b"abc", source(b"abc"))
     with pytest.raises(ValueError, match="changed"):
         fetch.check(b"abd", source(b"abc"))
+
+
+def test_download_names_itself_honestly(monkeypatch: pytest.MonkeyPatch) -> None:
+    sent = []
+
+    def urlopen(request: urllib.request.Request, timeout: float) -> io.BytesIO:
+        sent.append(request.get_header("User-agent"))
+        return io.BytesIO(b"body")
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    assert fetch.download(source(b"body")) == b"body"
+    assert sent == ["research-script/1.0"]
