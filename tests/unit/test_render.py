@@ -240,7 +240,7 @@ def test_no_change_gives_an_empty_map() -> None:
 
 def test_identical_geometry_gives_an_identical_mask() -> None:
     """A reference render and a sham that changes only the texture share the pack's geometry, so the
-    ground-truth mask a later checker relies on must be pixel-identical, however the shot was built."""
+    ground-truth mask a later checker relies on must be pixel-identical, however it was made."""
     spot = reference_shot(JAR)
     plain = render(JAR, spot, engine=FlatEngine())
     sham = render(JAR, spot, Patch((0.4, 0.4, 0.6, 0.6)), engine=FlatEngine())
