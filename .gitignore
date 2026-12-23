@@ -1,0 +1,12 @@
+# Downloaded scans, textures, models and other data: never committed
+.cache/
+# Local environment and secrets
+.env*
+.venv/
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/

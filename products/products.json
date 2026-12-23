@@ -1,0 +1,632 @@
+[
+  {
+    "id": "Black_Elderberry_Syrup_54_oz_Gaia_Herbs",
+    "origin": "scanned",
+    "brand": "Gaia Herbs",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Black_Elderberry_Syrup_54_oz_Gaia_Herbs/1/Black_Elderberry_Syrup_54_oz_Gaia_Herbs.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Black Elderberry Syrup, 5.4 oz, Gaia Herbs\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "5f9eafcaa8563764c6b0e5bfb71edc187422b9c8d147f7eb2888dfdd167e73f6",
+      "bytes": 11713898,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total",
+    "origin": "scanned",
+    "brand": "Black Forest",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total/1/Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Black Forest Fruit Snacks, Juicy Filled Centers - 10 pouches, 9 oz total\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "25a2fd9ed49c213a2b56e2c4f04c152e2713bb0a2fa849928c9d9fc8cbc6eb96",
+      "bytes": 13227325,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Brisk_Iced_Tea_Lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt",
+    "origin": "scanned",
+    "brand": "Brisk",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Brisk_Iced_Tea_Lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt/1/Brisk_Iced_Tea_Lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Brisk Iced Tea, Lemon - 12 - 12 fl oz (355 ml) cans [144 fl oz (426 lt)]\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "a807287c8cef0aecf19ccee960745622bb3702638c30231e36dc5c721f3c4159",
+      "bytes": 15524398,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Brother_Ink_Cartridge_Magenta_LC75M",
+    "origin": "scanned",
+    "brand": "Brother",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Brother_Ink_Cartridge_Magenta_LC75M/1/Brother_Ink_Cartridge_Magenta_LC75M.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Brother Ink Cartridge, Magenta LC75M\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "88015c5d9793e5ac868b2b5b67cf5bada3be71f9c691d81d7d8f76bbbabc799e",
+      "bytes": 12376670,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Brother_LC_1053PKS_Ink_Cartridge_CyanMagentaYellow_1pack",
+    "origin": "scanned",
+    "brand": "Brother",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Brother_LC_1053PKS_Ink_Cartridge_CyanMagentaYellow_1pack/1/Brother_LC_1053PKS_Ink_Cartridge_CyanMagentaYellow_1pack.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Brother LC 1053PKS Ink Cartridge, Cyan/Magenta/Yellow - 1-pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "5ebfbc67c0828ae218c2ad9de5849bc9cf6d09c9f93754f88b4a3bc6f6bbe295",
+      "bytes": 10754819,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Brother_Printing_Cartridge_PC501",
+    "origin": "scanned",
+    "brand": "Brother",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Brother_Printing_Cartridge_PC501/1/Brother_Printing_Cartridge_PC501.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Brother Printing Cartridge, PC-501\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "3f73763deeca1c56648678b066d74547467bd959b188e85a50313290389d4882",
+      "bytes": 11607501,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Crayola_Crayons_24_count",
+    "origin": "scanned",
+    "brand": "Crayola",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Crayola_Crayons_24_count/1/Crayola_Crayons_24_count.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Crayola Crayons - 24 count\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "60f05ddebb7984d47a8a9f025cbce5ee295caa5dd61648e6d79e6215cf12a596",
+      "bytes": 12185762,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Crayola_Washable_Sidewalk_Chalk_16_pack",
+    "origin": "scanned",
+    "brand": "Crayola",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Crayola_Washable_Sidewalk_Chalk_16_pack/1/Crayola_Washable_Sidewalk_Chalk_16_pack.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Crayola Washable Sidewalk Chalk - 16 pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "88bfc9dcc72d7c9bedc5bc682be65ca0d1eadf9e0989b2cb717664d952d1a846",
+      "bytes": 10421991,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Creatine_Monohydrate",
+    "origin": "scanned",
+    "brand": "Jarrow Formulas",
+    "shape": "jar",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Creatine_Monohydrate/1/Creatine_Monohydrate.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Creatine Monohydrate\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "6d141da1f327b8192a1400ea073807a24bb7b275fc8c63cb35a86a2418114543",
+      "bytes": 8490208,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans",
+    "origin": "scanned",
+    "brand": "Pepsi",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans/1/Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Diet Pepsi Soda Cola,12 Pack 12 oz Cans\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "fcc45da2dcde8b70549c9d5b8f0b3424b08f6816f0cf34169969a003c525ef1d",
+      "bytes": 12126111,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Epson_LabelWorks_LC5WBN9_Tape_reel_labels_071_x_295_Roll_Black_on_White",
+    "origin": "scanned",
+    "brand": "Epson",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Epson_LabelWorks_LC5WBN9_Tape_reel_labels_071_x_295_Roll_Black_on_White/1/Epson_LabelWorks_LC5WBN9_Tape_reel_labels_071_x_295_Roll_Black_on_White.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Epson LabelWorks LC-5WBN9 Tape reel labels, 0.71\" x 29.5' Roll, Black on White\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "1aa71092755635e727f75e36cf61b8e98e467a53c3eea09d5a45ac59fbc603eb",
+      "bytes": 7684406,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Epson_T5803_Ink_Cartridge_Magenta_1pack",
+    "origin": "scanned",
+    "brand": "Epson",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Epson_T5803_Ink_Cartridge_Magenta_1pack/1/Epson_T5803_Ink_Cartridge_Magenta_1pack.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Epson T5803 Ink Cartridge, Magenta - 1-pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "78d227b40244721accc24e5441e0e357411c7f0d296243787de28441f20985f4",
+      "bytes": 12196384,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Epson_UltraChrome_T0548_Ink_Cartridge_Matte_Black_1pack",
+    "origin": "scanned",
+    "brand": "Epson",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Epson_UltraChrome_T0548_Ink_Cartridge_Matte_Black_1pack/1/Epson_UltraChrome_T0548_Ink_Cartridge_Matte_Black_1pack.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Epson UltraChrome T0548 Ink Cartridge, Matte Black - 1-pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "13d6e3be4dff53fdd31eb27fade1e2859c77d3277208cff9c264a55a92ff6ee6",
+      "bytes": 8926737,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Fresca_Peach_Citrus_Sparkling_Flavored_Soda_12_PK",
+    "origin": "scanned",
+    "brand": "Fresca",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Fresca_Peach_Citrus_Sparkling_Flavored_Soda_12_PK/1/Fresca_Peach_Citrus_Sparkling_Flavored_Soda_12_PK.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Fresca Peach Citrus Sparkling Flavored Soda - 12 PK\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "e1ef75d36bae12b1abfd4a6ea9f51dfb08241a07257f96a05978efcbcb3392e0",
+      "bytes": 14380589,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Lutein",
+    "origin": "scanned",
+    "brand": "Jarrow Formulas",
+    "shape": "bottle",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Lutein/1/Lutein.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Lutein\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "448b3a2c61a324b0574f56254c055710e29d9043c4adfc42325259d7ede15dcb",
+      "bytes": 5641887,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil",
+    "origin": "scanned",
+    "brand": "Marc Anthony",
+    "shape": "tube",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil/1/Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Marc Anthony Skip Professional Oil of Morocco Conditioner with Argan Oil\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "44e3f36ec8179d7ff6edf5dc153929c267e59fff6496365c6bb8ad24cc4f4496",
+      "bytes": 8587726,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Marc_Anthony_True_Professional_Strictly_Curls_Curl_Defining_Lotion",
+    "origin": "scanned",
+    "brand": "Marc Anthony",
+    "shape": "tube",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Marc_Anthony_True_Professional_Strictly_Curls_Curl_Defining_Lotion/1/Marc_Anthony_True_Professional_Strictly_Curls_Curl_Defining_Lotion.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Marc Anthony True Professional Strictly Curls Curl Defining Lotion\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "2202c53b463807ec06773b79906c7836404c9a82320cd10788cac2b692a17428",
+      "bytes": 10464344,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Mastic_Gum",
+    "origin": "scanned",
+    "brand": "Jarrow Formulas",
+    "shape": "bottle",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mastic_Gum/1/Mastic_Gum.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Mastic Gum\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "e52d00a1b88699e32d68f7a6ee69804b41df391e77d33f3166aeff208584702b",
+      "bytes": 5852598,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT",
+    "origin": "scanned",
+    "brand": "Nestlé",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT/1/NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"NESCAFE NESCAFE TC STKS DECAF 6 CT\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "158c9b6033d9d3e10955d37e418c939f986263417dc9f54f2bd2277798c1e0ad",
+      "bytes": 13764582,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister",
+    "origin": "scanned",
+    "brand": "Nestlé",
+    "shape": "jar",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/1/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Nestle Nesquik Chocolate Powder Flavored Milk Additive 10.9 Oz Canister\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "dc972270e62fc0dd722e758de811ca7e19f029caf5bdd1dc72467e2200e8244f",
+      "bytes": 8145693,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Nestle_Nips_Hard_Candy_Peanut_Butter",
+    "origin": "scanned",
+    "brand": "Nestlé",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nestle_Nips_Hard_Candy_Peanut_Butter/1/Nestle_Nips_Hard_Candy_Peanut_Butter.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Nestle Nips Hard Candy Peanut Butter\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "c8728694eeb3b08837798ac9d0abc4704cd5d3e2932d1cd69f55a7dddebed15c",
+      "bytes": 17941480,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Nestle_Raisinets_Milk_Chocolate_35_oz_992_g",
+    "origin": "scanned",
+    "brand": "Nestlé",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nestle_Raisinets_Milk_Chocolate_35_oz_992_g/1/Nestle_Raisinets_Milk_Chocolate_35_oz_992_g.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Nestle Raisinets, Milk Chocolate - 3.5 oz (99.2 g)\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "31796536c783f9e1561d8ed3584df1a51088040de6b1f789ad74cd1abbf96a78",
+      "bytes": 16709993,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Office_Depot_Dell_Series_5_Remanufactured_Ink_Cartridge_Black",
+    "origin": "scanned",
+    "brand": "Office Depot",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Office_Depot_Dell_Series_5_Remanufactured_Ink_Cartridge_Black/1/Office_Depot_Dell_Series_5_Remanufactured_Ink_Cartridge_Black.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Office Depot (Dell Series 5) Remanufactured Ink Cartridge - Black\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "16826c94fe6324d58a911a3055d56ec87d4f9d0827b86f6ab602f270b2002de0",
+      "bytes": 7904811,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "PEPSI_NEXT_CACRV",
+    "origin": "scanned",
+    "brand": "Pepsi",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/PEPSI_NEXT_CACRV/1/PEPSI_NEXT_CACRV.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"PEPSI NEXT (CA+CRV)\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "1eddf7f2e0ca2ccb52c39fd36411a33678cb4a5c19388d938d5523c0ace8755f",
+      "bytes": 13699545,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Perricone_MD_Chia_Serum",
+    "origin": "scanned",
+    "brand": "Perricone MD",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Chia_Serum/1/Perricone_MD_Chia_Serum.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Perricone MD Chia Serum\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "82c22dcd6b7ef5d18e38d4658ee0e460a866fe8aa3797815956960dbe4a00832",
+      "bytes": 10561203,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Perricone_MD_Neuropeptide_Firming_Moisturizer",
+    "origin": "scanned",
+    "brand": "Perricone MD",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Neuropeptide_Firming_Moisturizer/1/Perricone_MD_Neuropeptide_Firming_Moisturizer.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Perricone MD Neuropeptide Firming Moisturizer\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "866998d5537ab7aecf2773dcf1ddc0a87096920b445afaaba64835d34854c6c8",
+      "bytes": 8492634,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Perricone_MD_Omega_3_Supplements",
+    "origin": "scanned",
+    "brand": "Perricone MD",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Omega_3_Supplements/1/Perricone_MD_Omega_3_Supplements.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Perricone MD Omega 3 Supplements\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "bfd6e4a9e1d30f924b2fd989b8a6f27cfce005fe2d3fd28901093844fabb5feb",
+      "bytes": 8586111,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Perricone_MD_Super_Berry_Powder_with_Acai_Supplements",
+    "origin": "scanned",
+    "brand": "Perricone MD",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Super_Berry_Powder_with_Acai_Supplements/1/Perricone_MD_Super_Berry_Powder_with_Acai_Supplements.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Perricone MD Super Berry Powder with Acai Supplements\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "3b427590703019780a0afc052074043b2d0093dc0959eb4d6e03a575860ce605",
+      "bytes": 5820414,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Philips_60ct_Warm_White_LED_Smooth_Mini_String_Lights",
+    "origin": "scanned",
+    "brand": "Philips",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Philips_60ct_Warm_White_LED_Smooth_Mini_String_Lights/1/Philips_60ct_Warm_White_LED_Smooth_Mini_String_Lights.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Philips 60ct Warm White LED Smooth Mini String Lights\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "d14b9b8d0c485fe33ceeeaa5d2a525f6109dac30e15a39cfa50598e55b173524",
+      "bytes": 12020919,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Philips_EcoVantage_43_W_Light_Bulbs_Natural_Light_2_pack",
+    "origin": "scanned",
+    "brand": "Philips",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Philips_EcoVantage_43_W_Light_Bulbs_Natural_Light_2_pack/1/Philips_EcoVantage_43_W_Light_Bulbs_Natural_Light_2_pack.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Philips EcoVantage 43 W Light Bulbs, Natural Light - 2 pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "ddf42741c366790e3857844e3e2fbed31cf652b57c3e8293827de58780fa2a57",
+      "bytes": 7510580,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Polar_Herring_Fillets_Smoked_Peppered_705_oz_total",
+    "origin": "scanned",
+    "brand": "Polar",
+    "shape": "can",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Polar_Herring_Fillets_Smoked_Peppered_705_oz_total/1/Polar_Herring_Fillets_Smoked_Peppered_705_oz_total.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Polar Herring Fillets, Smoked Peppered - 7.05 oz total\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "dcda846bb7343c207e9d70e0afeb00ce2af313dd16c01d6e6e1c648aa79985ac",
+      "bytes": 11781160,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Samsung_CLTC406S_Toner_Cartridge_Cyan_1pack",
+    "origin": "scanned",
+    "brand": "Samsung",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Samsung_CLTC406S_Toner_Cartridge_Cyan_1pack/1/Samsung_CLTC406S_Toner_Cartridge_Cyan_1pack.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Samsung CLT-C406S Toner Cartridge, Cyan - 1-pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "9a78191d6a688843d9abace57c5f1542ea5c3ce9eba70d8ad0d30cabd48939d9",
+      "bytes": 15029561,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Travel_Smart_Neck_Rest_Inflatable",
+    "origin": "scanned",
+    "brand": "Conair",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Travel_Smart_Neck_Rest_Inflatable/1/Travel_Smart_Neck_Rest_Inflatable.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Travel Smart Neck Rest, Inflatable\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "33f2ad5b7e0bfec6e9827aef6078150a1eeed6e6241ea366cfaf07357c2af1e6",
+      "bytes": 13161598,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Twinlab_100_Whey_Protein_Fuel_Chocolate",
+    "origin": "scanned",
+    "brand": "Twinlab",
+    "shape": "jar",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Twinlab_100_Whey_Protein_Fuel_Chocolate/1/Twinlab_100_Whey_Protein_Fuel_Chocolate.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Twinlab 100% Whey Protein Fuel Chocolate\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "ef95145932bc53bf081f7f17596f2a7f14468223c23e7bbbdeca97af1181b6c9",
+      "bytes": 10987698,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Twinlab_Nitric_Fuel",
+    "origin": "scanned",
+    "brand": "Twinlab",
+    "shape": "bottle",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Twinlab_Nitric_Fuel/1/Twinlab_Nitric_Fuel.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Twinlab Nitric Fuel\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "94450755a4af434ee813ae992419f89344c39e2b169b0fb15500367431a4d6eb",
+      "bytes": 9706096,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Twinlab_Premium_Creatine_Fuel_Powder",
+    "origin": "scanned",
+    "brand": "Twinlab",
+    "shape": "bottle",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Twinlab_Premium_Creatine_Fuel_Powder/1/Twinlab_Premium_Creatine_Fuel_Powder.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Twinlab Premium Creatine Fuel Powder\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "3c9934c9728b7abf8e2860cb9662565bf1dd0a9ca6caaa0526ba0cfe9adde810",
+      "bytes": 10205554,
+      "read_on": "2026-12-23"
+    }
+  },
+  {
+    "id": "Vans_Cereal_Honey_Nut_Crunch_11_oz_box",
+    "origin": "scanned",
+    "brand": "Van's",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Vans_Cereal_Honey_Nut_Crunch_11_oz_box/1/Vans_Cereal_Honey_Nut_Crunch_11_oz_box.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Van's Cereal, Honey Nut Crunch - 11 oz box\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "31a5acdad9f8f05b186a8430d09982e5f156a02846eb9fa2b7f69ffb78d0ad1d",
+      "bytes": 11570400,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE",
+    "origin": "scanned",
+    "brand": "Van's",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/1/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"VAN'S FIRE ROASTED VEGGIE CRACKERS GLUTEN FREE\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "102b5b921cdfc2a93ec30c69cc5c2fee59269bb896ab7ba90e012d2ffa7b454c",
+      "bytes": 12587018,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Weston_No_22_Cajun_Jerky_Tonic_12_fl_oz_nLj64ZnGwDh",
+    "origin": "scanned",
+    "brand": "Weston",
+    "shape": "bottle",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Weston_No_22_Cajun_Jerky_Tonic_12_fl_oz_nLj64ZnGwDh/1/Weston_No_22_Cajun_Jerky_Tonic_12_fl_oz_nLj64ZnGwDh.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Weston No. 22 Cajun Jerky Tonic - 12 fl oz\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "24b139d43ce6860b8017981de69b47348d646da089b52a3e395dbcd57957df3e",
+      "bytes": 7749136,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Whey_Protein_Vanilla",
+    "origin": "scanned",
+    "brand": "Jarrow Formulas",
+    "shape": "jar",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Whey_Protein_Vanilla/1/Whey_Protein_Vanilla.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Whey Protein, Vanilla\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "b3567eb44d260859bba2aec281ef83eaa0f35f7d1b8a0f96bf908905d506acec",
+      "bytes": 6372460,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold",
+    "origin": "scanned",
+    "brand": "Wilton",
+    "shape": "jar",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold/1/Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Wilton Pearlized Sugar Sprinkles 5.25 oz. - Gold\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "6d7ebaec46d47c3d2067d8504a20a1c2ceab600b9032721af3ffffbadab3c284",
+      "bytes": 9084916,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Wilton_PreCut_Parchment_Sheets_10_x_15_24_sheets",
+    "origin": "scanned",
+    "brand": "Wilton",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Wilton_PreCut_Parchment_Sheets_10_x_15_24_sheets/1/Wilton_PreCut_Parchment_Sheets_10_x_15_24_sheets.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Wilton Pre-Cut Parchment Sheets, 10\" x 15\" - 24 sheets\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "3ec3789a9bb3a5a3c63d1dee8b632e33409a746c07549a0de69b6f418a2274a9",
+      "bytes": 9359231,
+      "read_on": "2026-12-24"
+    }
+  }
+]
