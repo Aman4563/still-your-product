@@ -28,7 +28,8 @@ seed 20261223 decides the other shots. The light is exposed for the front of the
 colour: a warm room makes a warm picture.
 
 A pack that is much wider than tall would not fit at 45% of the height. It is moved away until it fills
-92% of the width, so it comes out less tall. In development this happens to one pack of soda cans.
+92% of the width, so it comes out less tall. In development
+this happens to one product, the carton of twelve Fresca cans.
 
 ## What counts as visible
 
@@ -36,6 +37,10 @@ A pack that is much wider than tall would not fit at 45% of the height. It is mo
 - The visible share is measured twice: against the whole change, all the way round the pack, and against
   the part that the reference picture shows. A colour change goes all the way round, so its whole share
   is about a third at most on a round pack.
+- **Two limits**, fixed on 24 December 2026, before any checker existed. At least 80% of the part
+  that the reference picture shows must be visible. And the visible change must cover at least 1% of
+  the pack's area in the picture. A change that misses the 1% isn't called clear. Both shares are
+  recorded and will be published for every changed picture.
 - When the shape changes, the map covers the whole pack, before and after.
 - The camera is always set by the unchanged pack. A stretched pack comes out taller instead of being
   moved away.

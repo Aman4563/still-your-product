@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from PIL import Image, ImageFilter
 
-from render.render import FlatEngine, changed_share, look, point_on, render
+from render.render import LEAST_AREA, LEAST_SHARE, FlatEngine, changed_share, look, point_on, render
 from render.scene import (
     BACKDROPS,
     LIGHTS,
@@ -234,6 +234,26 @@ def test_no_change_gives_an_empty_map() -> None:
     assert not result.changed.any()
     assert result.share is None
     assert result.mask.any()
+
+
+def test_a_sliver_is_not_visible_enough() -> None:
+    """All of a small mark may be in view and still be too little of the pack to count."""
+    small = render(JAR, reference_shot(JAR), Patch(0.49, 0.45, 0.51, 0.52), engine=FlatEngine())
+    large = render(JAR, reference_shot(JAR), Patch(0.42, 0.4, 0.58, 0.6), engine=FlatEngine())
+    assert small.share is not None and small.share.of_reference > 0.95
+    assert 0 < small.changed_area < LEAST_AREA
+    assert not small.visible_enough
+    assert large.changed_area > LEAST_AREA
+    assert large.visible_enough
+
+
+def test_a_change_that_turns_out_of_sight_is_not_visible_enough() -> None:
+    patch = Patch(0.59, 0.1, 0.65, 0.9)
+    assert render(JAR, shot(JAR, turn=20), patch, engine=FlatEngine()).visible_enough
+    away = render(JAR, shot(JAR, turn=-25), patch, engine=FlatEngine())
+    assert away.changed_area > LEAST_AREA
+    assert away.share is not None and away.share.of_reference < LEAST_SHARE
+    assert not away.visible_enough
 
 
 def test_a_change_on_the_back_is_not_visible() -> None:

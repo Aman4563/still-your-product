@@ -35,6 +35,10 @@ from stillyourproduct.products import Product
 
 STEEPEST = 60.0
 """A surface seen at this many degrees or more doesn't count as visible."""
+LEAST_SHARE = 0.80
+"""A change must show at least this much of the part of it that the reference picture shows."""
+LEAST_AREA = 0.01
+"""A visible change must also cover at least this share of the pack's area in the picture."""
 PATCHES = 1024
 """The texture is divided into this many patches each way to measure how much of it is seen."""
 
@@ -296,6 +300,20 @@ class RenderResult:
     @property
     def sha256(self) -> str:
         return hashlib.sha256(self.picture).hexdigest()
+
+    @property
+    def changed_area(self) -> float:
+        """The visible changed area, as a share of the pack's area in the picture."""
+        return float(self.changed.sum() / self.mask.sum())
+
+    @property
+    def visible_enough(self) -> bool:
+        """Whether a change is in view well enough to be called clear, whatever its kind."""
+        return (
+            self.share is not None
+            and self.share.of_reference >= LEAST_SHARE
+            and self.changed_area >= LEAST_AREA
+        )
 
     def image(self) -> Bytes:
         with Image.open(io.BytesIO(self.picture)) as picture:
