@@ -77,3 +77,10 @@ Limits of this choice:
   the same subject.
 
 The terms of every source are in [the data terms](DATA_TERMS.md).
+
+## Invented products
+
+The 24 labels in `products/invented` were drawn for this project. To reuse them, credit "Still Your
+Product" and link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The people and companies who made the fonts are named in the `OFL.txt` beside each font.

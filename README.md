@@ -9,8 +9,9 @@ Picture tools can move a product into a new scene and quietly change it on the w
 ## What is here so far
 
 - `products/products.json`: 42 scanned products, 14 for development and 28 for the final test. No brand is in both parts.
+- `products/invented`: 24 invented products, 8 for development and 16 for the final test. Each label is an SVG with its colour, pictures, brand mark, name and small text in separate layers.
 - `products/exclusions.json`: the 297 other items that were looked at, each with the reason it was left out.
-- `sources.lock`: the size and SHA-256 of every download and of both lists.
+- `sources.lock`: the size and SHA-256 of every download, list, label and font.
 - [Data terms](docs/DATA_TERMS.md) and [credits](docs/CREDITS.md), including the limits of this choice.
 
 The scans show real brands, so no picture of them is in this repository. No brand is connected with this project or endorses it.
@@ -27,4 +28,4 @@ uv run python scripts/fetch.py   # downloads about 0.5 GB of scans into .cache/s
 
 Before you commit, turn on the checks with `git config core.hooksPath .githooks`. They need [gitleaks](https://github.com/gitleaks/gitleaks).
 
-The code is under [Apache-2.0](LICENSE). The scans are under CC BY 4.0.
+The code is under [Apache-2.0](LICENSE). The scans and the invented labels are under CC BY 4.0. The fonts are under the SIL Open Font License.

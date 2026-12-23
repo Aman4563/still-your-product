@@ -37,9 +37,20 @@ So, for this project:
 
 ## Invented products
 
-Drawn for this project. They are planned to be released under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with fonts under the SIL Open Font License.
-None exist yet.
+The 24 labels in `products/invented` were drawn for this project on 24 December 2026. They are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The products, companies and addresses on
+them don't exist.
+
+- **Fonts.** The font files come unchanged from
+  [Google Fonts](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl),
+  at commit `ba5b6e57`. All are under the SIL Open Font License 1.1, and each folder holds the licence
+  that came with the font.
+- **Names.** We searched for every name on 24 December 2026. `products/invented/names.json` says where
+  we looked, what was nearest, and which names we dropped. We found no company or product with any of
+  the 24 names. We did not search trade mark registers, so this is not proof that a name is free.
+- **Barcodes.** The bars are only a pattern. The last digit below them is wrong on purpose, so the
+  number can't belong to a real product.
+- **Small text.** Ingredients, food values and directions are made up. Don't rely on them.
 
 ## Backdrops and lights
 
