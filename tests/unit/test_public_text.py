@@ -88,3 +88,14 @@ def test_picture_of_a_pack_is_refused(tmp_path: Path) -> None:
 def test_invented_products_may_have_pictures() -> None:
     assert not check.is_stray_picture("products/invented/a/label.png")
     assert check.is_stray_picture("products/invented-not/label.png")
+
+
+def test_a_font_needs_its_licence_beside_it(tmp_path: Path) -> None:
+    folder = tmp_path / "products/invented/fonts/a"
+    folder.mkdir(parents=True)
+    (folder / "A.ttf").write_bytes(b"\xff\x00")
+    assert check.file_problems(tmp_path, "products/invented/fonts/a/A.ttf")
+    (folder / "OFL.txt").write_text("licence", encoding="utf-8")
+    assert check.file_problems(tmp_path, "products/invented/fonts/a/A.ttf") == []
+    (tmp_path / "B.ttf").write_bytes(b"\xff\x00")
+    assert check.file_problems(tmp_path, "B.ttf")

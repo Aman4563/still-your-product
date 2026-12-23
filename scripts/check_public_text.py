@@ -27,6 +27,8 @@ PICTURES = frozenset(
     | {".obj", ".mtl", ".glb", ".gltf", ".blend", ".fbx", ".usdz", ".zip"}
 )
 PICTURE_FOLDER = "products/invented"
+# Unchanged open-licence fonts. They aren't text, and each one has its licence beside it.
+FONT_FOLDER = "products/invented/fonts"
 
 CLAIM = re.compile(r"\b(first|best|guarantee[ds]?|guaranteeing|verified)\b", re.IGNORECASE)
 PRIVATE = re.compile(
@@ -52,9 +54,20 @@ def is_stray_picture(name: str) -> bool:
     return path.suffix.lower() in PICTURES and not path.is_relative_to(PICTURE_FOLDER)
 
 
+def is_bundled_font(root: Path, name: str) -> bool:
+    path = PurePosixPath(name)
+    return (
+        path.suffix == ".ttf"
+        and path.is_relative_to(FONT_FOLDER)
+        and (root / path.parent / "OFL.txt").is_file()
+    )
+
+
 def file_problems(root: Path, name: str) -> list[str]:
     if is_stray_picture(name):
         return [f"{name}: pictures and 3D files belong in {PICTURE_FOLDER} only"]
+    if is_bundled_font(root, name):
+        return []
     path = root / name
     if name in EXEMPT or not path.is_file():
         return []
