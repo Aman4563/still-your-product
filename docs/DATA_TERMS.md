@@ -1,8 +1,9 @@
 # Data terms
 
-What this project may use, and on what terms. All pages were read on 23 December 2026. The table
-under "Models and tools" says which file each licence was read in. This is a record of what the pages
-say, not legal advice.
+What this project may use, and on what terms. All pages were read on 23 December 2026. The
+notices inside the archives were read on 23 and 24 December; `products/products.json` has the day for
+each one. The table under "Models and tools" says which file each licence was read in. This is a
+record of what the pages say, not legal advice.
 
 ## Scanned products
 

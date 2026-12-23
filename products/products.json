@@ -135,21 +135,6 @@
     }
   },
   {
-    "id": "Dell_Ink_Cartridge_Yellow_31",
-    "origin": "scanned",
-    "brand": "Dell",
-    "shape": "box",
-    "part": "dev",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Dell_Ink_Cartridge_Yellow_31/1/Dell_Ink_Cartridge_Yellow_31.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Dell Ink Cartridge, Yellow 31\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "1b18eb9467dd6ce45a8526c37e8e447eaab38ff80e5820b0852c0fa78feb4286",
-      "bytes": 7278375,
-      "read_on": "2026-12-24"
-    }
-  },
-  {
     "id": "Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans",
     "origin": "scanned",
     "brand": "Pepsi",
@@ -225,17 +210,17 @@
     }
   },
   {
-    "id": "Leap_Frog_Paint_Dabber_Dot_Art_5_paint_bottles",
+    "id": "Hasbro_Trivial_Pursuit_Family_Edition_Game",
     "origin": "scanned",
-    "brand": "LeapFrog",
+    "brand": "Hasbro",
     "shape": "box",
-    "part": "dev",
+    "part": "test",
     "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Leap_Frog_Paint_Dabber_Dot_Art_5_paint_bottles/1/Leap_Frog_Paint_Dabber_Dot_Art_5_paint_bottles.zip",
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Hasbro_Trivial_Pursuit_Family_Edition_Game/1/Hasbro_Trivial_Pursuit_Family_Edition_Game.zip",
       "licence": "CC BY 4.0",
-      "credit": "\"Leap Frog Paint Dabber Dot Art - 5 paint bottles\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "8a6ff79f3de6822b6ddf93314e30c31143fecdfc802d61664722d517c290de57",
-      "bytes": 11703535,
+      "credit": "\"Hasbro Trivial Pursuit Family Edition Game\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "732e9d1d570f73b96c83861ec993e3e1b6974b03c386a055219d3b5cd32ba3e8",
+      "bytes": 12567970,
       "read_on": "2026-12-24"
     }
   },
@@ -311,6 +296,21 @@
       "credit": "\"NESCAFE NESCAFE TC STKS DECAF 6 CT\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "158c9b6033d9d3e10955d37e418c939f986263417dc9f54f2bd2277798c1e0ad",
       "bytes": 13764582,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister",
+    "origin": "scanned",
+    "brand": "Nestlé",
+    "shape": "jar",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister/1/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Nestle Nesquik Chocolate Powder Flavored Milk Additive 10.9 Oz Canister\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "dc972270e62fc0dd722e758de811ca7e19f029caf5bdd1dc72467e2200e8244f",
+      "bytes": 8145693,
       "read_on": "2026-12-24"
     }
   },
@@ -634,7 +634,7 @@
     "origin": "scanned",
     "brand": "Van's",
     "shape": "box",
-    "part": "test",
+    "part": "dev",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Vans_Cereal_Honey_Nut_Crunch_11_oz_box/1/Vans_Cereal_Honey_Nut_Crunch_11_oz_box.zip",
       "licence": "CC BY 4.0",
@@ -649,7 +649,7 @@
     "origin": "scanned",
     "brand": "Van's",
     "shape": "box",
-    "part": "test",
+    "part": "dev",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE/1/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE.zip",
       "licence": "CC BY 4.0",
