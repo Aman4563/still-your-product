@@ -117,6 +117,12 @@ def test_fonts_have_their_licence(label: Label) -> None:
         )
 
 
+@each_label
+def test_every_listed_font_is_used(label: Label) -> None:
+    used = {face(label, text).reader.file.name for text in tree(label).iter(f"{SVG}text")}
+    assert used == {str(path) for path in label.font_files()}
+
+
 def test_no_font_is_left_over() -> None:
     used = {path for label in LABELS for path in label.font_files()}
     assert {path for path in FONTS.rglob("*") if path.suffix == ".ttf"} == used

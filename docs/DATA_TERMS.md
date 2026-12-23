@@ -46,8 +46,16 @@ them don't exist.
   at commit `ba5b6e57`. All are under the SIL Open Font License 1.1, and each folder holds the licence
   that came with the font.
 - **Names.** We searched for every name on 24 December 2026. `products/invented/names.json` says where
-  we looked, what was nearest, and which names we dropped. We found no company or product with any of
-  the 24 names. We did not search trade mark registers, so this is not proof that a name is free.
+  we looked, what was nearest, and which names we dropped after a search. The search was a web search,
+  a look at whether seven web addresses are registered, Wikidata, and Open Food Facts for foods. We
+  found no company or product with any of the 24 names. We did not search trade mark registers, so this
+  is not proof that a name is free.
+- **Names dropped early.** For 20 more names, a web address was already registered. We dropped them on
+  that alone, without a web search, so they aren't in the file: Mortisan, Brundavo, Zingaloo,
+  Popplewhit, Dunmarrow, Sorrelune, Ochrelli, Nerolissa, Orangelune, Glowbrook, Crevado, Fizzelby,
+  Zingelby, Limewharf, Almondelle, Velloura, Ochrevale, Pigmentine, Umbrello and Tintorella.
+- **Look-alikes.** Whether a label or mark looks like a real brand's was judged by eye, by an AI
+  assistant. No image search and no lawyer checked it.
 - **Barcodes.** The bars are only a pattern. The last digit below them is wrong on purpose, so the
   number can't belong to a real product.
 - **Small text.** Ingredients, food values and directions are made up. Don't rely on them.
