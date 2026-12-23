@@ -12,6 +12,8 @@ Picture tools can move a product into a new scene and quietly change it on the w
 - `products/invented`: 24 invented products, 8 for development and 16 for the final test. Each label is an SVG with its colour, pictures, brand mark, name and small text in separate layers. Only one of the 8 is a box, as the seed decided, so boxes in development come mostly from the scanned packs.
 - `products/exclusions.json`: the 297 other items that were looked at, each with the reason it was left out.
 - `sources.lock`: the size and SHA-256 of every download, list, label and font.
+- [The renderer](docs/renderer.md): how a shot is drawn, what counts as a visible change, and what the packs leave out.
+- [Method](docs/method.md): the choice of engine, and how a label is checked for being readable.
 - [Data terms](docs/DATA_TERMS.md) and [credits](docs/CREDITS.md), including the limits of this choice.
 
 The scans show real brands, so no picture of them is in this repository. No brand is connected with this project or endorses it.
