@@ -349,19 +349,26 @@ def test_legibility_notices_blur_but_not_light() -> None:
 
 
 def test_bar_height_is_steady_under_blur_and_a_gradient() -> None:
-    """The letter-height measure must not drift when a render softens edges or lights unevenly."""
-    picture = np.full((SIZE, SIZE, 3), 235.0)
+    """The measure must hold when a render softens edges in linear light and lights unevenly."""
+
+    def to_linear(c: object) -> object:
+        c = np.asarray(c) / 255
+        return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
     top, bottom = 400, 480
-    picture[top:bottom] = 15
-    picture *= np.linspace(1.0, 0.75, SIZE)[:, None, None]  # darker towards the bottom
-    k = np.exp(-0.5 * (np.arange(-8, 9) / 2.5) ** 2)
+    srgb = np.full(SIZE, 235.0)
+    srgb[top:bottom] = 15.0
+    srgb *= np.linspace(1.0, 0.75, SIZE)  # darker towards the bottom
+    k = np.exp(-0.5 * (np.arange(-10, 11) / 2.5) ** 2)
     k /= k.sum()
-    soft = np.apply_along_axis(lambda col: np.convolve(col, k, mode="same"), 0, picture)
-    column = SIZE / 2
-    assert abs(measured_bar(soft.astype(np.uint8), column) - (bottom - top)) <= 1
-    # Adding up the darkness, the old way, is thrown off by the gradient.
-    grey = soft[:, SIZE // 2 - 4 : SIZE // 2 + 4].mean(axis=(1, 2))
-    inside = grey[SIZE // 5 : SIZE * 4 // 5]
-    light, dark = np.median(inside), inside.min()
-    old = float(((light - inside) / (light - dark)).clip(0, 1).sum())
-    assert abs(old - (bottom - top)) > 3
+    linear = np.convolve(to_linear(srgb), k, mode="same")  # a renderer blurs in linear light
+    back = np.where(linear <= 0.0031308, linear * 12.92, 1.055 * linear ** (1 / 2.4) - 0.055) * 255
+    picture = np.repeat(np.repeat(np.clip(back, 0, 255)[:, None], SIZE, 1)[:, :, None], 3, 2)
+    picture = picture.astype(np.uint8)
+    assert abs(measured_bar(picture, SIZE / 2) - (bottom - top)) <= 1
+    # Summing the darkness in sRGB, not linear light, would read the soft bar short.
+    column = picture[:, SIZE // 2 - 4 : SIZE // 2 + 4].astype(float).mean(axis=(1, 2))
+    centre = SIZE // 5 + int(np.argmin(column[SIZE // 5 : SIZE * 4 // 5]))
+    half = (column[centre] + column.max()) / 2
+    short = float((column < half).sum())
+    assert short < (bottom - top) - 1

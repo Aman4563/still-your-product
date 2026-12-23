@@ -94,7 +94,9 @@ def measured_bar(picture: Bytes, x: float) -> float:
     line across it. It stays exact under a soft edge from anti-aliasing, and under a gentle
     in the light, where a single white level for the whole column does not.
     """
-    column = picture[:, round(x) - 4 : round(x) + 4].astype(float).mean(axis=(1, 2))
+    grey = picture[:, round(x) - 4 : round(x) + 4].astype(float).mean(axis=(1, 2)) / 255
+    # Edge pixels of a render are a mix of covered and bare in linear light, so measure there.
+    column = np.where(grey <= 0.04045, grey / 12.92, ((grey + 0.055) / 1.055) ** 2.4)
     low, high = SIZE // 5, SIZE * 4 // 5
     centre = low + int(np.argmin(column[low:high]))
     dark = float(column[centre])

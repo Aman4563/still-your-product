@@ -284,8 +284,11 @@ class FlatEngine:
             light = np.array([-0.35, -0.8, 0.5])
             shade = 0.55 + 0.45 * np.clip(mesh.normals @ (light / np.linalg.norm(light)), 0, 1)
             colours[seen.mask] *= shade[seen.face[seen.mask]][:, None]
-        small = colours.reshape(SIZE, self.finer, SIZE, self.finer, 3).mean(axis=(1, 3))
-        found: Bytes = np.clip(np.rint(small), 0, 255).astype(np.uint8)
+        blocks = colours.reshape(SIZE, self.finer, SIZE, self.finer, 3) / 255
+        linear = np.where(blocks <= 0.04045, blocks / 12.92, ((blocks + 0.055) / 1.055) ** 2.4)
+        mixed = linear.mean(axis=(1, 3))
+        small = np.where(mixed <= 0.0031308, mixed * 12.92, 1.055 * mixed ** (1 / 2.4) - 0.055)
+        found: Bytes = np.clip(np.rint(small * 255), 0, 255).astype(np.uint8)
         return found
 
     def peak_memory(self) -> int:

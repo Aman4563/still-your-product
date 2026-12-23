@@ -18,7 +18,7 @@ pytestmark = [
 
 @pytest.fixture(scope="module")
 def engine() -> Iterator[BlenderEngine]:
-    with BlenderEngine("paths") as running:
+    with BlenderEngine("raster") as running:
         yield running
 
 
