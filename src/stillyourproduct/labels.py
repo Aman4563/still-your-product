@@ -20,7 +20,26 @@ FONTS = INVENTED / "fonts"
 LAYERS = ("base", "art", "mark", "name", "small")
 """From the back to the front: main colour, pictures, brand mark, product name, small text."""
 
+Colour = Annotated[str, Field(pattern=r"^#[0-9A-F]{6}$")]
 Millimetres = Annotated[float, Field(gt=0)]
+
+
+class NameLine(Model):
+    """The largest line of the product's name, for measuring how tall its capitals come out."""
+
+    text: Text
+    x: float
+    """A place within the line, from the left edge of the label."""
+    baseline: float
+    cap_height: Millimetres
+
+
+class Pack(Model):
+    """The parts of the pack that the label doesn't cover."""
+
+    finish: Literal["paper", "plastic", "glass", "metal"]
+    body_colour: Colour
+    cap_colour: Colour
 
 
 class Label(Model):
@@ -34,7 +53,9 @@ class Label(Model):
     """The size of the pack. A box label unfolds to its left, front and right, with the top above.
     Every other label goes once around the pack, with the middle at the front. ``flat_width`` is
     the width of a tube at its flat end."""
-    main_colour: str = Field(pattern=r"^#[0-9A-F]{6}$")
+    main_colour: Colour
+    name_line: NameLine
+    pack: Pack
     fonts: list[str] = Field(min_length=1)
     """Font files, below the fonts folder."""
 

@@ -101,11 +101,13 @@ def test_every_letter_is_in_a_bundled_font(label: Label) -> None:
 @each_label
 def test_name_is_large_enough_to_read_in_a_picture(label: Label) -> None:
     """20 px capitals in a 1024 px picture where the product fills 60% of the height."""
-    tallest = max(
-        float(text.get("font-size", "0")) * cap_height(face(label, text))
+    lines = {
+        "".join(text.itertext()): float(text.get("font-size", "0")) * cap_height(face(label, text))
         for text in group(tree(label), "name").iter(f"{SVG}text")
-    )
-    assert tallest / label.size["height"] >= 20 / (0.6 * 1024)
+    }
+    assert max(lines.values()) / label.size["height"] >= 20 / (0.6 * 1024)
+    assert label.name_line.cap_height == pytest.approx(max(lines.values()), abs=0.01)
+    assert label.name_line.cap_height == pytest.approx(lines[label.name_line.text], abs=0.01)
 
 
 @each_label
