@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 import pytest
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from render.render import FlatEngine, changed_share, look, point_on, render
 from render.scene import (
@@ -22,6 +22,7 @@ from render.scene import (
     load_scene,
     reference_shot,
 )
+from render.spike import legibility
 from render.targets import checkerboard, letter_bar, measured_bar, nearest_corner
 from stillyourproduct.labels import load_labels
 from stillyourproduct.products import Product, load_products
@@ -280,3 +281,17 @@ def test_letter_height_is_told_for_every_shot_even_when_small() -> None:
     given = Letter(u=0.5, top=0.4, bottom=0.6)
     result = render(BOX, shot(BOX), engine=FlatEngine(), letter=given)
     assert result.letter_height is not None and result.letter_height > 50
+
+
+def test_legibility_notices_blur_but_not_light() -> None:
+    """The measure used to compare engines: 1 for the same print, lower when it gets soft."""
+    scene, spot = load_scene(BOX), shot(BOX, scale=0.75)
+    camera = aim(scene.mesh, spot)
+    exact = FlatEngine().draw(scene, camera, spot, shaded=False)
+    mask = look(scene.mesh, camera).mask
+    darker = (exact * 0.75).astype(np.uint8)
+    blurred = np.asarray(Image.fromarray(exact).filter(ImageFilter.GaussianBlur(2.5)))
+    alike, contrast = legibility(darker, exact, mask)
+    assert alike > 0.97 and contrast > 0.85
+    alike, contrast = legibility(blurred, exact, mask)
+    assert alike < 0.9 or contrast < 0.8

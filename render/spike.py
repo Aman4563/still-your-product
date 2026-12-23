@@ -54,11 +54,11 @@ FULL_SET = 2970
 FULL_HOURS = 8.0
 
 
-def _fine(picture: Bytes) -> Floats:
-    """Fine detail in brightness. A logarithm takes the light out: it only multiplies."""
+def _fine(picture: Bytes, mask: Bools) -> Floats:
+    """Fine detail in brightness, as a logarithm, after taking out how bright the pack is."""
     grey = picture.astype(float) @ [0.2126, 0.7152, 0.0722] / 255
     linear = np.where(grey <= 0.04045, grey / 12.92, ((grey + 0.055) / 1.055) ** 2.4)
-    log = np.log(linear + 0.03)
+    log = np.log(linear / linear[mask].mean() + 0.05)
     size = 15
     sums = np.pad(np.pad(log, size // 2, mode="edge").cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     around = sums[size:, size:] - sums[:-size, size:] - sums[size:, :-size] + sums[:-size, :-size]
@@ -72,7 +72,7 @@ def legibility(drawn: Bytes, exact: Bytes, mask: Bools) -> tuple[float, float]:
     Uses the quarter of the 48-pixel patches in which the texture has the most fine detail: the
     print. Returns the middle correlation and the middle ratio of contrast.
     """
-    one, two = _fine(drawn), _fine(exact)
+    one, two = _fine(drawn, mask), _fine(exact, mask)
     pairs = []
     for y in range(0, SIZE - PATCH, PATCH):
         for x in range(0, SIZE - PATCH, PATCH):

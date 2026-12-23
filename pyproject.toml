@@ -27,7 +27,8 @@ packages = ["src/stillyourproduct"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--strict-markers"
+addopts = "--strict-markers -m 'not blender'"
+markers = ["blender: draws with Blender, which must be installed. Run with -m blender."]
 
 [tool.ruff]
 target-version = "py312"

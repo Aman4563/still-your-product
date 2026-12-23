@@ -16,8 +16,8 @@ from typing import Any
 import bpy  # type: ignore[import-not-found]
 import numpy as np
 
-LAMP_SHARE = 0.75
-"""How bright a white card is under each light, on average, as a share of full white."""
+BRIGHTNESS = 0.58
+"""How bright a white card facing the camera is, before light from the table and the wall."""
 ROUGHNESS = {"paper": 0.5, "plastic": 0.32, "glass": 0.12, "metal": 0.3}
 TABLE_WIDTH = {"plywood": 0.5, "dark_wood": 2.0, "concrete_floor_02": 2.0, "beige_wall_001": 3.0}
 """Metres that one picture of the surface covers, as its makers state."""
@@ -108,14 +108,14 @@ def add_light(job: dict[str, Any], size: float, middle: Any) -> None:
     background = next(node for node in nodes if node.type == "BACKGROUND")
     if job["light"] == "studio":
         background.inputs["Color"].default_value = (1, 1, 1, 1)
-        background.inputs["Strength"].default_value = 0.45
+        background.inputs["Strength"].default_value = 0.31
         camera = np.array(job["camera"]["position"]) - middle
         ahead = math.atan2(camera[1], camera[0])
         for name, turn, up, power in (("key", -0.75, 0.75, 1.0), ("fill", 0.95, 0.45, 0.4)):
             lamp = bpy.data.lights.new(name, "AREA")
             reach = 5 * size
             lamp.shape, lamp.size = "SQUARE", 3.2 * size
-            lamp.energy = power * 14 * reach**2
+            lamp.energy = power * 5.5 * reach**2
             thing = bpy.data.objects.new(name, lamp)
             flat = math.cos(up)
             towards = np.array(
@@ -134,14 +134,23 @@ def add_light(job: dict[str, Any], size: float, middle: Any) -> None:
     source = nodes.new("ShaderNodeTexCoord")
     links.new(source.outputs["Generated"], place.inputs["Vector"])
     links.new(place.outputs["Vector"], image.inputs["Vector"])
-    # Bring every surrounding to the same average brightness.
+    # Expose for the front of the pack, as a photographer would: add up the light that reaches a
+    # card facing the camera from above the table.
     wide, high = image.image.size
     pixels = np.empty(wide * high * 4, dtype=np.float32)
     image.image.pixels.foreach_get(pixels)
     bright = pixels.reshape(high, wide, 4)[..., :3] @ [0.2126, 0.7152, 0.0722]
-    rows = np.cos((np.arange(high) + 0.5) / high * math.pi - math.pi / 2)
-    average = float((bright.mean(axis=1) * rows).sum() / rows.sum())
-    background.inputs["Strength"].default_value = LAMP_SHARE * 1.35 / average
+    up = ((np.arange(high) + 0.5) / high - 0.5)[:, None] * math.pi
+    around = ((np.arange(wide) + 0.5) / wide - 0.5) * 2 * math.pi
+    x, y = np.cos(around) * np.cos(up), -np.sin(around) * np.cos(up)
+    turn = -math.radians(job["seed"] % 360)
+    towards = np.array(job["camera"]["position"]) - middle
+    towards = towards[:2] / np.linalg.norm(towards[:2])
+    facing = (x * math.cos(turn) - y * math.sin(turn)) * towards[0]
+    facing += (x * math.sin(turn) + y * math.cos(turn)) * towards[1]
+    each = np.cos(up) * (math.pi / high) * (2 * math.pi / wide)
+    reaching = float((bright * np.maximum(facing, 0) * (up > 0) * each).sum()) / math.pi
+    background.inputs["Strength"].default_value = BRIGHTNESS / reaching
 
 
 def set_engine(kind: str, samples: int, size: int) -> None:
