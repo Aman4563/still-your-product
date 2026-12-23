@@ -88,8 +88,25 @@ def nearest_corner(picture: Bytes, near: list[float], reach: int = 6) -> tuple[f
 
 
 def measured_bar(picture: Bytes, x: float) -> float:
-    """Height of the dark bar that crosses column ``x``, in parts of a pixel."""
+    """Height of the dark bar that crosses column ``x``, in pixels.
+
+    Adds up the darkness against a white level read on each side of the bar and joined by a straight
+    line across it. It stays exact under a soft edge from anti-aliasing, and under a gentle
+    in the light, where a single white level for the whole column does not.
+    """
     column = picture[:, round(x) - 4 : round(x) + 4].astype(float).mean(axis=(1, 2))
-    inside = column[SIZE // 5 : SIZE * 4 // 5]
-    dark, light = inside.min(), np.median(inside)
-    return float(((light - inside) / (light - dark)).clip(0, 1).sum())
+    low, high = SIZE // 5, SIZE * 4 // 5
+    centre = low + int(np.argmin(column[low:high]))
+    dark = float(column[centre])
+    half = (dark + float(column.max())) / 2
+    top, bottom = centre, centre
+    while top > low and column[top] < half:
+        top -= 1
+    while bottom < high - 1 and column[bottom] < half:
+        bottom += 1
+    pad = 12
+    a, b = max(low, top - pad), min(high - 1, bottom + pad)
+    rows = np.arange(a, b + 1)
+    baseline = np.interp(rows, [a, b], [column[a], column[b]])
+    darkness = np.clip((baseline - column[a : b + 1]) / np.maximum(baseline - dark, 1e-6), 0, 1)
+    return float(darkness.sum())

@@ -346,3 +346,22 @@ def test_legibility_notices_blur_but_not_light() -> None:
     assert alike > 0.97 and contrast > 0.85
     alike, contrast = legibility(blurred, exact, mask)
     assert alike < 0.9 or contrast < 0.8
+
+
+def test_bar_height_is_steady_under_blur_and_a_gradient() -> None:
+    """The letter-height measure must not drift when a render softens edges or lights unevenly."""
+    picture = np.full((SIZE, SIZE, 3), 235.0)
+    top, bottom = 400, 480
+    picture[top:bottom] = 15
+    picture *= np.linspace(1.0, 0.75, SIZE)[:, None, None]  # darker towards the bottom
+    k = np.exp(-0.5 * (np.arange(-8, 9) / 2.5) ** 2)
+    k /= k.sum()
+    soft = np.apply_along_axis(lambda col: np.convolve(col, k, mode="same"), 0, picture)
+    column = SIZE / 2
+    assert abs(measured_bar(soft.astype(np.uint8), column) - (bottom - top)) <= 1
+    # Adding up the darkness, the old way, is thrown off by the gradient.
+    grey = soft[:, SIZE // 2 - 4 : SIZE // 2 + 4].mean(axis=(1, 2))
+    inside = grey[SIZE // 5 : SIZE * 4 // 5]
+    light, dark = np.median(inside), inside.min()
+    old = float(((light - inside) / (light - dark)).clip(0, 1).sum())
+    assert abs(old - (bottom - top)) > 3
