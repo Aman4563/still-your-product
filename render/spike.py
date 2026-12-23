@@ -10,11 +10,13 @@ import argparse
 import hashlib
 import itertools
 import json
+import math
 import statistics
 import sys
 import time
 from collections.abc import Sequence
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 from PIL import Image
@@ -97,6 +99,8 @@ def legibility(drawn: Bytes, exact: Bytes, mask: Bools) -> tuple[float, float]:
 def flag(alike: float, contrast: float) -> str | None:
     """Why a single shot needs a person to look, or None. A full run flags every shot below a floor
     and shows it for review; it is never quietly accepted or dropped."""
+    if math.isnan(alike) or math.isnan(contrast):
+        return f"not measurable (match {alike}, contrast {contrast})"
     if contrast < CONTRAST_WORST:
         return f"low contrast {contrast:.3f}"
     if alike < ALIKE_WORST:
@@ -197,6 +201,55 @@ def repeats(
     }
 
 
+def verdict(
+    rows: list[dict[str, object]],
+    places: dict[str, float],
+    repeat: dict[str, object],
+    calc_peak_gb: float,
+    engine_name: str = "",
+) -> dict[str, object]:
+    """Judge a finished run from its rows, with no rendering. flag() is called on every shot; a shot
+    below a floor (or not measurable) is named in `flagged` and fails the `legible` limit, so the
+    run fails. This is the batch's flag-for-review safety net, exercised without Blender."""
+    seconds = statistics.median(float(str(row["seconds"])) for row in rows)
+    alike_all = [float(str(row["alike"])) for row in rows]
+    contrast_all = [float(str(row["contrast"])) for row in rows]
+    flagged = [
+        f"{row['product']} shot {row['shot']}: {reason}"
+        for row in rows
+        if (reason := flag(float(str(row["alike"])), float(str(row["contrast"]))))
+    ]
+    median_with = statistics.median(float(str(r["with_scoring"])) for r in rows)
+    hours = median_with * FULL_SET / 3600
+    summary: dict[str, object] = {
+        "engine": engine_name,
+        "median_seconds": seconds,
+        "slowest": max(float(str(row["seconds"])) for row in rows),
+        "median_with_scoring": median_with,
+        "peak_gb": max(float(str(row["peak_gb"])) for row in rows),
+        "calculations_peak_gb": round(calc_peak_gb, 2),
+        "alike": statistics.median(alike_all),
+        "alike_worst": min(alike_all),
+        "contrast": statistics.median(contrast_all),
+        "contrast_worst": min(contrast_all),
+        "flagged": flagged,
+        "picture_spread": repeat,
+        "places": places,
+        "full_set_hours": round(hours, 1),
+    }
+    summary["limits_met"] = {
+        "time": seconds <= SECONDS,
+        "memory": float(str(summary["peak_gb"])) <= MEMORY / 1024**3,
+        "legible": statistics.median(alike_all) >= ALIKE
+        and statistics.median(contrast_all) >= CONTRAST
+        and not flagged,
+        "places": all(v <= (2 if "corner" in k else 1) for k, v in places.items()),
+        "scoring_identical": bool(repeat["exact_identical"]),
+        "full_set": hours <= FULL_HOURS,
+    }
+    return summary
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kind", choices=["paths", "raster"])
@@ -242,39 +295,12 @@ def main() -> int:
         again_scene = load_scene(again, scans=options.scans)
         repeat = repeats(engine, again, again_scene, folder)
     print(json.dumps(repeat, indent=2), flush=True)
-    seconds = statistics.median(float(str(row["seconds"])) for row in rows)
-    alike_all = [float(str(row["alike"])) for row in rows]
-    flagged = [f"{row['product']} shot {row['shot']}: {row['flag']}" for row in rows if row["flag"]]
-    summary = {
-        "engine": engine.name,
-        "median_seconds": seconds,
-        "slowest": max(float(str(row["seconds"])) for row in rows),
-        "median_with_scoring": statistics.median(float(str(r["with_scoring"])) for r in rows),
-        "peak_gb": max(float(str(row["peak_gb"])) for row in rows),
-        "calculations_peak_gb": round(exact_engine.peak_memory() / 1024**3, 2),
-        "alike": statistics.median(alike_all),
-        "alike_worst": min(alike_all),
-        "contrast": statistics.median(float(str(row["contrast"])) for row in rows),
-        "contrast_worst": min(float(str(row["contrast"])) for row in rows),
-        "flagged": flagged,
-        "picture_spread": repeat,
-        "places": places,
-    }
-    hours = float(str(summary["median_with_scoring"])) * FULL_SET / 3600
-    summary["full_set_hours"] = round(hours, 1)
-    limits = {
-        "time": seconds <= SECONDS,
-        "memory": float(str(summary["peak_gb"])) <= MEMORY / 1024**3,
-        "legible": float(str(summary["alike"])) >= ALIKE
-        and float(str(summary["contrast"])) >= CONTRAST
-        and not flagged,
-        "places": all(v <= (2 if "corner" in k else 1) for k, v in places.items()),
-        "scoring_identical": bool(repeat["exact_identical"]),
-        "full_set": hours <= FULL_HOURS,
-    }
-    summary["limits_met"] = limits
+    summary = verdict(rows, places, repeat, exact_engine.peak_memory() / 1024**3, engine.name)
     (folder / "result.json").write_text(json.dumps([summary, rows], indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
+    for line in cast(list[str], summary["flagged"]):
+        print("FLAGGED FOR REVIEW:", line, flush=True)
+    limits = cast(dict[str, bool], summary["limits_met"])
     return 0 if all(limits.values()) else 1
 
 

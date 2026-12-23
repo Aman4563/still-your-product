@@ -6,7 +6,15 @@ from PIL import Image, ImageFilter
 
 from render.render import FlatEngine, look, render
 from render.scene import SIZE, Altered, Box, aim, load_scene, reference_shot
-from render.spike import ALIKE_WORST, CONTRAST_WORST, fingerprint, flag, legibility, spread
+from render.spike import (
+    ALIKE_WORST,
+    CONTRAST_WORST,
+    fingerprint,
+    flag,
+    legibility,
+    spread,
+    verdict,
+)
 from stillyourproduct.products import load_products
 
 DEV = {p.id: p for p in load_products("dev") if p.origin == "invented"}
@@ -50,6 +58,47 @@ def test_flag_marks_a_shot_below_either_floor() -> None:
     assert flag(ALIKE_WORST - 0.01, 0.99) is not None
     assert "contrast" in flag(0.99, 0.2)  # type: ignore[operator]
     assert "match" in flag(0.2, 0.99)  # type: ignore[operator]
+
+
+def test_flag_never_passes_a_not_measurable_shot() -> None:
+    """A flat patch can make legibility return NaN; a NaN must be flagged, never passed as good."""
+    assert flag(float("nan"), 0.99) is not None
+    assert flag(0.99, float("nan")) is not None
+    assert flag(float("nan"), float("nan")) is not None
+
+
+def _rows(*contrasts: float) -> list[dict[str, object]]:
+    return [
+        {
+            "product": "pack",
+            "shot": number,
+            "seconds": 1.0,
+            "with_scoring": 1.1,
+            "alike": 0.98,
+            "contrast": contrast,
+            "flag": flag(0.98, contrast),
+            "peak_gb": 1.5,
+        }
+        for number, contrast in enumerate(contrasts)
+    ]
+
+
+_PLACES = {"corner at 0": 0.5, "letter at 0": 0.1, "corner at 30": 0.7, "letter at 30": 0.1}
+_REPEAT = {"exact_identical": True, "worst_raw_level_diff": 1, "worst_jpeg_level_diff": 12}
+
+
+def test_a_below_floor_shot_fails_the_run_and_is_named() -> None:
+    """The batch calls flag on every shot; one shot below a floor fails the run and is reported."""
+    good = verdict(_rows(0.80, 0.76, 0.74), _PLACES, _REPEAT, 1.0)
+    assert good["flagged"] == []
+    assert good["limits_met"]["legible"] is True
+    assert all(good["limits_met"].values())
+
+    bad = verdict(_rows(0.80, 0.30, 0.74), _PLACES, _REPEAT, 1.0)
+    assert bad["flagged"]  # the bad shot is named, not dropped
+    assert any("shot 1" in line for line in bad["flagged"])
+    assert bad["limits_met"]["legible"] is False
+    assert not all(bad["limits_met"].values())  # so main() exits non-zero
 
 
 def test_spread_counts_pixels_that_differ_by_more_than_two_levels() -> None:
