@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 263.89 88" width="263.89mm" height="88mm">
+<title>Brundavola instant coffee</title>
+<defs>
+<clipPath id="low"><rect x="0" y="0" width="263.89" height="88"/></clipPath><g id="spare-mark"><rect x="-8" y="-8" width="16" height="16" fill="none" rx="2" stroke="#E2B65B" stroke-width=".9"/><g transform="translate(0 0) rotate(45) scale(1.1)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#E2B65B"/><path d="M.4 -5 C-2 -1.6 2.4 1.4 -.2 5" fill="none" stroke="#6B2737" stroke-width=".9"/></g></g>
+</defs>
+<g id="base">
+<rect class="main" x="0" y="0" width="263.89" height="88" fill="#6B2737"/>
+</g>
+<g id="art">
+<g clip-path="url(#low)"><path d="M109.95 93.55 L110.08 91.58 L-16.97 75.98 L-18.04 92.43Z" fill="#7E3143"/><path d="M110.82 87.87 L111.45 86 L-7.23 38.05 L-12.53 53.67Z" fill="#7E3143"/><path d="M113.12 82.61 L114.22 80.97 L12 3.93 L2.83 17.65Z" fill="#7E3143"/><path d="M116.71 78.13 L118.2 76.82 L39.39 -24.04 L27 -13.17Z" fill="#7E3143"/><path d="M121.34 74.73 L123.11 73.85 L73.1 -43.97 L58.31 -36.68Z" fill="#7E3143"/><path d="M126.69 72.64 L128.63 72.25 L110.81 -54.5 L94.64 -51.29Z" fill="#7E3143"/><path d="M132.4 72 L134.37 72.13 L149.97 -54.91 L133.51 -55.99Z" fill="#7E3143"/><path d="M138.07 72.87 L139.95 73.51 L187.9 -45.17 L172.28 -50.48Z" fill="#7E3143"/><path d="M143.33 75.18 L144.98 76.28 L222.01 -25.95 L208.3 -35.11Z" fill="#7E3143"/><path d="M147.82 78.77 L149.12 80.25 L249.99 1.45 L239.12 -10.95Z" fill="#7E3143"/><path d="M151.22 83.39 L152.1 85.17 L269.92 35.15 L262.63 20.36Z" fill="#7E3143"/><path d="M153.31 88.74 L153.7 90.68 L280.45 72.87 L277.23 56.69Z" fill="#7E3143"/></g>
+<rect x="0" y="0" width="263.89" height="2.4" fill="#E2B65B"/>
+<rect x="0" y="3.4" width="263.89" height="0.6" fill="#E2B65B"/>
+<rect x="0" y="85.6" width="263.89" height="2.4" fill="#E2B65B"/>
+<rect x="0" y="84" width="263.89" height="0.6" fill="#E2B65B"/>
+<circle cx="131.95" cy="94" r="24" fill="#E2B65B"/>
+<circle cx="131.95" cy="94" r="22.8" fill="#2C0F18"/>
+<circle cx="131.95" cy="94" r="19" fill="#F8E9D2"/>
+<circle cx="131.95" cy="94" r="17" fill="#8A4B22"/>
+<circle cx="131.95" cy="94" r="14" fill="#B87434"/>
+<path d="M124.95 86 C127.95 81 135.95 82 138.95 86" fill="none" stroke="#F8E9D2" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="107.95" y1="44" x2="155.95" y2="44" stroke="#E2B65B" stroke-width="0.35"/>
+<g transform="translate(91.05 74) scale(0.32)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#E2B65B"/></g>
+<g transform="translate(94.45 74) scale(0.32)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#E2B65B"/></g>
+<g transform="translate(97.85 74) scale(0.32)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#E2B65B"/></g>
+<g transform="translate(101.25 74) scale(0.32)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#E2B65B"/></g>
+<g transform="translate(104.65 74) scale(0.32)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#E2B65B"/></g>
+<g transform="translate(108.05 74) scale(0.32)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#8A4553"/></g>
+</g>
+<g id="mark">
+<g id="symbol"><g transform="translate(131.95 17.4)"><circle cx="0" cy="0" r="9" fill="none" stroke="#E2B65B" stroke-width=".9"/><g transform="translate(-2.4 0.4) rotate(-28) scale(0.92)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#E2B65B"/><path d="M.4 -5 C-2 -1.6 2.4 1.4 -.2 5" fill="none" stroke="#6B2737" stroke-width=".9"/></g><g transform="translate(3.2 0.8) rotate(24) scale(0.8)"><ellipse cx="0" cy="0" rx="3.6" ry="5.2" fill="#F8E9D2"/><path d="M.4 -5 C-2 -1.6 2.4 1.4 -.2 5" fill="none" stroke="#6B2737" stroke-width=".9"/></g></g></g>
+<text x="131.95" y="40.4" font-family="Abril Fatface" font-size="10.45" fill="#E2B65B" text-anchor="middle">Brundavola</text>
+</g>
+<g id="name">
+<text x="131.95" y="53" font-family="Old Standard TT" font-weight="700" font-size="7.27" fill="#F8E9D2" text-anchor="middle" letter-spacing="0.42">DARK ROAST</text>
+<text x="131.95" y="60.4" font-family="Old Standard TT" font-size="4.66" fill="#F8E9D2" text-anchor="middle">freeze-dried instant coffee</text>
+</g>
+<g id="small">
+<text x="99.55" y="80.6" font-family="Old Standard TT" font-weight="700" font-size="3.4" fill="#E2B65B" text-anchor="middle">STRENGTH 5</text>
+<text x="160.95" y="80.6" font-family="Old Standard TT" font-weight="700" font-size="5.6" fill="#E2B65B" text-anchor="middle">100 g</text>
+<text x="8" y="14.12" font-family="Old Standard TT" font-weight="700" font-size="5.12" fill="#F8E9D2">Brewed, then frozen</text>
+<text x="8" y="19.08" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">We brew it strong in a proper pot,</text>
+<text x="8" y="22.98" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">freeze it at 40 below and draw the ice</text>
+<text x="8" y="26.89" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">off. What stays are these brown</text>
+<text x="8" y="30.79" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">crystals, about 55 cups of them.</text>
+<line x1="8" y1="34.15" x2="64" y2="34.15" stroke="#E2B65B" stroke-width="0.2"/><text x="8" y="41.19" font-family="Old Standard TT" font-weight="700" font-size="5.12" fill="#F8E9D2">To serve</text>
+<text x="8" y="46.15" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">One heaped teaspoon (1.8 g), 200 ml of</text>
+<text x="8" y="50.06" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">water just off the boil. For iced coffee,</text>
+<text x="8" y="53.96" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">melt it in a spoon of hot water before</text>
+<text x="8" y="57.86" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">the ice goes in.</text>
+<line x1="8" y1="60.42" x2="64" y2="60.42" stroke="#E2B65B" stroke-width="0.2"/><text x="8" y="65.54" font-family="Old Standard TT" font-size="3.2" fill="#F8E9D2">Ingredients: coffee. Contains caffeine.</text>
+<text x="199.89" y="13.96" font-family="Old Standard TT" font-weight="700" font-size="4.96" fill="#F8E9D2">Three origins</text>
+<text x="199.89" y="18.92" font-family="Old Standard TT" font-weight="700" font-size="2.94" fill="#F8E9D2">Brazil, natural</text><text x="255.89" y="18.92" font-family="Old Standard TT" font-weight="700" font-size="2.94" fill="#F8E9D2" text-anchor="end">60%</text><line x1="199.89" y1="19.91" x2="255.89" y2="19.91" stroke="#E2B65B" stroke-width="0.12"/>
+<text x="199.89" y="23.11" font-family="Old Standard TT" font-size="2.94" fill="#F8E9D2">Vietnam, washed robusta</text><text x="255.89" y="23.11" font-family="Old Standard TT" font-size="2.94" fill="#F8E9D2" text-anchor="end">25%</text><line x1="199.89" y1="24.1" x2="255.89" y2="24.1" stroke="#E2B65B" stroke-width="0.12"/>
+<text x="199.89" y="27.29" font-family="Old Standard TT" font-size="2.94" fill="#F8E9D2">Honduras, washed</text><text x="255.89" y="27.29" font-family="Old Standard TT" font-size="2.94" fill="#F8E9D2" text-anchor="end">15%</text><line x1="199.89" y1="28.28" x2="255.89" y2="28.28" stroke="#E2B65B" stroke-width="0.12"/>
+<text x="199.89" y="33.18" font-family="Old Standard TT" font-size="3.1" fill="#F8E9D2">Close the lid tightly. Damp air turns the</text>
+<text x="199.89" y="36.96" font-family="Old Standard TT" font-size="3.1" fill="#F8E9D2">crystals to toffee. Once open, drink within</text>
+<text x="199.89" y="40.74" font-family="Old Standard TT" font-size="3.1" fill="#F8E9D2">2 months.</text>
+<g transform="translate(199.89 44.22)"><rect x="0" y="0" width="40" height="20" fill="#fff"/><path d="M3.19 1.4h0.35V15.63h-0.35ZM3.89 1.4h0.71V15.63h-0.71ZM5.31 1.4h0.71V15.63h-0.71ZM6.73 1.4h0.35V15.63h-0.35ZM8.14 1.4h0.71V15.63h-0.71ZM9.91 1.4h0.35V15.63h-0.35ZM10.97 1.4h1.06V15.63h-1.06ZM12.39 1.4h0.71V15.63h-0.71ZM13.81 1.4h1.42V15.63h-1.42ZM16.28 1.4h1.42V15.63h-1.42ZM18.05 1.4h0.35V15.63h-0.35ZM19.12 1.4h0.35V15.63h-0.35ZM20.18 1.4h1.42V15.63h-1.42ZM22.3 1.4h0.35V15.63h-0.35ZM23.72 1.4h0.35V15.63h-0.35ZM24.78 1.4h0.35V15.63h-0.35ZM25.49 1.4h0.71V15.63h-0.71ZM26.55 1.4h0.35V15.63h-0.35ZM27.26 1.4h1.06V15.63h-1.06ZM29.03 1.4h1.06V15.63h-1.06ZM30.44 1.4h0.35V15.63h-0.35ZM31.5 1.4h0.71V15.63h-0.71ZM32.92 1.4h0.71V15.63h-0.71ZM33.98 1.4h1.06V15.63h-1.06ZM35.4 1.4h1.42V15.63h-1.42Z" fill="#111"/><text x="20" y="19.05" font-family="Old Standard TT" font-size="3.72" fill="#111" text-anchor="middle" letter-spacing="0.45">1 080101 269738</text></g><text x="199.89" y="70.09" font-family="Old Standard TT" font-size="3.1" fill="#F8E9D2">Brundavola Coffee Works, Dock Road</text>
+<text x="199.89" y="73.88" font-family="Old Standard TT" font-size="3.1" fill="#F8E9D2">51. Use by: see base.</text>
+
+</g>
+</svg>

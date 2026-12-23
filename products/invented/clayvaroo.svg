@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 185" width="240mm" height="185mm">
+<title>Clayvaroo soft modelling clay</title>
+<defs>
+<clipPath id="f"><rect x="45" y="45" width="150" height="140"/></clipPath><g id="spare-mark"><path d="M-22 0 C-24 -14 -6 -18 4 -14 C20 -18 26 -4 20 6 C10 16 -20 16 -22 0Z" fill="#FFD23F"/><circle cx="-6" cy="-3" r="3.4" fill="#5B3E96"/><path d="M15 0 L10.75 2 L10.16 6.66 L6.95 3.23 L2.34 4.11 L4.6 0 L2.34 -4.11 L6.95 -3.23 L10.16 -6.66 L10.75 -2Z" fill="#F0567A"/></g>
+</defs>
+<g id="base">
+<path class="main" d="M45 0H195V45H240V185H0V45H45Z" fill="#1FA6A0"/>
+</g>
+<g id="art">
+<g clip-path="url(#f)"><path d="M45 140 C62 126 78 146 98 136 C120 124 140 150 162 136 C176 128 186 134 195 128 V185 H45Z" fill="#FFD23F"/><path d="M60 178 C62 166 78 164 82 172 C86 181 98 180 99 170 C100 160 110 160 111 168" fill="none" stroke="#F0567A" stroke-width="8" stroke-linecap="round"/><path d="M60 178 C62 166 78 164 82 172 C86 181 98 180 99 170 C100 160 110 160 111 168" fill="none" stroke="#FF8FA8" stroke-width="2" stroke-linecap="round" transform="translate(-1 -2)"/><path d="M121 177 C116 177 117 173 122 172.5 L160 170 C163 167 161 160 166 158.5 C172 158 173 166 171 171 C169 177 163 178 158 178Z" fill="#8CCB4E"/><circle cx="142" cy="161" r="13.5" fill="#5B3E96"/><path d="M142 161 m0 0 c3 -3 7 1 4 5 c-4 5 -12 1 -11 -6 c1 -8 12 -11 17 -5" fill="none" stroke="#B79CE6" stroke-width="2.6" stroke-linecap="round"/><path d="M165 159 l-2 -7 M169 159 l2 -7" fill="none" stroke="#8CCB4E" stroke-width="1.8" stroke-linecap="round"/><circle cx="163" cy="151" r="1.7" fill="#8CCB4E"/><circle cx="171" cy="151" r="1.7" fill="#8CCB4E"/><path d="M191.08 172.81 L185 174 L182.13 179.5 L179.12 174.09 L173.01 173.06 L177.22 168.52 L176.31 162.39 L181.93 165 L187.47 162.24 L186.73 168.39Z" fill="#FF8A3C" stroke="#FF8A3C" stroke-width="3" stroke-linejoin="round"/></g>
+<g transform="translate(66 151)"><circle cx="0" cy="0" r="11" fill="#5B3E96"/></g>
+<rect x="6" y="66" width="15" height="11" fill="#F0567A" rx="4"/>
+<rect x="23" y="66" width="15" height="11" fill="#FFD23F" rx="4"/>
+<rect x="6" y="79" width="15" height="11" fill="#5B3E96" rx="4"/>
+<rect x="23" y="79" width="15" height="11" fill="#FF8A3C" rx="4"/>
+<rect x="6" y="92" width="15" height="11" fill="#8CCB4E" rx="4"/>
+<rect x="23" y="92" width="15" height="11" fill="#FFFFFF" rx="4"/>
+<rect x="6" y="105" width="15" height="11" fill="#3C78D8" rx="4"/>
+<rect x="23" y="105" width="15" height="11" fill="#7A4A2B" rx="4"/>
+</g>
+<g id="mark">
+<g id="symbol"><path d="M58.0 82 C52.0 60 80.0 53 102.0 56 C122.0 59 142.0 50 162.0 54 C186.0 58 190.0 78 181.0 88 C170.0 100 142.0 94 122.0 97 C96.0 101 62.0 100 58.0 82Z" fill="#F0567A"/><path d="M66.0 72 C68.0 64 78.0 60 88.0 60" fill="none" stroke="#FF9DB3" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="64" y="82.5" dy="0 -2 3 -3 2 1 -3 3 -2" font-family="Chango" font-size="17.05" fill="#FFFFFF">clayvaroo</text>
+</g>
+<g id="name">
+<text x="120" y="111.5" font-family="Sniglet" font-weight="800" font-size="10.64" fill="#FFFFFF" text-anchor="middle">SOFT MODELLING CLAY</text>
+<text x="120" y="121" font-family="Sniglet" font-size="8" fill="#0B4F4C" text-anchor="middle">8 colours that never dry out</text>
+</g>
+<g id="small">
+<text x="66" y="150.8" font-family="Sniglet" font-weight="800" font-size="4.4" fill="#FFFFFF" text-anchor="middle">8 x 50 g</text>
+<text x="66" y="156.4" font-family="Sniglet" font-size="4.6" fill="#FFFFFF" text-anchor="middle">400 g</text>
+<text x="188" y="142.5" font-family="Sniglet" font-weight="800" font-size="4.8" fill="#5B3E96" text-anchor="end">Age 3+</text>
+<text x="120" y="25" font-family="Chango" font-size="17" fill="#FFFFFF" text-anchor="middle">clayvaroo</text>
+<text x="120" y="35" font-family="Sniglet" font-size="6" fill="#0B4F4C" text-anchor="middle">soft modelling clay</text>
+<text x="22.5" y="57.5" font-family="Sniglet" font-weight="800" font-size="6.4" fill="#FFFFFF" text-anchor="middle">Inside</text>
+<text x="5" y="127.6" font-family="Sniglet" font-weight="800" font-size="4.78" fill="#FFFFFF">Make a snail</text>
+<text x="5" y="133.03" font-family="Sniglet" font-size="3.5" fill="#FFFFFF">1. Roll a long snake. 2.</text>
+<text x="5" y="137.3" font-family="Sniglet" font-size="3.5" fill="#FFFFFF">Curl it up tight. 3. Press</text>
+<text x="5" y="141.56" font-family="Sniglet" font-size="3.5" fill="#FFFFFF">it on a fat green slug.</text>
+<text x="5" y="145.84" font-family="Sniglet" font-size="3.5" fill="#FFFFFF">4. Add two horns.</text>
+<text x="5" y="153.64" font-family="Sniglet" font-size="3.5" fill="#FFFFFF">Warm the clay</text>
+<text x="5" y="157.91" font-family="Sniglet" font-size="3.5" fill="#FFFFFF">between your palms</text>
+<text x="5" y="162.18" font-family="Sniglet" font-size="3.5" fill="#FFFFFF">and it gets softer.</text>
+<text x="200" y="59.28" font-family="Sniglet" font-weight="800" font-size="4.57" fill="#FFFFFF">Good to know</text>
+<text x="200" y="64.39" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">Keep it off carpets,</text>
+<text x="200" y="68.42" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">curtains and wallpaper.</text>
+<text x="200" y="72.45" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">Wipe tables with warm</text>
+<text x="200" y="76.47" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">soapy water. It is not</text>
+<text x="200" y="80.5" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">food. Contains WHEAT.</text>
+<text x="200" y="86.44" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">Made of flour, water,</text>
+<text x="200" y="90.46" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">salt, plant oil, colour</text>
+<text x="200" y="94.49" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">and a little vanilla scent.</text>
+<text x="200" y="100.43" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">Warning: not for</text>
+<text x="200" y="104.46" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">children under 3 years.</text>
+<text x="200" y="108.48" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">Small parts can be</text>
+<text x="200" y="112.51" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">swallowed.</text>
+<g transform="translate(200 116.65)"><rect x="0" y="0" width="35" height="21" fill="#fff"/><path d="M2.79 1.47h0.62V17.18h-0.62ZM4.03 1.47h0.31V17.18h-0.31ZM5.27 1.47h0.62V17.18h-0.62ZM6.19 1.47h0.93V17.18h-0.93ZM7.74 1.47h1.24V17.18h-1.24ZM9.91 1.47h1.24V17.18h-1.24ZM11.46 1.47h1.24V17.18h-1.24ZM13.32 1.47h0.31V17.18h-0.31ZM13.94 1.47h0.31V17.18h-0.31ZM14.56 1.47h1.24V17.18h-1.24ZM16.42 1.47h0.31V17.18h-0.31ZM17.35 1.47h0.62V17.18h-0.62ZM18.58 1.47h0.31V17.18h-0.31ZM19.2 1.47h0.31V17.18h-0.31ZM20.13 1.47h1.24V17.18h-1.24ZM21.99 1.47h0.31V17.18h-0.31ZM23.23 1.47h1.24V17.18h-1.24ZM24.78 1.47h1.24V17.18h-1.24ZM26.33 1.47h0.31V17.18h-0.31ZM27.26 1.47h0.62V17.18h-0.62ZM28.81 1.47h1.24V17.18h-1.24ZM30.35 1.47h0.31V17.18h-0.31ZM30.97 1.47h0.93V17.18h-0.93ZM32.52 1.47h0.31V17.18h-0.31Z" fill="#111"/><text x="17.5" y="20.17" font-family="Sniglet" font-size="3.33" fill="#111" text-anchor="middle" letter-spacing="0.4">2 784608 047605</text></g><text x="200" y="144.26" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">Clayvaroo Toys, Jumble</text>
+<text x="200" y="148.29" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">Lane 8</text>
+<g transform="translate(200 151.52)"><g transform="translate(4 4) scale(1.053)"><g transform="rotate(0 0 0)"><path d="M-1.6 -1.9 L0 -3.2 L1.7 -1.6" fill="none" stroke="#FFFFFF" stroke-width=".75"/><path d="M2.6 -2.6 L2.4 -0.2 L0.5 -1.5Z" fill="#FFFFFF"/></g><g transform="rotate(120 0 0)"><path d="M-1.6 -1.9 L0 -3.2 L1.7 -1.6" fill="none" stroke="#FFFFFF" stroke-width=".75"/><path d="M2.6 -2.6 L2.4 -0.2 L0.5 -1.5Z" fill="#FFFFFF"/></g><g transform="rotate(240 0 0)"><path d="M-1.6 -1.9 L0 -3.2 L1.7 -1.6" fill="none" stroke="#FFFFFF" stroke-width=".75"/><path d="M2.6 -2.6 L2.4 -0.2 L0.5 -1.5Z" fill="#FFFFFF"/></g></g></g><text x="200" y="163.82" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">Box: paper bin. Bags:</text>
+<text x="200" y="167.85" font-family="Sniglet" font-size="3.3" fill="#FFFFFF">check locally.</text>
+
+</g>
+</svg>

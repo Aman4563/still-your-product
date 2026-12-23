@@ -1,0 +1,407 @@
+[
+  {
+    "id": "rugsvarde",
+    "brand": "Rugsvarde",
+    "product": "Dark rye crispbread",
+    "shape": "box",
+    "size": {
+      "width": 130,
+      "height": 170,
+      "depth": 60
+    },
+    "main_colour": "#1F5F7E",
+    "fonts": [
+      "barlowcondensed/BarlowCondensed-Regular.ttf",
+      "barlowcondensed/BarlowCondensed-SemiBold.ttf",
+      "bevan/Bevan-Regular.ttf"
+    ]
+  },
+  {
+    "id": "tarrowmere",
+    "brand": "Tarrowmere",
+    "product": "Evening Black tea",
+    "shape": "box",
+    "size": {
+      "width": 120,
+      "height": 125,
+      "depth": 70
+    },
+    "main_colour": "#2E5E4B",
+    "fonts": [
+      "cinzeldecorative/CinzelDecorative-Bold.ttf",
+      "crimsontext/CrimsonText-Regular.ttf",
+      "crimsontext/CrimsonText-Italic.ttf",
+      "crimsontext/CrimsonText-SemiBold.ttf"
+    ]
+  },
+  {
+    "id": "quillavert",
+    "brand": "Quillavert",
+    "product": "Violet and oat soap",
+    "shape": "box",
+    "size": {
+      "width": 72,
+      "height": 102,
+      "depth": 34
+    },
+    "main_colour": "#B7A2CF",
+    "fonts": [
+      "didactgothic/DidactGothic-Regular.ttf",
+      "poiretone/PoiretOne-Regular.ttf"
+    ]
+  },
+  {
+    "id": "semolando",
+    "brand": "Semolando",
+    "product": "Rigatoni pasta",
+    "shape": "box",
+    "size": {
+      "width": 105,
+      "height": 190,
+      "depth": 50
+    },
+    "main_colour": "#C9552F",
+    "fonts": [
+      "firasanscondensed/FiraSansCondensed-Regular.ttf",
+      "firasanscondensed/FiraSansCondensed-Bold.ttf",
+      "oleoscript/OleoScript-Bold.ttf"
+    ]
+  },
+  {
+    "id": "wattlerook",
+    "brand": "Wattlerook",
+    "product": "Globe LED lamp",
+    "shape": "box",
+    "size": {
+      "width": 66,
+      "height": 116,
+      "depth": 66
+    },
+    "main_colour": "#F0B323",
+    "fonts": [
+      "righteous/Righteous-Regular.ttf",
+      "sairacondensed/SairaCondensed-Regular.ttf",
+      "sairacondensed/SairaCondensed-Bold.ttf"
+    ]
+  },
+  {
+    "id": "clayvaroo",
+    "brand": "Clayvaroo",
+    "product": "Soft modelling clay",
+    "shape": "box",
+    "size": {
+      "width": 150,
+      "height": 140,
+      "depth": 45
+    },
+    "main_colour": "#1FA6A0",
+    "fonts": [
+      "chango/Chango-Regular.ttf",
+      "sniglet/Sniglet-Regular.ttf",
+      "sniglet/Sniglet-ExtraBold.ttf"
+    ]
+  },
+  {
+    "id": "collemurra",
+    "brand": "Collemurra",
+    "product": "Olio Nuovo olive oil",
+    "shape": "bottle",
+    "size": {
+      "diameter": 70,
+      "label_height": 118,
+      "height": 250
+    },
+    "main_colour": "#DCCB97",
+    "fonts": [
+      "forum/Forum-Regular.ttf",
+      "spectral/Spectral-Regular.ttf",
+      "spectral/Spectral-Italic.ttf",
+      "spectral/Spectral-SemiBold.ttf"
+    ]
+  },
+  {
+    "id": "glimskog",
+    "brand": "Glimskog",
+    "product": "Spruce and sea salt dish soap",
+    "shape": "bottle",
+    "size": {
+      "diameter": 68,
+      "label_height": 112,
+      "height": 215
+    },
+    "main_colour": "#63BFA9",
+    "fonts": [
+      "kronaone/KronaOne-Regular.ttf",
+      "poppins/Poppins-Regular.ttf",
+      "poppins/Poppins-SemiBold.ttf"
+    ]
+  },
+  {
+    "id": "oonavie",
+    "brand": "Oonavie",
+    "product": "Fig milk and rice hair wash",
+    "shape": "bottle",
+    "size": {
+      "diameter": 60,
+      "label_height": 115,
+      "height": 190
+    },
+    "main_colour": "#E3AD93",
+    "fonts": [
+      "lato/Lato-Regular.ttf",
+      "lato/Lato-Bold.ttf",
+      "tenorsans/TenorSans-Regular.ttf"
+    ]
+  },
+  {
+    "id": "chispadora",
+    "brand": "Chispadora",
+    "product": "Smoked habanero hot sauce",
+    "shape": "bottle",
+    "size": {
+      "diameter": 50,
+      "label_height": 78,
+      "height": 165
+    },
+    "main_colour": "#D8431F",
+    "fonts": [
+      "ptsansnarrow/PT_Sans-Narrow-Web-Regular.ttf",
+      "ptsansnarrow/PT_Sans-Narrow-Web-Bold.ttf",
+      "rye/Rye-Regular.ttf"
+    ]
+  },
+  {
+    "id": "tenonworth",
+    "brand": "Tenonworth",
+    "product": "Wood glue",
+    "shape": "bottle",
+    "size": {
+      "diameter": 72,
+      "label_height": 112,
+      "height": 195
+    },
+    "main_colour": "#2F4B7C",
+    "fonts": [
+      "ibmplexmono/IBMPlexMono-Regular.ttf",
+      "ibmplexmono/IBMPlexMono-SemiBold.ttf",
+      "zillaslab/ZillaSlab-Bold.ttf"
+    ]
+  },
+  {
+    "id": "hivernook",
+    "brand": "Hivernook",
+    "product": "Winter honey",
+    "shape": "jar",
+    "size": {
+      "diameter": 78,
+      "label_height": 60,
+      "height": 108
+    },
+    "main_colour": "#8FB0C6",
+    "fonts": [
+      "alegreyasans/AlegreyaSans-Regular.ttf",
+      "alegreyasans/AlegreyaSans-Bold.ttf",
+      "berkshireswash/BerkshireSwash-Regular.ttf"
+    ]
+  },
+  {
+    "id": "nuttalong",
+    "brand": "Nuttalong",
+    "product": "Crunchy peanut butter",
+    "shape": "jar",
+    "size": {
+      "diameter": 82,
+      "label_height": 74,
+      "height": 118
+    },
+    "main_colour": "#D9822B",
+    "fonts": [
+      "cabincondensed/CabinCondensed-Regular.ttf",
+      "cabincondensed/CabinCondensed-Bold.ttf",
+      "shrikhand/Shrikhand-Regular.ttf"
+    ]
+  },
+  {
+    "id": "quincewick",
+    "brand": "Quincewick",
+    "product": "Quince and orange marmalade",
+    "shape": "jar",
+    "size": {
+      "diameter": 72,
+      "label_height": 62,
+      "height": 106
+    },
+    "main_colour": "#A9C47F",
+    "fonts": [
+      "grandhotel/GrandHotel-Regular.ttf",
+      "patrickhand/PatrickHand-Regular.ttf"
+    ]
+  },
+  {
+    "id": "brundavola",
+    "brand": "Brundavola",
+    "product": "Dark roast instant coffee",
+    "shape": "jar",
+    "size": {
+      "diameter": 84,
+      "label_height": 88,
+      "height": 150
+    },
+    "main_colour": "#6B2737",
+    "fonts": [
+      "abrilfatface/AbrilFatface-Regular.ttf",
+      "oldstandardtt/OldStandard-Regular.ttf",
+      "oldstandardtt/OldStandard-Bold.ttf"
+    ]
+  },
+  {
+    "id": "waxenby",
+    "brand": "Waxenby",
+    "product": "Beeswax polish",
+    "shape": "jar",
+    "size": {
+      "diameter": 96,
+      "label_height": 50,
+      "height": 72
+    },
+    "main_colour": "#77813B",
+    "fonts": [
+      "holtwoodonesc/HoltwoodOneSC-Regular.ttf",
+      "oldstandardtt/OldStandard-Regular.ttf",
+      "oldstandardtt/OldStandard-Bold.ttf"
+    ]
+  },
+  {
+    "id": "popplewyn",
+    "brand": "Popplewyn",
+    "product": "Elderflower fizz",
+    "shape": "can",
+    "size": {
+      "diameter": 58,
+      "label_height": 116,
+      "height": 150
+    },
+    "main_colour": "#6CB4DB",
+    "fonts": [
+      "pacifico/Pacifico-Regular.ttf",
+      "varelaround/VarelaRound-Regular.ttf"
+    ]
+  },
+  {
+    "id": "pomodessa",
+    "brand": "Pomodessa",
+    "product": "Peeled plum tomatoes",
+    "shape": "can",
+    "size": {
+      "diameter": 75,
+      "label_height": 102,
+      "height": 111
+    },
+    "main_colour": "#B3282D",
+    "fonts": [
+      "ptserif/PT_Serif-Web-Regular.ttf",
+      "ptserif/PT_Serif-Web-Bold.ttf",
+      "playfairdisplaysc/PlayfairDisplaySC-Bold.ttf"
+    ]
+  },
+  {
+    "id": "harrowlime",
+    "brand": "Harrowlime",
+    "product": "Kiln Red wall paint",
+    "shape": "can",
+    "size": {
+      "diameter": 108,
+      "label_height": 106,
+      "height": 124
+    },
+    "main_colour": "#7F8B85",
+    "fonts": [
+      "barlow/Barlow-Regular.ttf",
+      "barlow/Barlow-SemiBold.ttf",
+      "michroma/Michroma-Regular.ttf"
+    ]
+  },
+  {
+    "id": "legumarra",
+    "brand": "Legumarra",
+    "product": "Chickpeas",
+    "shape": "can",
+    "size": {
+      "diameter": 84,
+      "label_height": 96,
+      "height": 112
+    },
+    "main_colour": "#7A4B9A",
+    "fonts": [
+      "asapcondensed/AsapCondensed-Regular.ttf",
+      "asapcondensed/AsapCondensed-Bold.ttf",
+      "bowlbyone/BowlbyOne-Regular.ttf"
+    ]
+  },
+  {
+    "id": "sorrelaine",
+    "brand": "Sorrelaine",
+    "product": "Sorrel and shea hand cream",
+    "shape": "tube",
+    "size": {
+      "flat_width": 58,
+      "label_height": 128,
+      "height": 152
+    },
+    "main_colour": "#E2B4B0",
+    "fonts": [
+      "marcellus/Marcellus-Regular.ttf",
+      "parisienne/Parisienne-Regular.ttf"
+    ]
+  },
+  {
+    "id": "senapetta",
+    "brand": "Senapetta",
+    "product": "Sweet mustard",
+    "shape": "tube",
+    "size": {
+      "flat_width": 54,
+      "label_height": 132,
+      "height": 158
+    },
+    "main_colour": "#2C66A8",
+    "fonts": [
+      "barlowsemicondensed/BarlowSemiCondensed-Regular.ttf",
+      "barlowsemicondensed/BarlowSemiCondensed-SemiBold.ttf",
+      "paytoneone/PaytoneOne-Regular.ttf"
+    ]
+  },
+  {
+    "id": "ochrevane",
+    "brand": "Ochrevane",
+    "product": "Ultramarine artist acrylic",
+    "shape": "tube",
+    "size": {
+      "flat_width": 46,
+      "label_height": 112,
+      "height": 134
+    },
+    "main_colour": "#CFC6B4",
+    "fonts": [
+      "dmmono/DMMono-Regular.ttf",
+      "dmmono/DMMono-Medium.ttf",
+      "dmserifdisplay/DMSerifDisplay-Regular.ttf"
+    ]
+  },
+  {
+    "id": "klinkspoke",
+    "brand": "Klinkspoke",
+    "product": "Bearing grease",
+    "shape": "tube",
+    "size": {
+      "flat_width": 56,
+      "label_height": 142,
+      "height": 172
+    },
+    "main_colour": "#9CC22D",
+    "fonts": [
+      "racingsansone/RacingSansOne-Regular.ttf",
+      "sharetechmono/ShareTechMono-Regular.ttf"
+    ]
+  }
+]

@@ -628,5 +628,365 @@
       "bytes": 9359231,
       "read_on": "2026-12-24"
     }
+  },
+  {
+    "id": "rugsvarde",
+    "origin": "invented",
+    "brand": "Rugsvarde",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "products/invented/rugsvarde.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Rugsvarde Dark rye crispbread\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "ebb9798e8b763e05df2c649fa8e3d31b5d285679ad235655fe3595d1d0eb457f",
+      "bytes": 63028,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "tarrowmere",
+    "origin": "invented",
+    "brand": "Tarrowmere",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "products/invented/tarrowmere.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Tarrowmere Evening Black tea\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "71f2a37e56d0ed05bc513438603004194cc7a2f43b68e5857c042aaa40b19070",
+      "bytes": 13826,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "quillavert",
+    "origin": "invented",
+    "brand": "Quillavert",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "products/invented/quillavert.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Quillavert Violet and oat soap\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "230b7ded9c6b89a86e2377d65c6e116e5dd1221a5c76642b1b4123006b54cd0f",
+      "bytes": 10023,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "semolando",
+    "origin": "invented",
+    "brand": "Semolando",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "products/invented/semolando.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Semolando Rigatoni pasta\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "a5f8c5fb163cd36a5747a857fb487637a69b84f8d22b18b73999d6f16b7a99d7",
+      "bytes": 81815,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "wattlerook",
+    "origin": "invented",
+    "brand": "Wattlerook",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "products/invented/wattlerook.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Wattlerook Globe LED lamp\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "b16355542bab25c0151c7616703a4b0604c64909ac456a92611f56bdb575568f",
+      "bytes": 10685,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "clayvaroo",
+    "origin": "invented",
+    "brand": "Clayvaroo",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "products/invented/clayvaroo.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Clayvaroo Soft modelling clay\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "ceea9a07765920c237fcdc9d1ee2967079adc375de851507b745b8ddb606141c",
+      "bytes": 8225,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "collemurra",
+    "origin": "invented",
+    "brand": "Collemurra",
+    "shape": "bottle",
+    "part": "test",
+    "source": {
+      "link": "products/invented/collemurra.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Collemurra Olio Nuovo olive oil\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "c52f3f424ff29f03ab39c577f9e85511a93c99633a7c13bc0ccbc5df1d28a8f5",
+      "bytes": 15497,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "glimskog",
+    "origin": "invented",
+    "brand": "Glimskog",
+    "shape": "bottle",
+    "part": "dev",
+    "source": {
+      "link": "products/invented/glimskog.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Glimskog Spruce and sea salt dish soap\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "e9720ee4684cba7cbecc58a79828945710336d743ef93b5ec16cc45ab4d63c20",
+      "bytes": 19760,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "oonavie",
+    "origin": "invented",
+    "brand": "Oonavie",
+    "shape": "bottle",
+    "part": "dev",
+    "source": {
+      "link": "products/invented/oonavie.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Oonavie Fig milk and rice hair wash\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "82fec4964c309c4ee024f58e33f0c7cc4bfbbb50a3e6dc0d85d2191a414f21dd",
+      "bytes": 6029,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "chispadora",
+    "origin": "invented",
+    "brand": "Chispadora",
+    "shape": "bottle",
+    "part": "test",
+    "source": {
+      "link": "products/invented/chispadora.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Chispadora Smoked habanero hot sauce\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "b8f7d05773c2bf236b16f8004f8dc1e152b7e01cd3b25c466c15e93bbfb59146",
+      "bytes": 17339,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "tenonworth",
+    "origin": "invented",
+    "brand": "Tenonworth",
+    "shape": "bottle",
+    "part": "dev",
+    "source": {
+      "link": "products/invented/tenonworth.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Tenonworth Wood glue\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "254679afce12338c89368d28b90530dadf095a254338535fb0c391328b7ba5eb",
+      "bytes": 13564,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "hivernook",
+    "origin": "invented",
+    "brand": "Hivernook",
+    "shape": "jar",
+    "part": "test",
+    "source": {
+      "link": "products/invented/hivernook.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Hivernook Winter honey\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "62c634ff2f138a180e3c3dd2c6823951bcce5d251d8b59ec009f16b0027ebe4b",
+      "bytes": 21054,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "nuttalong",
+    "origin": "invented",
+    "brand": "Nuttalong",
+    "shape": "jar",
+    "part": "test",
+    "source": {
+      "link": "products/invented/nuttalong.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Nuttalong Crunchy peanut butter\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "38235f2a495e037e37ea2e56b075175f9b4fb476d74528b8a0ff5706749b3466",
+      "bytes": 9947,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "quincewick",
+    "origin": "invented",
+    "brand": "Quincewick",
+    "shape": "jar",
+    "part": "dev",
+    "source": {
+      "link": "products/invented/quincewick.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Quincewick Quince and orange marmalade\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "a4bf14f5508c2a75e53db68c013fbc73705377a4e70f1c8cb50c624138fcfa84",
+      "bytes": 10856,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "brundavola",
+    "origin": "invented",
+    "brand": "Brundavola",
+    "shape": "jar",
+    "part": "dev",
+    "source": {
+      "link": "products/invented/brundavola.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Brundavola Dark roast instant coffee\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "433ca2356dba279b68a4851700c7e90621587f6ddf424ca3ab21f4f4720d6e8d",
+      "bytes": 8640,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "waxenby",
+    "origin": "invented",
+    "brand": "Waxenby",
+    "shape": "jar",
+    "part": "test",
+    "source": {
+      "link": "products/invented/waxenby.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Waxenby Beeswax polish\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "aa922d2c18fd9434fe593dab392be5ed17d8927c164ef6715d636297f6e0841b",
+      "bytes": 8352,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "popplewyn",
+    "origin": "invented",
+    "brand": "Popplewyn",
+    "shape": "can",
+    "part": "dev",
+    "source": {
+      "link": "products/invented/popplewyn.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Popplewyn Elderflower fizz\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "dbae4c246bb81d531144fd90ff1d8088218dfe5b4b2a8f6283df8367c6d65902",
+      "bytes": 78815,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "pomodessa",
+    "origin": "invented",
+    "brand": "Pomodessa",
+    "shape": "can",
+    "part": "test",
+    "source": {
+      "link": "products/invented/pomodessa.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Pomodessa Peeled plum tomatoes\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "a8f43c44d86c9587d9190c55e3a600aca8f293669a9e14ada275fdbedf4a37d0",
+      "bytes": 25925,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "harrowlime",
+    "origin": "invented",
+    "brand": "Harrowlime",
+    "shape": "can",
+    "part": "test",
+    "source": {
+      "link": "products/invented/harrowlime.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Harrowlime Kiln Red wall paint\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "45ca8164f6b251a246c0a1941c66b2761c2b558cf77df3270cbf1b222433a7b3",
+      "bytes": 10336,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "legumarra",
+    "origin": "invented",
+    "brand": "Legumarra",
+    "shape": "can",
+    "part": "test",
+    "source": {
+      "link": "products/invented/legumarra.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Legumarra Chickpeas\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "162d74d821f466c1bf10354bd92eb893aebb15b1c3952658f4b7683b32a4781c",
+      "bytes": 66743,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "sorrelaine",
+    "origin": "invented",
+    "brand": "Sorrelaine",
+    "shape": "tube",
+    "part": "dev",
+    "source": {
+      "link": "products/invented/sorrelaine.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Sorrelaine Sorrel and shea hand cream\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "f6a0af965ef341b01c5e9fa3e1cacd50de37a5fcc8acdcf6f0bfc4c2954794e8",
+      "bytes": 32329,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "senapetta",
+    "origin": "invented",
+    "brand": "Senapetta",
+    "shape": "tube",
+    "part": "test",
+    "source": {
+      "link": "products/invented/senapetta.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Senapetta Sweet mustard\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "7496755a66cd3aad8df49eb2384863f21213194e6b17b7463605aead4ef01d8f",
+      "bytes": 10889,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "ochrevane",
+    "origin": "invented",
+    "brand": "Ochrevane",
+    "shape": "tube",
+    "part": "test",
+    "source": {
+      "link": "products/invented/ochrevane.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Ochrevane Ultramarine artist acrylic\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "13200ee4c5549acb264bcab1b72cd3dd9ef25f8fac8d4af6de96bec956ab5ce2",
+      "bytes": 9334,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "klinkspoke",
+    "origin": "invented",
+    "brand": "Klinkspoke",
+    "shape": "tube",
+    "part": "test",
+    "source": {
+      "link": "products/invented/klinkspoke.svg",
+      "licence": "CC BY 4.0",
+      "credit": "\"Klinkspoke Bearing grease\", an invented product drawn for Still Your Product, CC BY 4.0",
+      "sha256": "3fd2e5f87fc61cbbff00dd3c6a5ae772877514e478dbd642db83d942e2381369",
+      "bytes": 13710,
+      "read_on": "2026-12-24"
+    }
   }
 ]
