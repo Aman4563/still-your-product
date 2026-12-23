@@ -109,13 +109,19 @@ def _pixels(uv: Floats, shape: tuple[int, ...]) -> tuple[Ints, Ints]:
     return rows, columns
 
 
+def _coarse(fine: Bools, finer: int) -> Bools:
+    """Shrink a finely-sampled map to one value per pixel. A pixel counts as covered when **any** of
+    its finer sub-points is: the silhouette and the change map both round outward, the same way."""
+    coarse: Bools = fine.reshape(SIZE, finer, SIZE, finer).any(axis=(1, 3))
+    return coarse
+
+
 def _changed_pixels(mesh: Mesh, seen: Look, changed: Bools, finer: int) -> Bools:
     """Pixels in which any of the finer points shows a changed part of the texture."""
     label = mesh.label_faces()[seen.face] & seen.mask
     hit = np.zeros(seen.face.shape, dtype=bool)
     hit[label] = changed[_pixels(seen.uv[label], changed.shape)]
-    found: Bools = hit.reshape(SIZE, finer, SIZE, finer).any(axis=(1, 3))
-    return found
+    return _coarse(hit, finer)
 
 
 def _not_steep(mesh: Mesh, seen: Look, camera: Camera, finer: int) -> Bools:
@@ -376,9 +382,11 @@ def render(
     Image.fromarray(pixels).save(body, "JPEG", quality=shot.jpeg_quality, subsampling="4:2:0")
     seconds = time.perf_counter() - start
 
-    finer = 2 if altered else 1
+    # The same sampling whether or not there is a change, so geometry-identical renders — a texture
+    # sham and its reference — give pixel-identical masks, which the ground-truth masks depend on.
+    finer = 2
     seen = look(drawn.mesh, camera, finer=finer)
-    mask: Bools = seen.mask.reshape(SIZE, finer, SIZE, finer).any(axis=(1, 3))
+    mask: Bools = _coarse(seen.mask, finer)
     changed: Bools = np.zeros((SIZE, SIZE), dtype=bool)
     share, changed_area, box_area = None, 0.0, None
     if altered:
@@ -389,7 +397,7 @@ def render(
         if altered.mesh is scene.mesh:
             changed = _changed_pixels(drawn.mesh, seen, altered.changed, finer)
         else:
-            changed = mask | look(scene.mesh, camera).mask
+            changed = mask | _coarse(look(scene.mesh, camera, finer=finer).mask, finer)
         changed_area = float((changed & flat).sum() / mask.sum())
         if boxes is not None:
             around = _changed_pixels(drawn.mesh, seen, boxes, finer)

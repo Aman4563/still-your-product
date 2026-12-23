@@ -238,6 +238,16 @@ def test_no_change_gives_an_empty_map() -> None:
     assert result.mask.any()
 
 
+def test_identical_geometry_gives_an_identical_mask() -> None:
+    """A reference render and a sham that changes only the texture share the pack's geometry, so the
+    ground-truth mask a later checker relies on must be pixel-identical, however the shot was built."""
+    spot = reference_shot(JAR)
+    plain = render(JAR, spot, engine=FlatEngine())
+    sham = render(JAR, spot, Patch((0.4, 0.4, 0.6, 0.6)), engine=FlatEngine())
+    assert sham.changed.any()  # the sham really is a change, scored the altered way
+    assert (plain.mask == sham.mask).all()
+
+
 def test_the_box_counts_for_words_and_logos() -> None:
     """Thin letters change few pixels. The box around them says how large the word is."""
     box = (0.42, 0.4, 0.58, 0.6)
