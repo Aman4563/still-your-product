@@ -11,7 +11,7 @@
       "credit": "\"Black Elderberry Syrup, 5.4 oz, Gaia Herbs\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "5f9eafcaa8563764c6b0e5bfb71edc187422b9c8d147f7eb2888dfdd167e73f6",
       "bytes": 11713898,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -19,14 +19,29 @@
     "origin": "scanned",
     "brand": "Black Forest",
     "shape": "box",
-    "part": "test",
+    "part": "dev",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total/1/Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total.zip",
       "licence": "CC BY 4.0",
       "credit": "\"Black Forest Fruit Snacks, Juicy Filled Centers - 10 pouches, 9 oz total\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "25a2fd9ed49c213a2b56e2c4f04c152e2713bb0a2fa849928c9d9fc8cbc6eb96",
       "bytes": 13227325,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Brisk_Iced_Tea_Lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt",
+    "origin": "scanned",
+    "brand": "Brisk",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Brisk_Iced_Tea_Lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt/1/Brisk_Iced_Tea_Lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Brisk Iced Tea, Lemon - 12 - 12 fl oz (355 ml) cans [144 fl oz (426 lt)]\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "a807287c8cef0aecf19ccee960745622bb3702638c30231e36dc5c721f3c4159",
+      "bytes": 15524398,
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -41,7 +56,7 @@
       "credit": "\"Brother Ink Cartridge, Magenta LC75M\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "88015c5d9793e5ac868b2b5b67cf5bada3be71f9c691d81d7d8f76bbbabc799e",
       "bytes": 12376670,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -56,7 +71,7 @@
       "credit": "\"Brother LC 1053PKS Ink Cartridge, Cyan/Magenta/Yellow - 1-pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "5ebfbc67c0828ae218c2ad9de5849bc9cf6d09c9f93754f88b4a3bc6f6bbe295",
       "bytes": 10754819,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -71,7 +86,7 @@
       "credit": "\"Brother Printing Cartridge, PC-501\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "3f73763deeca1c56648678b066d74547467bd959b188e85a50313290389d4882",
       "bytes": 11607501,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -86,7 +101,7 @@
       "credit": "\"Crayola Crayons - 24 count\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "60f05ddebb7984d47a8a9f025cbce5ee295caa5dd61648e6d79e6215cf12a596",
       "bytes": 12185762,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -101,7 +116,7 @@
       "credit": "\"Crayola Washable Sidewalk Chalk - 16 pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "88bfc9dcc72d7c9bedc5bc682be65ca0d1eadf9e0989b2cb717664d952d1a846",
       "bytes": 10421991,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -120,48 +135,33 @@
     }
   },
   {
-    "id": "Dell_Ink_Cartridge",
-    "origin": "scanned",
-    "brand": "Dell",
-    "shape": "box",
-    "part": "test",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Dell_Ink_Cartridge/1/Dell_Ink_Cartridge.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Dell Ink Cartridge\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "0ab004e99144f2dd7e4a0395713057dca3117fc72d17a763ee9b5c0174f3beb2",
-      "bytes": 6452496,
-      "read_on": "2026-12-23"
-    }
-  },
-  {
     "id": "Dell_Ink_Cartridge_Yellow_31",
     "origin": "scanned",
     "brand": "Dell",
     "shape": "box",
-    "part": "test",
+    "part": "dev",
     "source": {
       "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Dell_Ink_Cartridge_Yellow_31/1/Dell_Ink_Cartridge_Yellow_31.zip",
       "licence": "CC BY 4.0",
       "credit": "\"Dell Ink Cartridge, Yellow 31\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "1b18eb9467dd6ce45a8526c37e8e447eaab38ff80e5820b0852c0fa78feb4286",
       "bytes": 7278375,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
-    "id": "Dell_Series_9_Color_Ink_Cartridge_MK993_High_Yield",
+    "id": "Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans",
     "origin": "scanned",
-    "brand": "Dell",
+    "brand": "Pepsi",
     "shape": "box",
     "part": "test",
     "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Dell_Series_9_Color_Ink_Cartridge_MK993_High_Yield/1/Dell_Series_9_Color_Ink_Cartridge_MK993_High_Yield.zip",
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans/1/Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans.zip",
       "licence": "CC BY 4.0",
-      "credit": "\"Dell Series 9 Color Ink Cartridge (MK993), High Yield\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "62c0619c04c6030c36ab7b1fbc739ea0bbc93e0ad9f79c3bae42b782d3d6e6b1",
-      "bytes": 10399992,
-      "read_on": "2026-12-23"
+      "credit": "\"Diet Pepsi Soda Cola,12 Pack 12 oz Cans\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "fcc45da2dcde8b70549c9d5b8f0b3424b08f6816f0cf34169969a003c525ef1d",
+      "bytes": 12126111,
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -176,7 +176,7 @@
       "credit": "\"Epson LabelWorks LC-5WBN9 Tape reel labels, 0.71\" x 29.5' Roll, Black on White\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "1aa71092755635e727f75e36cf61b8e98e467a53c3eea09d5a45ac59fbc603eb",
       "bytes": 7684406,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -191,7 +191,7 @@
       "credit": "\"Epson T5803 Ink Cartridge, Magenta - 1-pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "78d227b40244721accc24e5441e0e357411c7f0d296243787de28441f20985f4",
       "bytes": 12196384,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -206,7 +206,7 @@
       "credit": "\"Epson UltraChrome T0548 Ink Cartridge, Matte Black - 1-pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "13d6e3be4dff53fdd31eb27fade1e2859c77d3277208cff9c264a55a92ff6ee6",
       "bytes": 8926737,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -225,6 +225,21 @@
     }
   },
   {
+    "id": "Leap_Frog_Paint_Dabber_Dot_Art_5_paint_bottles",
+    "origin": "scanned",
+    "brand": "LeapFrog",
+    "shape": "box",
+    "part": "dev",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Leap_Frog_Paint_Dabber_Dot_Art_5_paint_bottles/1/Leap_Frog_Paint_Dabber_Dot_Art_5_paint_bottles.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Leap Frog Paint Dabber Dot Art - 5 paint bottles\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "8a6ff79f3de6822b6ddf93314e30c31143fecdfc802d61664722d517c290de57",
+      "bytes": 11703535,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
     "id": "Lutein",
     "origin": "scanned",
     "brand": "Jarrow Formulas",
@@ -240,21 +255,6 @@
     }
   },
   {
-    "id": "Mad_Gab_Refresh_Card_Game",
-    "origin": "scanned",
-    "brand": "Mattel",
-    "shape": "box",
-    "part": "dev",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mad_Gab_Refresh_Card_Game/1/Mad_Gab_Refresh_Card_Game.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"Mad Gab Refresh Card Game\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "c5dce8c563d7b8b99f1a592d15c253b763816ec0fff2296a1e6f2bdfb8111eb2",
-      "bytes": 10317561,
-      "read_on": "2026-12-23"
-    }
-  },
-  {
     "id": "Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil",
     "origin": "scanned",
     "brand": "Marc Anthony",
@@ -266,7 +266,7 @@
       "credit": "\"Marc Anthony Skip Professional Oil of Morocco Conditioner with Argan Oil\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "44e3f36ec8179d7ff6edf5dc153929c267e59fff6496365c6bb8ad24cc4f4496",
       "bytes": 8587726,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -281,7 +281,7 @@
       "credit": "\"Marc Anthony True Professional Strictly Curls Curl Defining Lotion\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "2202c53b463807ec06773b79906c7836404c9a82320cd10788cac2b692a17428",
       "bytes": 10464344,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -300,18 +300,18 @@
     }
   },
   {
-    "id": "Mattel_SKIP_BO_Card_Game",
+    "id": "NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT",
     "origin": "scanned",
-    "brand": "Mattel",
+    "brand": "Nestlé",
     "shape": "box",
-    "part": "dev",
+    "part": "test",
     "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Mattel_SKIP_BO_Card_Game/1/Mattel_SKIP_BO_Card_Game.zip",
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT/1/NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT.zip",
       "licence": "CC BY 4.0",
-      "credit": "\"Mattel SKIP BO Card Game\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "329a11c2ffbeecebfc279ddd5c542b84708f3251fc419f803a320e34d089f608",
-      "bytes": 16912513,
-      "read_on": "2026-12-23"
+      "credit": "\"NESCAFE NESCAFE TC STKS DECAF 6 CT\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "158c9b6033d9d3e10955d37e418c939f986263417dc9f54f2bd2277798c1e0ad",
+      "bytes": 13764582,
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -326,7 +326,7 @@
       "credit": "\"Nestle Nips Hard Candy Peanut Butter\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "c8728694eeb3b08837798ac9d0abc4704cd5d3e2932d1cd69f55a7dddebed15c",
       "bytes": 17941480,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -341,7 +341,7 @@
       "credit": "\"Nestle Raisinets, Milk Chocolate - 3.5 oz (99.2 g)\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "31796536c783f9e1561d8ed3584df1a51088040de6b1f789ad74cd1abbf96a78",
       "bytes": 16709993,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -356,7 +356,7 @@
       "credit": "\"Office Depot Canon CLI 8Y Ink Cartridge, Yellow (0623B002)\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "96ed2b3856755c2c46eccc131e101ecdcb0f25c35dd4007750a7072e6ce63abc",
       "bytes": 8342955,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -371,7 +371,7 @@
       "credit": "\"Office Depot (Dell Series 5) Remanufactured Ink Cartridge - Black\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "16826c94fe6324d58a911a3055d56ec87d4f9d0827b86f6ab602f270b2002de0",
       "bytes": 7904811,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -386,7 +386,7 @@
       "credit": "\"Office Depot HP 61Tricolor Ink Cartridge\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "ee9b6b4393643b94f80ddd22ff8f2d0a4da37933b65bc07a31041383e1d4162a",
       "bytes": 8401370,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -461,6 +461,21 @@
       "credit": "\"Perricone MD Chia Serum\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "82c22dcd6b7ef5d18e38d4658ee0e460a866fe8aa3797815956960dbe4a00832",
       "bytes": 10561203,
+      "read_on": "2026-12-24"
+    }
+  },
+  {
+    "id": "Perricone_MD_Neuropeptide_Firming_Moisturizer",
+    "origin": "scanned",
+    "brand": "Perricone MD",
+    "shape": "box",
+    "part": "test",
+    "source": {
+      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Perricone_MD_Neuropeptide_Firming_Moisturizer/1/Perricone_MD_Neuropeptide_Firming_Moisturizer.zip",
+      "licence": "CC BY 4.0",
+      "credit": "\"Perricone MD Neuropeptide Firming Moisturizer\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
+      "sha256": "866998d5537ab7aecf2773dcf1ddc0a87096920b445afaaba64835d34854c6c8",
+      "bytes": 8492634,
       "read_on": "2026-12-23"
     }
   },
@@ -506,7 +521,7 @@
       "credit": "\"Philips 60ct Warm White LED Smooth Mini String Lights\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "d14b9b8d0c485fe33ceeeaa5d2a525f6109dac30e15a39cfa50598e55b173524",
       "bytes": 12020919,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -521,7 +536,7 @@
       "credit": "\"Philips EcoVantage 43 W Light Bulbs, Natural Light - 2 pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "ddf42741c366790e3857844e3e2fbed31cf652b57c3e8293827de58780fa2a57",
       "bytes": 7510580,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -536,7 +551,7 @@
       "credit": "\"Polar Herring Fillets, Smoked Peppered - 7.05 oz total\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "dcda846bb7343c207e9d70e0afeb00ce2af313dd16c01d6e6e1c648aa79985ac",
       "bytes": 11781160,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -551,22 +566,7 @@
       "credit": "\"Samsung CLT-C406S Toner Cartridge, Cyan - 1-pack\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "9a78191d6a688843d9abace57c5f1542ea5c3ce9eba70d8ad0d30cabd48939d9",
       "bytes": 15029561,
-      "read_on": "2026-12-23"
-    }
-  },
-  {
-    "id": "The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count",
-    "origin": "scanned",
-    "brand": "The Coffee Bean & Tea Leaf",
-    "shape": "box",
-    "part": "dev",
-    "source": {
-      "link": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count/1/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count.zip",
-      "licence": "CC BY 4.0",
-      "credit": "\"The Coffee Bean & Tea Leaf K-Cup Packs, Jasmine Green Tea - 16 count\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
-      "sha256": "37279ab19c65194b6b5b90f0b3fec7cdc708cccf19be9f9a0072b446df71ad10",
-      "bytes": 10337706,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -581,7 +581,7 @@
       "credit": "\"Travel Smart Neck Rest, Inflatable\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "33f2ad5b7e0bfec6e9827aef6078150a1eeed6e6241ea366cfaf07357c2af1e6",
       "bytes": 13161598,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -641,7 +641,7 @@
       "credit": "\"Van's Cereal, Honey Nut Crunch - 11 oz box\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "31a5acdad9f8f05b186a8430d09982e5f156a02846eb9fa2b7f69ffb78d0ad1d",
       "bytes": 11570400,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -656,7 +656,7 @@
       "credit": "\"VAN'S FIRE ROASTED VEGGIE CRACKERS GLUTEN FREE\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "102b5b921cdfc2a93ec30c69cc5c2fee59269bb896ab7ba90e012d2ffa7b454c",
       "bytes": 12587018,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -671,7 +671,7 @@
       "credit": "\"Weston No. 22 Cajun Jerky Tonic - 12 fl oz\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "24b139d43ce6860b8017981de69b47348d646da089b52a3e395dbcd57957df3e",
       "bytes": 7749136,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -686,7 +686,7 @@
       "credit": "\"Whey Protein, Vanilla\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "b3567eb44d260859bba2aec281ef83eaa0f35f7d1b8a0f96bf908905d506acec",
       "bytes": 6372460,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -701,7 +701,7 @@
       "credit": "\"Wilton Pearlized Sugar Sprinkles 5.25 oz. - Gold\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "6d7ebaec46d47c3d2067d8504a20a1c2ceab600b9032721af3ffffbadab3c284",
       "bytes": 9084916,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   },
   {
@@ -716,7 +716,7 @@
       "credit": "\"Wilton Pre-Cut Parchment Sheets, 10\" x 15\" - 24 sheets\" by Google Research, Copyright 2020 Google LLC, CC BY 4.0",
       "sha256": "3ec3789a9bb3a5a3c63d1dee8b632e33409a746c07549a0de69b6f418a2274a9",
       "bytes": 9359231,
-      "read_on": "2026-12-23"
+      "read_on": "2026-12-24"
     }
   }
 ]

@@ -16,21 +16,23 @@ None of these companies, nor Google, is connected with this project or endorses 
 ## How the 48 were chosen
 
 We looked at the front thumbnail of all 339 items in four categories (Bottles and Cans and Cups,
-Consumer Goods, Media Cases, Board Games), then at the full texture of 88 of them. A chosen item has
-a readable label, a logo and a rigid shape, and shows no person, face or body part, not even in a
-small drawing. Cartoon animals are allowed. No brand has more than four products.
+Consumer Goods, Media Cases, Board Games), then at the full texture of 95 of them. A chosen item has
+a readable label, a logo and a rigid shape. We looked at each chosen texture at more than half its
+size and saw no person, face or body part, photographed or drawn. A larger view had already ruled out
+items that passed a smaller one, so a tiny one may still be there. Cartoon animals are allowed, even
+in clothes. No brand has more than four products.
 
 The other 291 are in `products/exclusions.json`, each with one reason:
 
 | Reason | Items | Meaning |
 |---|---|---|
-| `person` | 79 | A person, face or body part appears, drawn or photographed, or a character that looks like one |
+| `person` | 91 | A person, face or body part appears, drawn or photographed. Logos, icons, smileys and objects with a face count |
 | `no_label` | 50 | No printed front label to test: bowls, toys, tools |
-| `duplicate` | 18 | A second scan of an item in the list, or nearly the same pack |
+| `duplicate` | 18 | A second scan of another of the 339 items, or nearly the same pack: only the flavour, colour, size or number differs |
 | `shape` | 13 | Not a box, bottle, jar, can or tube |
 | `intimate` | 7 | Intimate or sexual health goods |
 | `medicine` | 3 | Medicines. Food supplements are allowed |
-| `spare` | 121 | Not needed: the brand had enough products, or the pack was a weaker choice |
+| `spare` | 109 | Not needed: the brand had enough products, or the pack was a weaker choice |
 
 `spare` doesn't mean suitable. Most of those were seen only as a small front picture, so a person
 could be on another side. Look at the full texture before using one.
@@ -45,8 +47,10 @@ Limits of this choice:
 
 - 36 of the 48 are boxes. The one can is in development and both tubes are in the test, so results
   for those two shapes can't be compared between the parts.
-- The brand is the one that sells the pack. Four Office Depot cartridges in development are made for
-  HP, Canon and Dell printers and print those names, and Dell's own cartridges are in the test.
+- The brand is the one that sells the pack. Some packs also print other names: the four Office Depot
+  cartridges in development name the HP, Canon and Dell printers they are made for.
+- Some packs of one brand share a style, such as the four Pepsi boxes. They count as different
+  products because their pictures, words and layout differ.
 - The items were chosen by eye by an AI assistant. Nobody else has checked the choice yet.
 
 ## Related work
