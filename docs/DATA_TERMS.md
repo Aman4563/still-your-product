@@ -1,0 +1,75 @@
+# Data terms
+
+What this project may use, and on what terms. All pages were read on 23 December 2026. The table
+under "Models and tools" says which file each licence was read in. This is a record of what the pages
+say, not legal advice.
+
+## Scanned products
+
+[Google Scanned Objects](https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/),
+downloaded from the [Fuel library](https://fuel.gazebosim.org/1.0/GoogleResearch/models).
+
+What we read ourselves:
+
+- Google's announcement says the dataset is "licensed under the CC-BY 4.0 License".
+- The library lists 1,033 items. Each one's record says "Creative Commons Attribution 4.0
+  International".
+- Each archive we use carries its own notice: "Copyright 2020 Google LLC", under the same licence.
+- [The licence](https://creativecommons.org/licenses/by/4.0/legalcode.txt) asks for credit, a link to
+  the licence and a note of any change. It says "Patent and trademark rights are not licensed", and
+  that nobody may suggest the licensor endorses them.
+
+What the pages don't say: whether the artwork and trademarks printed on the packs may be reused. Those
+belong to other companies, and Google's licence can only cover what Google owns. We also found no terms
+of use for the Fuel library itself: the addresses we tried for them don't exist.
+
+So, for this project:
+
+- The scans are used on our own machine to measure a checker. They give numbers only.
+- No scan, texture, thumbnail or picture of a branded pack is in this repository. An automatic check
+  refuses such files.
+- Pictures that we publish show invented products.
+- Product names appear only to say which scan was used. No brand is connected with this project or
+  endorses it.
+
+[The credits](CREDITS.md) name the source, and `products/products.json` credits each item.
+
+## Invented products
+
+Drawn for this project. They are planned to be released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with fonts under the SIL Open Font License.
+None exist yet.
+
+## Backdrops and lights
+
+[Poly Haven](https://polyhaven.com/license) says: "Our assets are all licensed as CC0". It asks for no
+credit. Two rules cover how files are fetched, not what is done with them:
+
+- The website's terms forbid scraping it without permission.
+- The [API's terms](https://github.com/Poly-Haven/Public-API/blob/master/ToS.md) allow any use, and
+  want each program to identify itself with its own user agent or referer.
+
+None have been downloaded yet.
+
+## Models and tools
+
+None of these are in this repository. "Card" means the licence stated on the model's own page, read at
+the pinned revision. "Licence file" means a file in the authors' code repository. Unless a revision is
+given, it was read on the main branch, which can change.
+
+| Item | Terms | Where we read them |
+|---|---|---|
+| [U2-Netp](https://huggingface.co/BritishWerewolf/U-2-Netp), revision `7112208d` | Apache-2.0 | Card, which says it matches the original. The [original's licence file](https://github.com/xuebinqin/U-2-Net/blob/master/LICENSE) is Apache-2.0 |
+| [PP-OCRv6 tiny detection](https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det_onnx), revision `2ba1506c` | Apache-2.0 | Card |
+| [PP-OCRv6 tiny recognition](https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx), revision `2612ab37` | Apache-2.0 | Card |
+| [DINOv2-small](https://huggingface.co/facebook/dinov2-small), revision `ed25f3a3` | Apache-2.0 | Card and [licence file](https://github.com/facebookresearch/dinov2/blob/main/LICENSE) |
+| [BiRefNet lite for the web](https://huggingface.co/wonfy/BiRefNet_lite-ONNX-webgpu), revision `c40eaa22` | MIT | Card and the [original's licence file](https://github.com/ZhengPeng7/BiRefNet/blob/main/LICENSE). The card warns that DIS5K, part of the training data, restricts commercial use of the dataset |
+| [ID-Sim code](https://github.com/JuliaChae/id_sim), revision `c43e06dc` | MIT | Licence file at that revision |
+| [ID-Sim weights](https://huggingface.co/chaenayo/id-sim_dinov2_vitb14_cls_patch), revision `bcd3f388` | MIT | Card |
+| [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32), revision `3d74acf9` | MIT for the code | [Licence file](https://github.com/openai/CLIP/blob/main/LICENSE). The page with the weights names no licence, and puts any deployed use out of scope |
+| [NearID](https://huggingface.co/Aleksandar/nearid-siglip2), revision `7f69f4a0` | Apache-2.0 | Card. It runs its own code when loaded |
+| [DreamSim 0.2.1](https://pypi.org/project/dreamsim/0.2.1/) | MIT | Package page and [licence file](https://github.com/ssundaram21/dreamsim/blob/main/LICENSE) |
+| [LPIPS 0.1.4](https://pypi.org/project/lpips/0.1.4/) | BSD | Package page. The [licence file](https://github.com/richzhang/PerceptualSimilarity/blob/master/LICENSE) has two conditions |
+| [Blender as a Python module 5.3.1](https://pypi.org/project/bpy/5.3.1/) | GPL-3.0 | Package page only. Blender's own licence page refused our automated request. It is a separate tool, never part of this package |
+
+ID-Sim and DreamSim also download other models when they start. We haven't read the terms of those yet.
