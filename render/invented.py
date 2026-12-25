@@ -491,7 +491,8 @@ def _new_name(
 
 
 def wordmark(label_id: str, rows: int, wide: float, tall: float) -> Singles:
-    """The brand name of a label by itself, in one or two rows, as large as fits: 1 where ink is."""
+    """The brand name of a label by itself, in one or two rows with a small margin, as large as
+    fits: 1 where ink is."""
     label = _label(label_id)
     root = _tree(label)
     line = list(root.iter(TEXT))[_mark(label_id).place]
@@ -502,13 +503,15 @@ def wordmark(label_id: str, rows: int, wide: float, tall: float) -> Singles:
     for row, part in enumerate([text[:half], text[half:]] if half else [text]):
         place = {"x": "0", "y": str(size * (1 + 0.95 * row)), "fill": "#000000"}
         ElementTree.SubElement(trial, TEXT, look | place).text = part
-    around = _around(_codes(label, trial, list(trial), (-size, -size, 12 * size, 4 * size)))
-    left, top, right, bottom = around
+    ink = _around(_codes(label, trial, list(trial), (-size, -size, 12 * size, 4 * size)))
+    # Soft edges reach further than the crisp ones that were measured.
+    left, top, right, bottom = _wider(ink, 4 / FINE)
     scale = min(wide / (right - left), tall / (bottom - top))
     trial.set("viewBox", f"{left} {top} {right - left} {bottom - top}")
-    trial.set("width", f"{right - left}mm")
-    trial.set("height", f"{bottom - top}mm")
-    drawn = draw_label(label, max(1, round((right - left) * scale)), svg=_svg(trial))
+    # A size is rounded to whole pixels before it is scaled. A large one keeps its proportions.
+    trial.set("width", str(100 * (right - left)))
+    trial.set("height", str(100 * (bottom - top)))
+    drawn = draw_label(label, max(1, math.floor((right - left) * scale)), svg=_svg(trial))
     found: Singles = (np.asarray(drawn)[..., 3] / 255).astype(np.float32)
     return found
 

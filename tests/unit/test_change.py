@@ -60,6 +60,16 @@ def picked(product: Product, kind: str, size: int, variant: int = 1) -> Change:
     return next(c for c in changes(product) if (c.kind, c.size, c.variant) == wanted)
 
 
+@pytest.mark.parametrize("rows", [1, 2])
+@pytest.mark.parametrize("label_id", LABELS)
+def test_a_brand_name_by_itself_is_whole(label_id: str, rows: int) -> None:
+    name = invented.wordmark(label_id, rows, 600, 300)
+    assert name.shape[0] <= 300 and name.shape[1] <= 600
+    assert name.max() > 0.9
+    # Ink on the outermost pixels would be the start of a letter that is cut off.
+    assert max(edge.max() for edge in (name[0], name[-1], name[:, 0], name[:, -1])) < 0.02
+
+
 # Which changes there are
 
 

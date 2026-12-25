@@ -63,12 +63,12 @@ def test_what_is_beneath_letters_needs_the_colour_of_the_letters() -> None:
 
 
 def test_scattered_light_is_known_only_for_print_on_plain_ground() -> None:
-    glow = (0.1, 0, 0.2)
+    glow = (0.1, 0, 0.2, 0.3, 0.1, 0)
     assert line(glow=glow).glow == glow
     with pytest.raises(ValidationError, match="glow"):
         line(face=FACE, under=SHADOW, glow=glow)
     with pytest.raises(ValidationError, match="less than or equal to 1"):
-        line(glow=(0, 0, 1.2))
+        line(glow=(0, 0, 1.2, 0, 0, 0))
 
 
 def test_lines_of_one_print_can_share_their_letters() -> None:

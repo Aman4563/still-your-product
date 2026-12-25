@@ -18,10 +18,11 @@ REGIONS = Path(__file__).parent / "regions"
 
 Length = Annotated[float, Field(gt=0)]
 Share = Annotated[float, Field(ge=0, le=1)]
-Glow = tuple[Share, Share, Share]
-"""How much of the light of some print is scattered around it: narrowly, further and widely, in
-shares of what the print adds to its background as it is seen. A scan that isn't quite sharp shows
-it, most of all where the background is dark."""
+Glow = tuple[Share, Share, Share, Share, Share, Share]
+"""How much of the light of some print is scattered around it: of its brightness narrowly, further
+and widely, then the same of its colour. These are shares of what the print adds to its background
+as it is seen. A scan that isn't quite sharp shows it, most of all where the background is dark.
+Pictures often keep colours less sharp than brightness, so they can reach further."""
 
 
 class Glyph(NamedTuple):
@@ -97,7 +98,7 @@ class MarkedLine(Model):
     """What is printed beneath the letters, from the lowest."""
     fade: float = Field(default=0, ge=0)
     """How much further than ``under`` says a last trace of it can be seen."""
-    glow: Glow = (0, 0, 0)
+    glow: Glow = (0, 0, 0, 0, 0, 0)
     room: tuple[float, float] | None = None
     """How far new letters may reach above and below the base line, if other print is close."""
     grounds: tuple[tuple[Spot, ...], ...] = ()
@@ -154,7 +155,7 @@ class MarkedLogo(Model):
     patterns: tuple[MarkedPattern, ...] = ()
     turn: float = 0
     contrast: Length
-    glow: Glow = (0, 0, 0)
+    glow: Glow = (0, 0, 0, 0, 0, 0)
 
 
 class Marks(Model):

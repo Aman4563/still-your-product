@@ -372,6 +372,25 @@ def test_the_main_colour_moves_as_far_as_asked_without_a_fringe(scan: Scan) -> N
             assert np.percentile(off, 99.5) < 0.35 * np.abs(np.subtract(new, base.colour)).max() + 6
 
 
+def test_a_soft_edge_of_print_takes_its_share_of_a_new_colour(scan: Scan) -> None:
+    def soft(texture: np.ndarray) -> np.ndarray:
+        sharp = Image.fromarray(np.clip(np.rint(texture), 0, 255).astype(np.uint8))
+        return np.asarray(sharp.filter(ImageFilter.GaussianBlur(2.5)))
+
+    change = next(c for c in changes(PRODUCT) if (c.kind, c.size, c.variant) == ("colour", 4, 1))
+    new = scanned.main_colours(PRODUCT.id, change)[1]
+
+    def recolour(root: ElementTree.Element) -> None:
+        invented._main(root).set("fill", invented._hex(new))
+
+    scene = Scene(scan.scene.mesh, soft(scan.scene.texture))
+    found = KnownChange(PRODUCT, change).apply(scene).texture.astype(int)
+    off = np.abs(found - soft(scan.truth(recolour))).max(axis=2)
+    step = np.abs(np.subtract(new, scan.marks.base.colour)).max()
+    # A rim in the old colour would be left around all letters.
+    assert step > 60 and (off > step / 4 + 3).mean() < 0.005
+
+
 def test_words_at_an_angle_are_measured_in_a_picture(scan: Scan) -> None:
     shot = reference_shot(PRODUCT)
     for size in (1, 2, 3, 4):
@@ -443,7 +462,7 @@ def test_a_badge_goes_and_comes_as_a_whole() -> None:
     for solid in ([inside], []):
         lifted = scanned._lift(texture, [around], 30, 80, solid=solid)
         canvas = scanned._Canvas(lifted, [0])
-        canvas.add(lifted.layer, lifted.share, lifted.left, lifted.top, lambda x, y: (x - 60, y))
+        canvas.add(lifted, lifted.cells >= 0, lambda x, y: (x - 60, y))
         page, _ = scanned._printed(texture, [canvas])
         off = np.abs(page.astype(int) - wanted).max(axis=2)
         left.append(int((off > 3).sum()))
@@ -481,11 +500,27 @@ def test_the_background_keeps_its_grain_where_print_was(long: int) -> None:
         far, usual = np.abs(found - wanted.mean(axis=0)), np.abs(wanted - wanted.mean(axis=0))
         assert np.percentile(far, 99.9) < 1.3 * np.percentile(usual, 99.9)
         assert far.max() < 1.8 * usual.max()
-    # Print that goes back to its place brings its own surroundings along.
+
+
+def test_print_that_goes_back_brings_its_surroundings_along() -> None:
+    texture = brushed(200, 300, 1).astype(np.uint8)
+    texture[60:140, 100:200] = (210, 30, 40)
+    lifted = scanned._lift(texture, [ellipse(150, 100, 90, 70)], 60, 24)
+    # Some of the ground beside the print looks just as it was filled in.
+    same = (lifted.cover > 0) & ~lifted.ink
+    same[::2] = same[:, ::3] = False
+    even = np.rint(lifted.plate[same])
+    for values, level in ((lifted.picture, even), (lifted.plate, even), (lifted.layer, 0)):
+        values[same] = level
+    lifted.share[same] = 0
+    height, width = same.shape
+    window = np.s_[lifted.top : lifted.top + height, lifted.left : lifted.left + width]
+    texture[window][same] = even
     canvas = scanned._Canvas(lifted, [0])
-    canvas.add(lifted.layer, lifted.share, lifted.left, lifted.top, lambda x, y: (x, y))
-    back = scanned._printed(texture, [canvas])[0].astype(int)
-    assert np.abs(back - texture).max() <= 1
+    canvas.add(lifted, lifted.cells == 0, lambda x, y: (x, y))
+    found, changed = scanned._printed(texture, [canvas])
+    assert changed[window][same].all() and same.sum() > 100
+    assert np.abs(found.astype(int) - texture).max() <= 1
 
 
 def test_a_pattern_goes_on_where_a_logo_hid_it(
@@ -647,33 +682,55 @@ def test_print_keeps_its_colour_on_a_ground_that_changes(scan: Scan, lettering: 
         assert np.percentile(off[found.changed], 99.5) < 30
 
 
+def tone(picture: np.ndarray) -> np.ndarray:
+    """The brightness of each pixel, as a picture without colours."""
+    return np.repeat((picture @ np.array([0.299, 0.587, 0.114]))[..., None], 3, axis=2)
+
+
 def scattered(texture: np.ndarray, shares: tuple[float, ...]) -> np.ndarray:
-    """The same scan through a lens that scatters some of the light."""
+    """The same scan through a lens that scatters some of the light. The colours can be scattered
+    more than the brightness, as in every picture that keeps them at half the size."""
     clear = Image.fromarray(texture)
-    found = texture.astype(np.float32) * (1 - sum(shares))
-    for size, share in zip(scanned.BLURS, shares, strict=True):
-        found += np.float32(share) * np.asarray(clear.filter(ImageFilter.GaussianBlur(size)))
+    found = np.zeros(texture.shape)
+    bright, tint = shares[:3], shares[3:]
+    stay = (0, 1 - sum(bright), 1 - sum(tint))
+    for size, one, two in (stay, *zip(scanned.BLURS, bright, tint, strict=True)):
+        part = np.asarray(clear.filter(ImageFilter.GaussianBlur(size))).astype(float)
+        found += one * tone(part) + two * (part - tone(part))
     return np.clip(np.rint(found), 0, 255).astype(np.uint8)
 
 
-def test_the_light_that_print_scatters_goes_with_it(scan: Scan) -> None:
-    shares = (0.05, 0.1, 0.15)
+@pytest.mark.parametrize(
+    ("shares", "kinds"),
+    [
+        (
+            (0.05, 0.1, 0.15, 0.05, 0.1, 0.15),
+            (("text", 1), ("text", 3), ("text", 4), ("logo", 1), ("logo", 4)),
+        ),
+        ((0, 0, 0.05, 0, 0.2, 0.3), (("logo", 1), ("logo", 4))),
+    ],
+    ids=["alike", "colours further"],
+)
+def test_the_light_that_print_scatters_goes_with_it(
+    scan: Scan, shares: tuple[float, ...], kinds: tuple[tuple[str, int], ...]
+) -> None:
     texture = scattered(scan.scene.texture, shares)
     # The marks tell shares of what the print adds as it is seen there. It has lost some light.
     lifted = scanned._lift_line(scan.scene.texture, scan.marks.lines[0])
     ink = lifted.ink & ~scanned.spread(~lifted.ink, 3)
     height, width = ink.shape
     seen = texture[lifted.top : lifted.top + height, lifted.left : lifted.left + width]
-    clear, faded = (
-        np.linalg.norm((part - lifted.plate)[ink], axis=1).mean() for part in (lifted.picture, seen)
-    )
-    assert 0.8 < faded / clear < 0.98
-    glow = tuple(share * clear / faded for share in shares)
+    added = [(part - lifted.plate)[ink].astype(float)[None] for part in (lifted.picture, seen)]
+    lost = []
+    for clear, faded in (map(tone, added), (part - tone(part) for part in added)):
+        lost += [np.linalg.norm(clear, axis=2).mean() / np.linalg.norm(faded, axis=2).mean()] * 3
+    assert all(1.02 < part < 2 for part in lost)
+    glow = tuple(share * part for share, part in zip(shares, lost, strict=True))
     lines = tuple(line.model_copy(update={"glow": glow}) for line in scan.marks.lines)
     logo = scan.marks.logo.model_copy(update={"glow": glow})
     known = scan.marks.model_copy(update={"lines": lines, "logo": logo})
     scene = Scene(scan.scene.mesh, texture)
-    for kind, size in (("text", 1), ("text", 3), ("text", 4), ("logo", 1), ("logo", 4)):
+    for kind, size in kinds:
         change, plain = scan.get(kind, size)
         wanted = scattered(plain.texture, shares).astype(int)
         without = KnownChange(PRODUCT, change).apply(scene)

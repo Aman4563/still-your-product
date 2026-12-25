@@ -102,10 +102,16 @@ PALE = 0.25
 """A pale part of a letter has at least this share of its colour."""
 BLURS = (3, 6, 12)
 """Light is scattered as by blurs of these widths, in standard deviations."""
+BRIGHT = np.array([0.299, 0.587, 0.114], dtype=np.float32)
+"""What red, green and blue add to the brightness, as pictures keep it that hold it apart from their
+colours."""
 NAME_SIZES = tuple(round(0.9**k, 3) for k in range(12))
 """A new brand name is this large, as a share of what fits into the old logo's place."""
-MIXED = 4
+MIXED = 7
 """The edges of print on the main colour are mixed colours over up to this many pixels."""
+THIRD = 0.5
+"""A pixel is no mixture of two colours if it differs from every one by more than this share of what
+they differ by."""
 NEXT = 4
 """So many rounds of averaging do for the background that close to where it is seen."""
 TALLEST = 1024
@@ -192,10 +198,14 @@ def _shine(print_: Singles, glow: Glow) -> Singles:
     """The light that some print scatters around it. It is given as what it adds to its ground."""
     height, width = (length + 3 * max(BLURS) for length in print_.shape[:2])
     waves = np.fft.fftfreq(height)[:, None] ** 2 + np.fft.rfftfreq(width) ** 2
-    passed = np.zeros(waves.shape, dtype=np.float32)
-    for size, part in zip(BLURS, glow, strict=True):
-        passed += part * np.exp(-2 * (math.pi * size) ** 2 * waves).astype(np.float32)
-    parts = np.fft.rfft2(print_, (height, width), axes=(0, 1)) * passed[..., None]
+    bright, tint = (np.zeros(waves.shape, dtype=np.float32) for _ in range(2))
+    for size, one, two in zip(BLURS, glow[:3], glow[3:], strict=True):
+        blur = np.exp(-2 * (math.pi * size) ** 2 * waves).astype(np.float32)
+        bright += one * blur
+        tint += two * blur
+    parts = np.fft.rfft2(print_, (height, width), axes=(0, 1))
+    grey = parts @ BRIGHT
+    parts = parts * tint[..., None] + (grey * (bright - tint))[..., None]
     light = np.fft.irfft2(parts, (height, width), axes=(0, 1))
     return light[: print_.shape[0], : print_.shape[1]].astype(np.float32)
 
@@ -220,6 +230,8 @@ class _Lifted:
     """How much of its background each pixel of print hides, from 0 to 1."""
     layer: Singles
     """What the print adds to the part of the background that it doesn't hide."""
+    brings: Bools
+    """Where print that is set elsewhere brings its own surroundings along, with their grain."""
     glow: Glow
 
 
@@ -247,7 +259,7 @@ def _lift(
     contrast: float,
     margin: int,
     grounds: Sequence[Sequence[Spot]] = (),
-    glow: Glow = (0, 0, 0),
+    glow: Glow = (0, 0, 0, 0, 0, 0),
     hidden: Callable[[Singles], Bools] | None = None,
     solid: Sequence[Sequence[Spot]] = (),
 ) -> _Lifted:
@@ -309,7 +321,8 @@ def _lift(
     share[whole & area] = 1
     dark, plate = plate, plate + light
     layer = picture - (picture + (plate - picture) * cover[..., None]) * (1 - share[..., None])
-    return _Lifted(left, top, picture, plate, dark, ink, cover, number, share, layer, glow)
+    rest = share, layer, cover > 0, glow
+    return _Lifted(left, top, picture, plate, dark, ink, cover, number, *rest)
 
 
 def _sample(values: Singles, x: Floats, y: Floats) -> Singles:
@@ -377,32 +390,36 @@ class _Canvas:
             noise = grain(texture, self.plate, self.left, self.top, bare > 0)
             page[self.window] += noise * bare[..., None]
 
-    def add(
+    def add(self, lifted: _Lifted, part: Bools, back: Back, where: Singles | None = None) -> None:
+        """Set a part of some print on top of what is set already. Only a share of it is set, if
+        ``where`` is given."""
+        layer, share = lifted.layer * part[..., None], lifted.share * part
+        self._set(layer, share, lifted.brings & part, (lifted.left, lifted.top), back, where)
+
+    def paint(self, colour: Singles, cover: Singles, back: Back) -> None:
+        """Set print of a colour of its own."""
+        self._set(colour * cover[..., None], cover, cover > 0, (0, 0), back)
+
+    def _set(
         self,
         layer: Singles,
         share: Singles,
-        left: int,
-        top: int,
+        brings: Bools,
+        corner: tuple[int, int],
         back: Back,
         where: Singles | None = None,
     ) -> None:
-        """Set print on top of what is set already. Its corner was at ``left``, ``top``. Only a
-        share of it is set, if ``where`` is given."""
         rows, columns = np.mgrid[0 : self.cover.shape[0], 0 : self.cover.shape[1]]
         x, y = back(columns + self.left + 0.5, rows + self.top + 0.5)
-        x, y = x - left - 0.5, y - top - 0.5
+        x, y = x - corner[0] - 0.5, y - corner[1] - 0.5
         near = (x > -1) & (x < share.shape[1]) & (y > -1) & (y < share.shape[0])
         here = np.ones(int(near.sum()), dtype=np.float32) if where is None else where[near]
         hides = _sample(share, x[near], y[near]) * here
         self.layer[near] *= 1 - hides[:, None]
         self.layer[near] += _sample(layer, x[near], y[near]) * here[:, None]
         self.share[near] += (1 - self.share[near]) * hides
-        there = ((share > 0) | layer.any(axis=2)).astype(np.float32)
-        self.kept[near] = np.maximum(self.kept[near], _sample(there, x[near], y[near]))
-
-    def paint(self, colour: Singles, cover: Singles, back: Back) -> None:
-        """Set print of a colour of its own."""
-        self.add(colour * cover[..., None], cover, 0, 0, back)
+        kept = _sample(brings.astype(np.float32), x[near], y[near])
+        self.kept[near] = np.maximum(self.kept[near], kept)
 
     def write(self, page: Singles, changed: Bools) -> None:
         """Put the new print on what is on the page by now."""
@@ -757,7 +774,7 @@ def _shaded(line: MarkedLine, face: MarkedColour, picture: Singles) -> Bools:
 
 def _halo(glow: Glow) -> int:
     """How far the scattered light of print can be seen."""
-    return max((3 * size for size, part in zip(BLURS, glow, strict=True) if part), default=0)
+    return max((3 * size for size, part in zip(BLURS * 2, glow, strict=True) if part), default=0)
 
 
 def _sliver(line: MarkedLine) -> int:
@@ -821,7 +838,10 @@ def _letters_only(lifted: _Lifted, line: MarkedLine) -> _Lifted:
         spot = x + 0.5 + lifted.left - glyph.x, y + 0.5 + lifted.top - glyph.y
         high = _frame(glyph).of(*spot)[1]
         own[y, x] = (high < glyph.high + SPARE) & (high > -glyph.low - SPARE)
-    return replace(lifted, cells=cells, share=share * own, layer=layer * own[..., None])
+    # What is drawn anew around letters with something beneath them has no grain.
+    brings = own & (share > 0) if line.face else own & lifted.brings
+    share, layer = share * own, layer * own[..., None]
+    return replace(lifted, cells=cells, share=share, layer=layer, brings=brings)
 
 
 def _beneath(ground: Singles, line: MarkedLine, letters: Singles) -> Singles:
@@ -893,7 +913,7 @@ def _set_down(
 ) -> None:
     """Copy one letter to a place on a base line, so that it lies on the texture as print does
     there."""
-    mine, here = lifted.cells == cell, _frame(glyph)
+    here = _frame(glyph)
     if here.like(there):
         dx, dy = round(glyph.x - spot[0]), round(glyph.y - spot[1])
 
@@ -905,7 +925,7 @@ def _set_down(
             right, down = here.spot(*there.of(x - spot[0], y - spot[1]))
             return glyph.x + right, glyph.y + down
 
-    canvas.add(lifted.layer * mine[..., None], lifted.share * mine, lifted.left, lifted.top, back)
+    canvas.add(lifted, lifted.cells == cell, back)
 
 
 def _reworded(product_id: str, change: Change, scene: Scene) -> Altered:
@@ -1124,7 +1144,7 @@ def _go_on(texture: Bytes, pattern: MarkedPattern, contrast: float, canvas: _Can
 
     x, y = there(*np.array(pattern.outline).T)
     seen = _lift(texture, [list(zip(x.tolist(), y.tolist(), strict=True))], contrast, 4 * EDGE)
-    canvas.add(seen.layer, seen.share, seen.left, seen.top, there, where=canvas.cover)
+    canvas.add(seen, seen.cells >= 0, there, where=canvas.cover)
 
 
 def _relogoed(product_id: str, change: Change, scene: Scene) -> Altered:
@@ -1143,7 +1163,7 @@ def _relogoed(product_id: str, change: Change, scene: Scene) -> Altered:
     boxes = [axes.outline()]
 
     def move(back: Back) -> None:
-        canvas.add(lifted.layer, lifted.share, lifted.left, lifted.top, back)
+        canvas.add(lifted, lifted.cells >= 0, back)
 
     if not change.sham:
         for pattern in logo.patterns:
@@ -1220,14 +1240,21 @@ def _moved(marked: MarkedColour, part: Bytes, move: Floats) -> tuple[Bytes, Bool
     main = _fill_in(picture, core, NEXT) if core.any() else picture
     other = share == 0
     if core.any() and other.any():
-        # A pixel at the edge of print is a mixture. Compare it with the colours on both sides.
-        apart = other & ~spread(core, 2)
-        rest = _fill_in(picture, apart if apart.sum() > 0.2 * other.sum() else other, NEXT)
+        # A pixel at the edge of print is a mixture. Compare it with the colours on both sides, and
+        # with those that are seen the furthest from the edge. Thin print has only an edge.
+        rest = _fill_in(picture, other, NEXT)
+        for depth in (2, 4, MIXED):
+            apart = other & ~spread(core, depth)
+            if apart.any():
+                near = spread(apart, depth + 1)
+                rest[near] = _fill_in(picture, apart, NEXT)[near]
         edge = spread(core, MIXED) & ~core
         here = main[edge]
-        across = rest[edge] - here
-        mixed = ((picture[edge] - here) * across).sum(1) / np.maximum((across**2).sum(1), 1)
-        share[edge] = np.clip(1 - mixed, 0, 1)
+        away, across = picture[edge] - here, rest[edge] - here
+        wide = np.maximum((across**2).sum(1), 1)
+        mixed = np.clip((away * across).sum(1) / wide, 0, 1)
+        aside = ((away - mixed[:, None] * across) ** 2).sum(1)
+        share[edge] = np.where(aside < THIRD**2 * wide, 1 - mixed, share[edge])
     # Only what is this colour in a pixel moves. The rest of the mixture stays.
     found = np.where((share > 0)[..., None], from_lab(to_lab(colours) + move)[which], picture)
     some = (share > 0) & ~core
