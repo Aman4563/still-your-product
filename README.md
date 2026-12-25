@@ -13,6 +13,8 @@ Picture tools can move a product into a new scene and quietly change it on the w
 - `products/exclusions.json`: the 297 other items that were looked at, each with the reason it was left out.
 - `sources.lock`: the size and SHA-256 of every download, list, label and font.
 - [The renderer](docs/renderer.md): how a shot is drawn, what counts as a visible change, and what the packs leave out.
+- [The known changes](docs/changes.md): a word, the logo, the main colour or the shape, in four sizes, with an exact map of what differs.
+- `render/regions`: where the words, the logo and the main colour of each scan are. Places and words only, no pictures.
 - [Method](docs/method.md): the choice of engine, and how a label is checked for being readable.
 - [Data terms](docs/DATA_TERMS.md) and [credits](docs/CREDITS.md), including the limits of this choice.
 
