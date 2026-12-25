@@ -109,9 +109,9 @@ NAME_SIZES = tuple(round(0.9**k, 3) for k in range(12))
 """A new brand name is this large, as a share of what fits into the old logo's place."""
 MIXED = 7
 """The edges of print on the main colour are mixed colours over up to this many pixels."""
-THIRD = 0.5
+THIRD = 0.5, 45
 """A pixel is no mixture of two colours if it differs from every one by more than this share of what
-they differ by."""
+they differ by, and by more than this many levels."""
 NEXT = 4
 """So many rounds of averaging do for the background that close to where it is seen."""
 TALLEST = 1024
@@ -1253,8 +1253,9 @@ def _moved(marked: MarkedColour, part: Bytes, move: Floats) -> tuple[Bytes, Bool
         away, across = picture[edge] - here, rest[edge] - here
         wide = np.maximum((across**2).sum(1), 1)
         mixed = np.clip((away * across).sum(1) / wide, 0, 1)
-        aside = ((away - mixed[:, None] * across) ** 2).sum(1)
-        share[edge] = np.where(aside < THIRD**2 * wide, 1 - mixed, share[edge])
+        aside = np.linalg.norm(away - mixed[:, None] * across, axis=1)
+        limit = np.maximum(THIRD[0] * np.sqrt(wide), THIRD[1])
+        share[edge] = np.where(aside < limit, 1 - mixed, share[edge])
     # Only what is this colour in a pixel moves. The rest of the mixture stays.
     found = np.where((share > 0)[..., None], from_lab(to_lab(colours) + move)[which], picture)
     some = (share > 0) & ~core
