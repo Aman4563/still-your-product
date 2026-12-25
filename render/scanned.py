@@ -14,13 +14,14 @@ import hashlib
 import math
 import random
 import unicodedata
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass, replace
 from functools import cache, partial
 from itertools import pairwise
 from typing import NamedTuple
 
 import numpy as np
+from numpy.typing import NDArray
 
 from render import invented
 from render.colour import Rgb, from_lab, new_colours, step, to_lab
@@ -429,20 +430,22 @@ class _Canvas:
         changed[self.window] |= self.share > 0
 
 
-def _printed(texture: Bytes, canvases: Sequence[_Canvas]) -> tuple[Bytes, Bools]:
-    """The texture with all new print in place of the old, and where it changed."""
-    page, changed = texture.astype(np.float32), np.zeros(texture.shape[:2], dtype=bool)
+def _printed(texture: Bytes, canvases: Sequence[_Canvas]) -> tuple[Bytes, Bools, Bools]:
+    """The texture with all new print in place of the old, where it changed, and in which of these
+    places only because of the light that print scatters."""
+    page = texture.astype(np.float32)
+    print_, light = (np.zeros(texture.shape[:2], dtype=bool) for _ in range(2))
     for canvas in canvases:
-        canvas.clear(page, changed)
+        canvas.clear(page, print_)
     for canvas in canvases:
-        canvas.light(page, changed)
+        canvas.light(page, light)
     for canvas in canvases:
         canvas.roughen(page, texture)
     for canvas in canvases:
-        canvas.write(page, changed)
-    found = texture.copy()
+        canvas.write(page, print_)
+    found, changed = texture.copy(), print_ | light
     found[changed] = np.clip(np.rint(page[changed]), 0, 255).astype(np.uint8)
-    return found, changed
+    return found, changed, light & ~print_
 
 
 # Words
@@ -928,6 +931,20 @@ def _set_down(
     canvas.add(lifted, lifted.cells == cell, back)
 
 
+def _further(lifted: _Lifted, line: MarkedLine) -> float:
+    """How far around a letter of the line its print is lifted, beyond where its ink ends by the
+    marks. A faint edge or a thin shadow goes on for some pixels."""
+    found = 0.0
+    for i, glyph in enumerate(line.letters):
+        y, x = np.nonzero((lifted.cells == i) & (lifted.cover > 0))
+        if x.size:
+            right, down = x + lifted.left + 0.5 - glyph.x, y + lifted.top + 0.5 - glyph.y
+            along, high = _frame(glyph).of(right, down)
+            ends = -along.min(), along.max() - glyph.width, high.max() - glyph.high
+            found = max(found, *map(float, ends), float(-high.min() - glyph.low))
+    return found
+
+
 def _reworded(product_id: str, change: Change, scene: Scene) -> Altered:
     marks, words = load_marks(product_id), rewrite(front(product_id), change, product_id)
     canvases: list[_Canvas] = []
@@ -950,6 +967,10 @@ def _reworded(product_id: str, change: Change, scene: Scene) -> Altered:
     @cache
     def shape(number: int, i: int) -> tuple[Floats, Floats]:
         return _shape(loose(number), i, marks.lines[number].letters[i])
+
+    @cache
+    def further(number: int) -> float:
+        return _further(lift(number), marks.lines[number])
 
     def apart(number: int, base: _BaseLine) -> tuple[float, float, float]:
         """How close the letters of a line come to each other, how far apart they are, and how far
@@ -996,6 +1017,8 @@ def _reworded(product_id: str, change: Change, scene: Scene) -> Altered:
             found.append(_Word(begin, old, glyphs, limits))
             sources.append(new)
         ends: list[tuple[float, float, float, float]] = []
+        most_ = max(further(n) for n in {number, *(n for new in sources for n, _ in new)})
+        edge = max(_trace(line) + EDGE, most_ + 1)
         side = "middle" if change.size == 1 else _side(marks, number)
         rows = _places(base, line.cap, found, side)
         for part, (row, signs), new in zip(found, rows, sources, strict=True):
@@ -1007,7 +1030,6 @@ def _reworded(product_id: str, change: Change, scene: Scene) -> Altered:
             ends += [(a, a + g.width, g.high, g.low) for a, g in zip(left, part.old, strict=True)]
             if change.size < 3 or part is found[-1]:
                 low, high = np.min(ends, axis=0), np.max(ends, axis=0)
-                edge = _reach(line) + EDGE
                 around = low[0] - edge, high[1] + edge, high[2] + edge, high[3] + edge
                 boxes.append(base.outline(*(float(end) for end in around)))
                 ends = []
@@ -1015,11 +1037,11 @@ def _reworded(product_id: str, change: Change, scene: Scene) -> Altered:
                 middle = float(left[0] + left[-1] + part.old[-1].width) / 2
                 capital = line.cap, base.at(middle, line.cap), base.at(middle)
         canvases.append(canvas)
-    texture, changed = _printed(scene.texture, canvases)
+    texture, changed, light = _printed(scene.texture, canvases)
     height, width = changed.shape
     _, (x0, y0), (x1, y1) = capital
     letter = Letter(x0 / width, y0 / height, y1 / height, (x1 - x0) / width)
-    return Altered(texture, scene.mesh, changed, _outlines(boxes, changed), letter)
+    return Altered(texture, scene.mesh, changed, _outlines(boxes, changed), letter, light)
 
 
 def _outlines(boxes: Iterable[Sequence[Spot]], changed: Bools) -> tuple[Outline, ...]:
@@ -1198,8 +1220,8 @@ def _relogoed(product_id: str, change: Change, scene: Scene) -> Altered:
             return u - right + width / 2, v - down + height / 2
 
         canvas.paint(_main_ink(lifted), shape, back)
-    texture, changed = _printed(scene.texture, [canvas])
-    return Altered(texture, scene.mesh, changed, _outlines(boxes, changed))
+    texture, changed, light = _printed(scene.texture, [canvas])
+    return Altered(texture, scene.mesh, changed, _outlines(boxes, changed), light=light)
 
 
 # The main colour
@@ -1230,12 +1252,24 @@ def _different(part: Bytes) -> tuple[Singles, Ints]:
     return colours.astype(np.float32), which.reshape(red.shape)
 
 
-def _moved(marked: MarkedColour, part: Bytes, move: Floats) -> tuple[Bytes, Bools]:
-    """A picture with one of its colours moved by a step in Lab, and which pixels have any of it."""
+class _Mixture(NamedTuple):
+    """How much of one colour each pixel of a picture has."""
+
+    colours: Singles
+    """The different colours of the picture."""
+    which: NDArray[np.int32]
+    """Which of them each pixel has."""
+    core: Bools
+    """Where the picture is plainly of the one colour."""
+    share: Singles
+    """How much of a pixel is of it, from 0 to 1."""
+    beside: Singles
+    """For each pixel that is only partly of it, what the colour is there."""
+
+
+def _mixture_with(marked: MarkedColour, part: Bytes) -> _Mixture:
     colours, which = _different(part)
     core, share = (found[0][which] for found in _near(marked, colours[None]))
-    if not share.any():
-        return part, share > 0
     picture = part.astype(np.float32)
     main = _fill_in(picture, core, NEXT) if core.any() else picture
     other = share == 0
@@ -1256,31 +1290,69 @@ def _moved(marked: MarkedColour, part: Bytes, move: Floats) -> tuple[Bytes, Bool
         aside = np.linalg.norm(away - mixed[:, None] * across, axis=1)
         limit = np.maximum(THIRD[0] * np.sqrt(wide), THIRD[1])
         share[edge] = np.where(aside < limit, 1 - mixed, share[edge])
+    beside = main[(share > 0) & ~core]
+    return _Mixture(colours, which.astype(np.int32), core, share, beside)
+
+
+def _moved(part: Bytes, mixture: _Mixture, move: Floats) -> tuple[Bytes, Bools]:
+    """A picture with one of its colours moved by a step in Lab, and which pixels have any of it."""
+    colours, which, core, share, beside = mixture
+    touched = share > 0
+    if not touched.any():
+        return part, touched
     # Only what is this colour in a pixel moves. The rest of the mixture stays.
-    found = np.where((share > 0)[..., None], from_lab(to_lab(colours) + move)[which], picture)
-    some = (share > 0) & ~core
-    new = from_lab(to_lab(main[some]) + move)
-    found[some] = picture[some] + share[some, None] * (new - main[some])
-    return np.clip(np.rint(found), 0, 255).astype(np.uint8), share > 0
+    found = np.where(touched[..., None], from_lab(to_lab(colours) + move)[which], part)
+    some = touched & ~core
+    new = from_lab(to_lab(beside) + move)
+    found[some] = part[some] + share[some, None] * (new - beside)
+    return np.clip(np.rint(found), 0, 255).astype(np.uint8), touched
 
 
-def _recoloured(product_id: str, change: Change, scene: Scene) -> Altered:
-    marks = load_marks(product_id)
-    old, new = main_colours(product_id, change)
-    start = to_lab(marks.base.colour)
-    way = to_lab(new) - to_lab(old)
-    move = way if change.sham else step(start, way, COLOUR_STEPS[change.size])
-    texture, changed = scene.texture.copy(), np.zeros(scene.texture.shape[:2], dtype=bool)
-    height, width = changed.shape
+class _Tile(NamedTuple):
+    window: tuple[slice, slice]
+    """A piece of the texture, with some of what is around it."""
+    inner: tuple[slice, slice]
+    """The piece itself, within that window."""
+    outer: tuple[slice, slice]
+    """The same on the texture."""
+
+
+def _tiles(height: int, width: int) -> Iterator[_Tile]:
     margin = 2 * MIXED
     for top in range(0, height, TILE):
         for left in range(0, width, TILE):
             up, back = max(0, top - margin), max(0, left - margin)
-            window = np.s_[up : top + TILE + margin, back : left + TILE + margin]
-            moved, touched = _moved(marks.base, scene.texture[window], move)
-            inner = np.s_[top - up : top - up + TILE, left - back : left - back + TILE]
-            outer = np.s_[top : top + TILE, left : left + TILE]
-            texture[outer], changed[outer] = moved[inner], touched[inner]
+            yield _Tile(
+                np.s_[up : top + TILE + margin, back : left + TILE + margin],
+                np.s_[top - up : top - up + TILE, left - back : left - back + TILE],
+                np.s_[top : top + TILE, left : left + TILE],
+            )
+
+
+_last: list[tuple[Bytes, MarkedColour, list[_Mixture]]] = []
+
+
+def _mixtures(marked: MarkedColour, texture: Bytes) -> list[_Mixture]:
+    """What each tile of a texture has of its main colour. It is the same for every new colour, so
+    it is kept until another texture comes."""
+    if not (_last and _last[0][0] is texture and _last[0][1] == marked):
+        _last.clear()
+        found = [_mixture_with(marked, texture[t.window]) for t in _tiles(*texture.shape[:2])]
+        _last.append((texture, marked, found))
+    return _last[0][2]
+
+
+def _recoloured(product_id: str, change: Change, scene: Scene) -> Altered:
+    base = load_marks(product_id).base
+    old, new = main_colours(product_id, change)
+    start = to_lab(base.colour)
+    way = to_lab(new) - to_lab(old)
+    move = way if change.sham else step(start, way, COLOUR_STEPS[change.size])
+    texture, changed = scene.texture.copy(), np.zeros(scene.texture.shape[:2], dtype=bool)
+    tiles = _tiles(*changed.shape)
+    for tile, mixture in zip(tiles, _mixtures(base, scene.texture), strict=True):
+        moved, touched = _moved(scene.texture[tile.window], mixture, move)
+        texture[tile.outer], changed[tile.outer] = moved[tile.inner], touched[tile.inner]
     return Altered(texture, scene.mesh, changed, None)
 
 

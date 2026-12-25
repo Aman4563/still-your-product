@@ -134,6 +134,14 @@ def test_a_word_that_can_hardly_change_is_not_chosen() -> None:
             assert all(region.startswith("1") for region in places(label, size, key))
 
 
+def test_a_word_is_not_chosen_if_nothing_like_a_word_can_be_made_there() -> None:
+    """With one letter to choose from, all of it would be that letter."""
+    label = front(line("bad", 10, [Sign("f", 5.0)]), line("LAMP", 10))
+    for key in range(20):
+        for size in (1, 2, 3):
+            assert all(region.startswith("1") for region in places(label, size, key))
+
+
 def test_a_line_that_can_change_only_in_part_is_not_chosen() -> None:
     alone = [Sign(c, 5.0) for c in "18mm"]
     label = front(line("18 mm", 10, alone), line("LAMP", 10))
@@ -182,6 +190,23 @@ def test_the_two_variants_change_different_words_if_they_can() -> None:
     assert len({places(label, 2, key) for key in range(20)}) > 2
     alone = front(line("GLOBE"))
     assert places(alone, 2, 1) == ("0.0", "0.0")
+
+
+def test_a_word_that_can_change_in_one_way_only_is_a_last_resort() -> None:
+    """On a scan the print of a large word may hold just one other letter for each place."""
+    pool = [Sign("o", 5.0), Sign("f", 5.0)]
+    few, small = line("as", 40, pool, "name"), line("us", 5, pool, "claim")
+    for key in range(20):
+        for size in (2, 3):
+            assert all(
+                region[0] == "1" for region in places(front(few, line("LAMP", 5)), size, key)
+            )
+        for size in (1, 2, 3):
+            one, two = places(front(few, small), size, key)
+            assert one != two
+    # A single letter that can change, in one way.
+    one, two = places(front(line("as", 40, [pool[0], Sign("f", 9.0)]), small), 1, 1)
+    assert "0.0.0" in (one, two) and one != two
 
 
 def test_a_place_is_line_word_and_letter() -> None:

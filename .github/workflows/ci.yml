@@ -46,4 +46,5 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy --strict src scripts render
-      - run: uv run pytest
+      # Each file stays in one process, because its tests share what was drawn for them.
+      - run: uv run pytest -n 4 --dist loadfile --durations=10

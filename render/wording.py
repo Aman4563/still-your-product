@@ -28,6 +28,8 @@ RUDE = frozenset(Path(__file__).with_name("rude-words.txt").read_text(encoding="
 """The start of the SHA-256 of words that chance must not print, 3 to 7 letters long."""
 TRIES = 400
 """Made-up words that are compared, to find one that is as wide as the old word."""
+FEW_TRIES = 20
+"""Made-up words that are tried, to see which can be made at all."""
 MOST = 0.75
 """A word or a line counts as changed if at least this share of its letters and figures is new."""
 MIDDLE = 0.6
@@ -152,32 +154,40 @@ def rude(word: str) -> bool:
     return any(hashlib.sha256(part.encode()).hexdigest()[:10] in RUDE for part in parts)
 
 
+def _tried(
+    old: Sequence[Sign | None], pool: Sequence[Sign], rng: random.Random, tries: int
+) -> Iterator[tuple[str, list[Sign | None]]]:
+    """Made-up words for one place, and their signs. None if it can't change. A place that stays as
+    it is has None."""
+    options = [_options(sign, pool) for sign in old]
+    # A sign that stays must be free, or it would be cut off from what it touches.
+    stuck = any(s and not s.free and not some for s, some in zip(old, options, strict=True))
+    if stuck or not any(options):
+        return
+    for _ in range(tries):
+        new = [rng.choice(some) if some else None for some in options]
+        text = "".join(n.char if n else o.char if o else " " for n, o in zip(new, old, strict=True))
+        small = text.lower()
+        if any(a == b == c for a, b, c in zip(small, small[1:], small[2:], strict=False)):
+            continue
+        if not rude(text):
+            yield text, new
+
+
 def choose(
     old: Sequence[Sign | None], pool: Sequence[Sign], rng: random.Random, taken: str = ""
 ) -> list[Sign | None] | None:
     """New signs for one word, or None if it can't change. A place that stays as it is has None.
 
     ``taken`` is a word that comes out only if there is no other."""
-    options = [_options(sign, pool) for sign in old]
-    # A sign that stays must be free, or it would be cut off from what it touches.
-    stuck = any(s and not s.free and not some for s, some in zip(old, options, strict=True))
-    if stuck or not any(options):
-        return None
-    wanted = sum(sign.width for sign, some in zip(old, options, strict=True) if sign and some)
-    letters = "".join(sign.char for sign, some in zip(old, options, strict=True) if sign and some)
     closest: tuple[float, list[Sign | None]] | None = None
-    for _ in range(TRIES):
-        new = [rng.choice(some) if some else None for some in options]
-        text = "".join(n.char if n else o.char if o else " " for n, o in zip(new, old, strict=True))
-        small = text.lower()
-        if any(a == b == c for a, b, c in zip(small, small[1:], small[2:], strict=False)):
-            continue
-        if rude(text):
-            continue
+    for text, new in _tried(old, pool, rng, TRIES):
+        gone = [o for n, o in zip(new, old, strict=True) if n and o]
+        wanted = sum(sign.width for sign in gone)
         off = abs(sum(sign.width for sign in new if sign) - wanted) / wanted
         # A word with more double letters than before looks less like a word.
         used = {sign.char for sign in new if sign}
-        off += 0.02 * max(0, len(set(letters)) - len(used)) + 1000 * (text == taken)
+        off += 0.02 * max(0, len({s.char for s in gone}) - len(used)) + 1000 * (text == taken)
         if closest is None or off < closest[0]:
             closest = (off, new)
     return closest[1] if closest else None
@@ -198,16 +208,30 @@ def spans(front: Front, region: str) -> list[tuple[int, int, int]]:
     return [(line, start + letter[0], start + letter[0] + 1)] if letter else [(line, start, stop)]
 
 
+def _made(line: Line, start: int, stop: int) -> set[str]:
+    """Some of the words that can be made at a place."""
+    rng = random.Random(0)  # noqa: S311
+    return {text for text, _ in _tried(line.signs[start:stop], line.pool, rng, FEW_TRIES)}
+
+
+def _two_ways(front: Front, region: str) -> bool:
+    """Whether what is printed at a place can change in more than one way."""
+    return any(
+        len(_made(front.lines[i], a, b)) > 1
+        for i, start, stop in spans(front, region)
+        for a, b in front.lines[i].words()
+        if start <= a and b <= stop
+    )
+
+
 def _changeable(line: Line, words: Iterable[tuple[int, int]]) -> bool:
     """Whether most of the letters in some words can change."""
     letters, can = 0, 0
     for start, stop in words:
         signs = line.signs[start:stop]
-        options = [bool(_options(sign, line.pool)) for sign in signs]
         letters += sum(1 for sign in signs if _kind(sign))
-        # One that has to stay must be free, or none of the word can change.
-        if not any(s and not s.free and not o for s, o in zip(signs, options, strict=True)):
-            can += sum(options)
+        if _made(line, start, stop):
+            can += sum(1 for sign in signs if _options(sign, line.pool))
     return can >= 2 and can >= MOST * letters
 
 
@@ -317,20 +341,29 @@ def places(front: Front, size: int, key: object) -> tuple[str, str]:
     after those the tallest print. A single letter never counts as clear, so for one it is the word
     around it that must be large enough. A line of several words comes before a line of one word,
     which would change no more than a change of a word. The two places are different wherever the
-    label allows it.
+    label allows it. A word that can change in one way only is a last resort, because the two
+    changes of one size must differ.
     """
     if size == 4:
         return "all", "all"
     found = list(_candidates(front, size))
     if not found:
         raise ValueError(f"no text on this front can change in size {size}")
+    varied = [region for region in found if _two_ways(front, region)] if size > 1 else []
+    found = varied or found
+
+    def tallest(regions: Sequence[str]) -> list[str]:
+        cap = [max(front.lines[i].cap for i, *_ in spans(front, region)) for region in regions]
+        return [region for region, c in zip(regions, cap, strict=True) if c >= 0.999 * max(cap)]
+
     word = [region.rsplit(".", 1)[0] if size == 1 else region for region in found]
     large = [region for region, around in zip(found, word, strict=True) if _large(front, around)]
-    if not large:
-        cap = [max(front.lines[i].cap for i, *_ in spans(front, region)) for region in found]
-        large = [region for region, c in zip(found, cap, strict=True) if c >= 0.999 * max(cap)]
+    large = large or tallest(found)
     if size == 3:
         count = [sum(len(front.lines[i].words()) for i, *_ in spans(front, r)) for r in large]
         large = [region for region, n in zip(large, count, strict=True) if n > 1] or large
-    random.Random(json.dumps([key, size])).shuffle(large)  # noqa: S311
+    rng = random.Random(json.dumps([key, size]))  # noqa: S311
+    if len(large) == 1 < len(found) and not varied:
+        large.append(rng.choice(tallest([region for region in found if region != large[0]])))
+    rng.shuffle(large)
     return large[0], large[-1]

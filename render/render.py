@@ -148,7 +148,10 @@ def _box_mask(altered: Altered) -> Bools | None:
     area: Bools = np.zeros(altered.changed.shape, dtype=bool)
     for box in altered.boxes:
         box.cover(area)
-    if (altered.changed & ~area).any():
+    stray = altered.changed & ~area
+    if altered.light is not None:
+        stray &= ~altered.light
+    if stray.any():
         raise ValueError("something changed outside the boxes of the change")
     return area
 

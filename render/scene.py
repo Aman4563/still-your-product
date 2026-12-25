@@ -223,6 +223,9 @@ class Altered:
     shape, which counts as it is."""
     letter: Letter | None = None
     """A capital of the changed words, if words changed."""
+    light: Bools | None = None
+    """Where nothing differs but the faint light that print scatters. It may lie outside the boxes,
+    which are around the print."""
 
 
 class Change(Protocol):

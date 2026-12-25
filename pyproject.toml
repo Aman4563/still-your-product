@@ -54,5 +54,6 @@ dev = [
     "fonttools>=4.69.1",
     "mypy>=2.5.0",
     "pytest>=9.0.2",
+    "pytest-xdist>=3.9.0",
     "ruff>=0.17.8",
 ]

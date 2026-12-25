@@ -169,7 +169,7 @@ class Scan:
         canvases: list[scanned._Canvas] = []
         printed, known = scanned._printed, KnownChange(self.product, change)
 
-        def keep(texture: Bytes, pieces: Sequence[scanned._Canvas]) -> tuple[Bytes, Bools]:
+        def keep(texture: Bytes, pieces: Sequence[scanned._Canvas]) -> tuple[Bytes, Bools, Bools]:
             canvases.extend(pieces)
             return printed(texture, pieces)
 
@@ -229,7 +229,7 @@ def places(scene: Scene, left: int, top: int, shape: tuple[int, int]) -> tuple[F
     corners = mesh.vertices[mesh.faces[front]]
     height, width = scene.texture.shape[:2]
     spots = mesh.uv[front] * [width, height] - [left, top]
-    found, depth = joined._draw(spots, corners[..., 1], corners[..., [0, 2]], shape[1], shape[0])
+    found, depth, _ = joined._draw(spots, corners[..., 1], corners[..., [0, 2]], shape[1], shape[0])
     known = np.isfinite(depth)
     return np.dstack([found, np.where(known, depth, 0)]), known
 

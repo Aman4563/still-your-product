@@ -23,7 +23,7 @@ from render.colour import difference, to_lab
 from render.grain import mean, most
 from render.invented import COLOUR_STEPS
 from render.marks import Glyph, MarkedColour, MarkedLine, MarkedLogo, MarkedPattern, Marks, Under
-from render.render import FlatEngine, render
+from render.render import FlatEngine, _box_mask, render
 from render.scene import Altered, Material, Mesh, Outline, Scene, reference_shot
 from render.wording import NewWord, rewrite
 from stillyourproduct.labels import draw_label, load_labels
@@ -406,6 +406,24 @@ def test_words_at_an_angle_are_measured_in_a_picture(scan: Scan) -> None:
         assert found.boxes is not None
 
 
+def test_the_box_holds_print_that_reaches_further_than_its_marks(
+    scan: Scan, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The faint edge of a letter, or a thin shadow, can go on for some pixels."""
+
+    def shorter(line: MarkedLine) -> MarkedLine:
+        letters = [glyph._replace(high=glyph.high - 5, low=glyph.low - 5) for glyph in line.letters]
+        return line.model_copy(update={"letters": tuple(letters)})
+
+    short = scan.marks.model_copy(update={"lines": tuple(map(shorter, scan.marks.lines))})
+    monkeypatch.setattr(scanned, "load_marks", lambda _: short)
+    for size in (1, 4):
+        change, _ = scan.get("text", size)
+        found = scan.make(change)
+        box = _box_mask(found)
+        assert box is not None and box.sum() < 3 * found.changed.sum()
+
+
 def test_a_picture_is_known_by_the_marks_too(scan: Scan, monkeypatch: pytest.MonkeyPatch) -> None:
     before = scanned.fingerprint(PRODUCT.id)
     assert before == scanned.fingerprint(PRODUCT.id)
@@ -463,7 +481,7 @@ def test_a_badge_goes_and_comes_as_a_whole() -> None:
         lifted = scanned._lift(texture, [around], 30, 80, solid=solid)
         canvas = scanned._Canvas(lifted, [0])
         canvas.add(lifted, lifted.cells >= 0, lambda x, y: (x - 60, y))
-        page, _ = scanned._printed(texture, [canvas])
+        page, *_ = scanned._printed(texture, [canvas])
         off = np.abs(page.astype(int) - wanted).max(axis=2)
         left.append(int((off > 3).sum()))
     # A few pixels at its rim are mixed colours. Otherwise the leaf and the old middle would show.
@@ -739,6 +757,8 @@ def test_the_light_that_print_scatters_goes_with_it(
             found = KnownChange(PRODUCT, change).apply(scene)
             sham = KnownChange(PRODUCT, next(s for s in shams(PRODUCT) if s.kind == kind))
             same = sham.apply(scene).texture.astype(int)
+        # The boxes stay around the print, however far its light reaches.
+        assert (_box_mask(found) == _box_mask(plain)).all()
         # Close to where the old print was and the new one isn't.
         ground = (plain.changed & (np.abs(plain.texture - wanted).max(axis=2) < 40)) & (
             np.abs(plain.texture.astype(int) - scan.scene.texture).max(axis=2) > 60

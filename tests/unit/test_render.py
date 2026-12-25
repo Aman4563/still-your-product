@@ -294,6 +294,31 @@ def test_a_box_must_hold_the_whole_change() -> None:
         render(JAR, reference_shot(JAR), Wrong(), engine=FlatEngine())
 
 
+def test_scattered_light_may_reach_out_of_the_boxes_but_no_print() -> None:
+    patch = Patch((0.46, 0.4, 0.54, 0.6))
+
+    class Shining:
+        def __init__(self, *, told: bool) -> None:
+            self.told = told
+
+        def apply(self, scene: Scene) -> Altered:
+            altered = patch.apply(scene)
+            around = np.zeros_like(altered.changed)
+            Box(0.45, 0.38, 0.55, 0.62).cover(around)
+            light = around & ~altered.changed
+            altered.texture[light] -= np.minimum(altered.texture[light], 2)
+            return replace(altered, changed=around, light=light if self.told else None)
+
+    spot = reference_shot(JAR)
+    plain, shining = (
+        render(JAR, spot, c, engine=FlatEngine()) for c in (patch, Shining(told=True))
+    )
+    assert shining.changed_area > plain.changed_area
+    assert shining.box_area == plain.box_area
+    with pytest.raises(ValueError, match="outside"):
+        render(JAR, spot, Shining(told=False), engine=FlatEngine())
+
+
 def test_an_outline_holds_turned_print() -> None:
     """Print can lie at any angle on the texture of a scan. A box around it would be too large."""
     area = np.zeros((200, 400), dtype=bool)
