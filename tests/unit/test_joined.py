@@ -87,9 +87,10 @@ def test_a_pack_looks_as_before(rolled: bool) -> None:
     assert len(spots) > 3
 
 
-def test_a_hidden_face_keeps_its_piece() -> None:
+@pytest.mark.parametrize("far", [0.002, 0.02], ids=["a fold", "the inside"])
+def test_a_hidden_face_goes_along_only_close_behind_the_front(far: float) -> None:
     mesh, texture = board()
-    behind = mesh.vertices[:4] + np.array([0, 0.02, 0])
+    behind = mesh.vertices[:4] + np.array([0, far, 0])
     both = Mesh(
         np.concatenate([mesh.vertices, behind]),
         np.concatenate([mesh.faces, [[6, 9, 8], [6, 8, 7]]]),
@@ -99,5 +100,59 @@ def test_a_hidden_face_keeps_its_piece() -> None:
     )
     scene = joined(both, texture, rolled=False)
     size = np.array(scene.texture.shape[1::-1])
-    assert scene.mesh.uv[4:] * size == pytest.approx(mesh.uv[:2] * [200, 520], abs=1e-6)
+    # The camera can see a little way behind an edge, where the print has to change as well.
+    wanted = scene.mesh.uv[:2] * size if far < 0.01 else mesh.uv[:2] * [200, 520]
+    assert scene.mesh.uv[4:] * size == pytest.approx(wanted, abs=1e-6)
     assert scene.mesh.uv[0] * size != pytest.approx(mesh.uv[0] * [200, 520], abs=1)
+
+
+def test_a_crease_in_the_front_belongs_to_it() -> None:
+    # One corner in the middle of the board stands out so far that all faces around it are steep.
+    mesh, texture = board()
+    x, z = (
+        part.ravel() for part in np.meshgrid(np.linspace(-0.04, 0.04, 9), np.linspace(0.12, 0, 13))
+    )
+    y = np.where((np.abs(x) < 1e-6) & (np.abs(z - 0.06) < 1e-6), -0.04, 0)
+    spots = np.stack([6 + 160 * (x + 0.04) / 0.08, 4 + 240 * (0.12 - z) / 0.12], axis=1) / [
+        200,
+        520,
+    ]
+    corner = np.arange(9 * 13).reshape(13, 9)
+    a, b, c, d = corner[:-1, :-1], corner[:-1, 1:], corner[1:, 1:], corner[1:, :-1]
+    faces = np.stack([np.stack([a, d, c], axis=-1), np.stack([a, c, b], axis=-1)]).reshape(-1, 3)
+    # A steep face at the edge of the board isn't on its front.
+    side = np.array([[0.04, 0, 0.06], [0.041, 0.02, 0.06], [0.041, 0.02, 0.08]])
+    creased = Mesh(
+        np.concatenate([np.stack([x, y, z], axis=1), side]),
+        np.concatenate([faces, [[117, 118, 119]]]),
+        np.concatenate([spots[faces], spots[faces[:1]]]),
+        np.zeros(len(faces) + 1, dtype=int),
+        mesh.materials,
+    )
+    steep = creased.normals[:, 1] > -0.35
+    assert steep.sum() == 7
+    scene = joined(creased, texture, rolled=False)
+    down = scene.mesh.uv[..., 1].min(axis=1) * scene.texture.shape[0]
+    assert (down[:-1] > 520).all()
+    assert down[-1] < 520
+    shot = reference_shot(BOTTLE)
+    camera = aim(creased, shot)
+    before = FlatEngine().draw(Scene(creased, texture), camera, shot).astype(int)
+    after = FlatEngine().draw(scene, camera, shot).astype(int)
+    assert np.abs(after - before).mean() < 1
+
+
+def test_a_face_that_is_seen_in_part_belongs_to_the_front() -> None:
+    # A small flap covers the middle of the lower half, but not all of it.
+    mesh, texture = board()
+    flap = np.array([[-0.03, -0.01, 0.07], [0.03, -0.01, 0.07], [0, -0.01, 0.01]])
+    both = Mesh(
+        np.concatenate([mesh.vertices, flap]),
+        np.concatenate([mesh.faces, [[6, 8, 7]]]),
+        np.concatenate([mesh.uv, mesh.uv[:1]]),
+        np.zeros(5, dtype=int),
+        mesh.materials,
+    )
+    scene = joined(both, texture, rolled=False)
+    down = scene.mesh.uv[..., 1].min(axis=1) * scene.texture.shape[0]
+    assert (down[[0, 1, 4]] > 520).all()

@@ -34,7 +34,8 @@ def two_ways(
     ink: Bools, busy: Bools, allowed: Bools, step: float, rng: random.Random
 ) -> tuple[Way, Way]:
     """Two directions, right and down, in which ``ink`` stays in the allowed area and covers the
-    least of what is busy. ``step`` is the length of the shift in pixels."""
+    least of what is busy. They are next to each other only if one would cover more otherwise.
+    ``step`` is the length of the shift in pixels."""
     rows, columns = np.nonzero(ink)
     covered = {}
     for turn in range(TURNS):
@@ -47,13 +48,18 @@ def two_ways(
             covered[turn] = (float(busy[r, c].mean()), way)
     found: list[int] = []
     for _ in range(2):
-        left = {
-            turn: share
-            for turn, (share, _way) in covered.items()
-            if all(APART <= (turn - other) % TURNS <= TURNS - APART for other in found)
-        }
-        if not left:
+        free: list[int] = []
+        least = math.inf
+        for apart in range(APART, 0, -1):
+            left = {
+                turn: share
+                for turn, (share, _way) in covered.items()
+                if all(apart <= (turn - other) % TURNS <= TURNS - apart for other in found)
+            }
+            if left and min(left.values()) < least - 0.001:
+                least = min(left.values())
+                free = [turn for turn, share in left.items() if share <= least + 0.001]
+        if not free:
             raise ValueError("the logo has no room to move")
-        free = [turn for turn, share in left.items() if share <= min(left.values()) + 0.001]
         found.append(rng.choice(free))
     return covered[found[0]][1], covered[found[1]][1]

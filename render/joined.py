@@ -19,38 +19,55 @@ LEAST = 0.35
 """A face belongs to the front if it faces forward at least this much. 1 is straight on."""
 ROUND = math.radians(80)
 """A round pack is unrolled this far to both sides."""
-BEHIND = 0.0005
-"""A face this much further back than what covers it is hidden, in metres."""
+BEHIND = 0.004
+"""A face this much further back than what covers it lies inside the pack, in metres. Closer behind
+it is a fold of the front, and its rim can be seen."""
+INNER = 0.003
+"""A steep face this far inside the front, in metres, is a crease in it and not the pack's edge."""
 RIM = 8
 """Empty rows between the old pieces and the new one. The new one is spread into them, so that no
 other colour shows at its edges."""
 
 
-def _flat(corners: Floats, *, rolled: bool) -> tuple[Floats, Floats, NDArray[np.bool_]]:
-    """Places on the laid-out front, to the right and down, how far back each corner is, and which
-    faces belong to the front. In metres."""
+def _flat(corners: Floats, *, rolled: bool) -> tuple[Floats, Floats, Floats]:
+    """Places on the laid-out front, to the right and down, and how far back each corner is. In
+    metres. And how much each face faces forward: 1 is straight on, less than 0 is away."""
     cross = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
     normals = cross / np.maximum(np.linalg.norm(cross, axis=1, keepdims=True), 1e-18)
     x, y, down = corners[..., 0], corners[..., 1], -corners[..., 2]
     if not rolled:
-        return np.stack([x, down], axis=-1), y, normals[:, 1] < -LEAST
+        return np.stack([x, down], axis=-1), y, -normals[:, 1]
     far = np.hypot(x, y)
     middle = np.arctan2(x.mean(axis=1), -y.mean(axis=1))
     # The corners of a face lie close together, also where the angle jumps by a whole turn.
     turn = np.arctan2(x, -y) - middle[:, None]
     turn = middle[:, None] + np.remainder(turn + math.pi, 2 * math.pi) - math.pi
     outward = normals[:, 0] * np.sin(middle) - normals[:, 1] * np.cos(middle)
-    kept = (np.abs(turn).max(axis=1) < ROUND) & (outward > LEAST)
-    return np.stack([turn * far.max(), down], axis=-1), -far, kept
+    forward = np.where(np.abs(turn).max(axis=1) < ROUND, outward, -1)
+    return np.stack([turn * far.max(), down], axis=-1), -far, forward
+
+
+def _well_inside(known: NDArray[np.bool_], by: int) -> NDArray[np.bool_]:
+    """The pixels that have known ones on all four sides, also this many pixels further on."""
+    found = np.ones_like(known)
+    for axis in (0, 1):
+        for way in (1, -1):
+            rows = np.moveaxis(known, axis, 0)[::way]
+            before = np.maximum.accumulate(rows, axis=0)
+            here = np.zeros_like(rows)
+            here[by:] = before[: len(rows) - by]
+            found &= np.moveaxis(here[::way], 0, axis)
+    return found
 
 
 def _draw(
     places: Floats, back: Floats, spots: Floats, width: int, height: int
-) -> tuple[Floats, Floats]:
-    """What lies at each pixel of the new piece: a place on the old texture, and how far back. Of
-    two faces, the one in front counts."""
+) -> tuple[Floats, Floats, Ints]:
+    """What lies at each pixel of the new piece: a place on the old texture, how far back, and the
+    number of the face. Of two faces, the one in front counts."""
     found = np.zeros((height, width, 2))
     depth = np.full((height, width), np.inf)
+    owner = np.full((height, width), -1)
     one, two = places[:, 1] - places[:, 0], places[:, 2] - places[:, 0]
     areas = one[:, 0] * two[:, 1] - one[:, 1] * two[:, 0]
     low = np.clip(np.floor(places.min(axis=1)), 0, [width, height]).astype(int)
@@ -67,7 +84,8 @@ def _draw(
         nearer = (weights.min(axis=-1) >= -1e-9) & (z < depth[window])
         depth[window][nearer] = z[nearer]
         found[window][nearer] = weights[nearer] @ spots[i]
-    return found, depth
+        owner[window][nearer] = i
+    return found, depth, owner
 
 
 def _between(texture: Bytes, spots: Floats) -> Floats:
@@ -106,22 +124,36 @@ def join_front(
     height."""
     height, width = texture.shape[:2]
     spots = uv * [width, height]
-    places, back, front = _flat(vertices[faces], rolled=rolled)
+    places, back, forward = _flat(vertices[faces], rolled=rolled)
+    front = forward > LEAST
     one, two = spots[:, 1] - spots[:, 0], spots[:, 2] - spots[:, 0]
     a, b = places[:, 1] - places[:, 0], places[:, 2] - places[:, 0]
     pixels = np.abs(one[:, 0] * two[:, 1] - one[:, 1] * two[:, 0])[front].sum()
     metres = np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0])[front].sum()
     # As many pixels as the front had before, and a rim around it.
-    places = (places - places[front].min(axis=(0, 1))) * math.sqrt(pixels / metres) + RIM / 2
+    scale = math.sqrt(pixels / metres)
+    places = (places - places[front].min(axis=(0, 1))) * scale + RIM / 2
     wide, tall = (math.ceil(end + RIM / 2) for end in places[front].max(axis=(0, 1)))
     kept = np.flatnonzero(front)
-    drawn, depth = _draw(places[kept], back[kept], spots[kept], wide, tall)
+    drawn, depth, owner = _draw(places[kept], back[kept], spots[kept], wide, tall)
+
+    def uncovered(some: Ints) -> NDArray[np.bool_]:
+        """Whether nothing lies far in front of the middle of some faces."""
+        column, row = places[some].mean(axis=1).astype(int).T
+        found: NDArray[np.bool_] = back[some].mean(axis=1) <= depth[row, column] + BEHIND
+        return found
+
+    steep = np.flatnonzero((forward > 0) & ~front)
+    column, row = np.clip(places[steep].astype(int), 0, [wide - 1, tall - 1]).transpose(2, 0, 1)
+    inner = _well_inside(np.isfinite(depth), round(INNER * scale))[row, column].all(axis=1)
+    creases = steep[inner][uncovered(steep[inner])]
+    kept = np.concatenate([kept, creases])
+    if len(creases):
+        drawn, depth, owner = _draw(places[kept], back[kept], spots[kept], wide, tall)
     known = np.isfinite(depth)
     piece = _spread(_between(texture, drawn), known)
-
-    # A face that something else covers keeps its old piece.
-    column, row = places[kept].mean(axis=1).astype(int).T
-    shown = kept[back[kept].mean(axis=1) <= depth[row, column] + BEHIND]
+    # A face inside the pack keeps its old piece, unless a part of it can be seen.
+    shown = kept[np.isin(np.arange(len(kept)), owner) | uncovered(kept)]
     whole = np.zeros((height + tall, max(width, wide), 3), dtype=np.uint8)
     whole[:height, :width] = texture
     whole[height:, :wide] = np.clip(np.rint(piece), 0, 255)

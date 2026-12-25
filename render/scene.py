@@ -468,10 +468,11 @@ TORN = frozenset(
         "Brother_Printing_Cartridge_PC501",
         "Crayola_Washable_Sidewalk_Chalk_16_pack",
         "Fresca_Peach_Citrus_Sparkling_Flavored_Soda_12_PK",
+        "Samsung_CLTC406S_Toner_Cartridge_Cyan_1pack",
         "Twinlab_100_Whey_Protein_Fuel_Chocolate",
     )
 )
-"""Scans whose texture is cut into pieces right through the print of the front."""
+"""Scans whose texture is cut into pieces right through the print of the front, or bent there."""
 
 
 def scan_front(product_id: str) -> float:

@@ -20,8 +20,9 @@ from PIL import Image, ImageFilter
 from render import invented, scanned
 from render.change import KnownChange, changes, front, shams
 from render.colour import difference, to_lab
+from render.grain import mean, most
 from render.invented import COLOUR_STEPS
-from render.marks import Glyph, MarkedColour, MarkedLine, MarkedLogo, Marks, Under
+from render.marks import Glyph, MarkedColour, MarkedLine, MarkedLogo, MarkedPattern, Marks, Under
 from render.render import FlatEngine, render
 from render.scene import Altered, Material, Mesh, Outline, Scene, reference_shot
 from render.wording import NewWord, rewrite
@@ -419,6 +420,144 @@ def test_a_stripe_goes_on_where_a_logo_was() -> None:
     assert off(lifted.plate)[beside].max() > 30
 
 
+def ellipse(x: float, y: float, wide: float, tall: float) -> list[tuple[float, float]]:
+    turns = np.arange(48) * math.pi / 24
+    return [(x + wide * math.cos(turn), y + tall * math.sin(turn)) for turn in turns]
+
+
+def test_a_badge_goes_and_comes_as_a_whole() -> None:
+    # The middle of the badge is almost the colour of the label. There is a leaf to its right.
+    rows, columns = np.mgrid[0:300, 0:420] + 0.5
+    plain = np.full((300, 420, 3), (196, 208, 226), dtype=np.uint8)
+    plain[:, 320:] = (90, 160, 40)
+
+    def stamped(x: int) -> np.ndarray:
+        page, away = plain.copy(), np.hypot((columns - x) / 110, (rows - 150) / 60)
+        page[away < 1], page[away < 0.9] = (70, 180, 60), (206, 214, 228)
+        page[140:160, x - 50 : x + 50] = (30, 30, 60)
+        return page
+
+    texture, wanted = stamped(180), stamped(240)
+    around, inside = ellipse(180, 150, 125, 75), ellipse(180, 150, 105, 57)
+    left = []
+    for solid in ([inside], []):
+        lifted = scanned._lift(texture, [around], 30, 80, solid=solid)
+        canvas = scanned._Canvas(lifted, [0])
+        canvas.add(lifted.layer, lifted.share, lifted.left, lifted.top, lambda x, y: (x - 60, y))
+        page, _ = scanned._printed(texture, [canvas])
+        off = np.abs(page.astype(int) - wanted).max(axis=2)
+        left.append(int((off > 3).sum()))
+    # A few pixels at its rim are mixed colours. Otherwise the leaf and the old middle would show.
+    assert left[0] < 150 < 5000 < left[1]
+
+
+def brushed(height: int, width: int, long: int) -> np.ndarray:
+    """Metal with fine streaks that run across, or grain without a direction."""
+    noise = np.random.default_rng(3).normal(0, 1, (height, width + long - 1))
+    sums = np.cumsum(np.pad(noise, ((0, 0), (1, 0))), axis=1)
+    streaks = (sums[:, long:] - sums[:, :-long]) / math.sqrt(long)
+    page = np.array([90, 140, 200]) + 8 * streaks[..., None] * [1, 0.9, 0.6]
+    return np.clip(np.rint(page + np.linspace(-15, 15, width)[None, :, None]), 0, 255)
+
+
+@pytest.mark.parametrize("long", [1, 60])
+def test_the_background_keeps_its_grain_where_print_was(long: int) -> None:
+    ground = brushed(420, 700, long).astype(np.uint8)
+    rows, columns = np.mgrid[0:420, 0:700] + 0.5
+    away = np.hypot(columns - 240, rows - 210)
+    texture = ground.copy()
+    texture[away < 100] = (210, 30, 40)
+    texture[40:380, 520:560] = (240, 240, 240)  # Other print, which mustn't show up again.
+    lifted = scanned._lift(texture, [ellipse(240, 210, 118, 118)], 60, 30)
+    page, changed = scanned._printed(texture, [scanned._Canvas(lifted, [0])])
+    assert not changed[away > 112].any()
+    here, there = away < 90, (columns > 380) & (columns < 500)
+    fine = page.astype(float) - np.linspace(-15, 15, 700)[None, :, None]
+    for area in (fine, fine[1:] - fine[:-1], fine[:, 1:] - fine[:, :-1]):
+        height, width = area.shape[:2]
+        found, wanted = area[here[:height, :width]], area[there[:height, :width]]
+        assert found.std(axis=0) == pytest.approx(wanted.std(axis=0), rel=0.25)
+        # Neither a seam between two pieces nor a trace of the other print.
+        far, usual = np.abs(found - wanted.mean(axis=0)), np.abs(wanted - wanted.mean(axis=0))
+        assert np.percentile(far, 99.9) < 1.3 * np.percentile(usual, 99.9)
+        assert far.max() < 1.8 * usual.max()
+    # Print that goes back to its place brings its own surroundings along.
+    canvas = scanned._Canvas(lifted, [0])
+    canvas.add(lifted.layer, lifted.share, lifted.left, lifted.top, lambda x, y: (x, y))
+    back = scanned._printed(texture, [canvas])[0].astype(int)
+    assert np.abs(back - texture).max() <= 1
+
+
+def test_a_pattern_goes_on_where_a_logo_hid_it(
+    pretend: tuple[Scene, Marks], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Three rings of dots, the same again every 12 degrees, on a label that gets darker downwards.
+    rows, columns = np.mgrid[0:500, 0:700] + 0.5
+    ground = (210 - 0.1 * rows)[..., None] * [0.8, 0.9, 1]
+    ink = np.zeros(rows.shape)
+    for ring, size in ((150, 7), (175, 5), (198, 3)):
+        for turn in np.radians(np.arange(0, 360, 12) + ring):
+            x, y = 350 + ring * math.cos(turn), 120 + ring * math.sin(turn)
+            ink = np.maximum(ink, np.clip(size + 0.5 - np.hypot(columns - x, rows - y), 0, 1))
+    wanted = ground + (np.array([220, 70, 40]) - ground) * ink[..., None]
+    badge = [(310, 220), (390, 220), (420, 450), (280, 450)]
+    hidden = [(306, 216), (394, 216), (408, 330), (292, 330)]
+    texture = np.rint(wanted).astype(np.uint8)
+    texture[scanned._inside(badge, 0, 0, texture.shape[:2])] = (30, 30, 30)
+    logo = MarkedLogo(
+        outline=[(303, 213), (397, 213), (430, 460), (270, 460)],
+        room=[(5, 5), (695, 5), (695, 495), (5, 495)],
+        patterns=[MarkedPattern(outline=hidden, middle=(350, 120), turn=-48)],
+        contrast=30,
+    )
+    marked = pretend[1].model_copy(update={"logo": logo, "wide": 700, "tall": 500})
+    monkeypatch.setattr(scanned, "load_marks", lambda _: marked)
+    scene = Scene(flat_pack(), texture)
+    for change in changes(PRODUCT):
+        if (change.kind, change.size) == ("logo", 4):
+            found = scanned._relogoed(PRODUCT.id, change, scene)
+            off = np.abs(found.texture - wanted).max(axis=2)
+            # Without the dots a tenth of it would be off by more than 60.
+            assert (off[found.changed] > 60).mean() < 0.002
+    sham = next(change for change in shams(PRODUCT) if change.kind == "logo")
+    same = scanned._relogoed(PRODUCT.id, sham, scene).texture.astype(int)
+    assert np.abs(same - texture).max() <= 1
+
+
+def test_marks_have_to_show_the_background() -> None:
+    texture = np.full((200, 300, 3), 220, dtype=np.uint8)
+    texture[60:140, 60:240] = 30
+    for around, enough in ((6, False), (16, True)):
+        low, high = 60 - around, 140 + around
+        outline = [(low, low), (240 + around, low), (240 + around, high), (low, high)]
+        if enough:
+            assert np.abs(scanned._lift(texture, [outline], 30, 20).plate - 220).max() < 1
+        else:
+            with pytest.raises(ValueError, match="background"):
+                scanned._lift(texture, [outline], 30, 20)
+
+
+def test_a_new_name_stays_clear_of_other_print(
+    pretend: tuple[Scene, Marks], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The old logo has a high letter at its left end. Other print is in the corner above the rest.
+    texture = np.full((400, 700, 3), (230, 225, 210), dtype=np.uint8)
+    texture[60:300, 80:140] = texture[180:300, 170:620] = (180, 30, 30)
+    texture[80:150, 300:600] = (20, 60, 120)
+    corners = [(60, 40), (160, 40), (160, 165), (640, 165), (640, 320), (60, 320)]
+    room = [(5, 5), (695, 5), (695, 395), (5, 395)]
+    logo = MarkedLogo(outline=corners, room=room, contrast=40)
+    marked = pretend[1].model_copy(update={"logo": logo, "wide": 700, "tall": 400})
+    monkeypatch.setattr(scanned, "load_marks", lambda _: marked)
+    names = [c for c in changes(PRODUCT) if (c.kind, c.size) == ("logo", 3)]
+    for change in names:
+        found = scanned._relogoed(PRODUCT.id, change, Scene(flat_pack(), texture))
+        ink = np.abs(found.texture.astype(int) - (180, 30, 30)).max(axis=2) < 60
+        assert ink.sum() > 6000
+        assert not ink[74:156, 294:606].any()
+        assert (found.texture[80:150, 300:600] == (20, 60, 120)).all()
+
+
 @pytest.mark.parametrize("aside", [0, 1.5])
 def test_the_edge_of_a_stripe_is_no_print(aside: float) -> None:
     # A slanting stripe with soft edges, marked a little beside its place. One stem stands on its
@@ -547,8 +686,9 @@ def test_the_light_that_print_scatters_goes_with_it(scan: Scan) -> None:
         ground = (plain.changed & (np.abs(plain.texture - wanted).max(axis=2) < 40)) & (
             np.abs(plain.texture.astype(int) - scan.scene.texture).max(axis=2) > 60
         )
+        # Light is smooth. The fine grain of the ground needn't be what it would have been there.
         off, before = (
-            np.abs(texture.astype(int) - wanted).max(axis=2)
+            np.abs(mean((texture - wanted).astype(np.float32), 2)).max(axis=2)
             for texture in (found.texture, without.texture)
         )
         assert ground.sum() > 200
@@ -738,6 +878,85 @@ def test_the_outline_of_an_old_letter_goes_from_its_neighbour_too(soft: int, wid
     assert np.abs(found[beside].astype(int) - wanted[beside]).max() < 6
     assert (found[30:, :60] == texture[30:, :60]).all()
     assert not changed[30:, :60].any()
+
+
+def test_a_letter_with_an_outline_is_copied_whole() -> None:
+    # Two strokes with soft edges that follow a cut with a bend. The left one comes close to it.
+    # Their outlines touch, so between them there is nothing but print.
+    rows, columns = np.mgrid[0:240, 0:240] + 0.5
+    bend = np.interp(rows, [60, 140], [70, 130])
+    one = (columns > bend - 32) & (columns < bend - 4) & (rows > 40) & (rows < 200)
+    two = (columns > bend + 12) & (columns < bend + 40) & (rows > 40) & (rows < 200)
+    line = MarkedLine(
+        text="ll",
+        print="text",
+        cap=200,
+        contrast=15,
+        face=MarkedColour(colour=(230, 230, 230), near=8, far=30),
+        under=(Under(colour=(195, 50, 45), grow=12, soft=0),),
+        letters=(Glyph("l", 38, 200, 0, 88, 160, 0), Glyph("l", 82, 200, 0, 88, 160, 0)),
+        cuts=(
+            ((15.0, 10.0), (15.0, 60.0), (75.0, 140.0), (75.0, 230.0)),
+            ((70.0, 10.0), (70.0, 60.0), (130.0, 140.0), (130.0, 230.0)),
+            ((125.0, 10.0), (125.0, 60.0), (190.0, 140.0), (190.0, 230.0)),
+        ),
+    )
+    ground = np.full((240, 240, 3), (205, 160, 40), dtype=np.float32)
+    drawn = scanned._beneath(ground, line, (one | two).astype(np.float32))
+    strokes = [
+        np.asarray(Image.fromarray(part).convert("L").filter(ImageFilter.GaussianBlur(1.2))) / 255
+        for part in (one, two)
+    ]
+    drawn += (230 - drawn) * (strokes[0] + strokes[1])[..., None]
+    letters = scanned._letters_only(scanned._lift_line(np.rint(drawn).astype(np.uint8), line), line)
+    side = (np.abs(columns - bend) < 30) & (rows > 60) & (rows < 180)
+    for cell, wanted in enumerate(strokes):
+        found = np.zeros((240, 240), dtype=np.float32)
+        height, width = letters.share.shape
+        found[letters.top : letters.top + height, letters.left : letters.left + width] = (
+            letters.share * (letters.cells == cell)
+        )
+        assert np.abs(found - wanted)[side].max() < 0.15, cell
+
+
+def test_dots_go_on_behind_an_old_letter() -> None:
+    # Pale dots on pink. An L with a white outline hides half of one, all of another and nothing of
+    # the third. They are marked as one part of the background, joined by lines without a width.
+    dots = [(60.0, 60.0, 13.0), (96.0, 92.0, 8.0), (134.0, 56.0, 12.0)]
+    corners: list[tuple[float, float]] = []
+    for x, y, radius in dots:
+        turns = np.linspace(0, 2 * math.pi, 25)
+        corners += [(x + radius * math.cos(t), y + radius * math.sin(t)) for t in turns]
+    corners += [corners[25 * i] for i in reversed(range(len(dots)))]
+    rows, columns = np.mgrid[0:150, 0:190] + 0.5
+    inside = np.zeros((150, 190))
+    for x, y, radius in dots:
+        inside[(columns - x) ** 2 + (rows - y) ** 2 < radius**2] = 255
+    dotted = Image.fromarray(inside.astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
+    share = np.asarray(dotted)[..., None].astype(np.float32) / 255
+    ground = np.float32([190, 150, 155]) * (1 - share) + np.float32([180, 200, 215]) * share
+    letter = np.zeros((150, 190), dtype=np.float32)
+    letter[40:100, 64:74] = letter[88:98, 64:110] = 1
+    line = MarkedLine(
+        text="L",
+        print="text",
+        cap=60,
+        contrast=15,
+        face=MarkedColour(colour=(24, 25, 24), near=8, far=26),
+        under=(Under(colour=(230, 232, 235), grow=5, soft=1),),
+        grounds=(tuple(corners),),
+        letters=(Glyph("L", 64, 100, 0, 46, 60, 0),),
+        cuts=(((20.0, 15.0), (20.0, 135.0)), ((170.0, 15.0), (170.0, 135.0))),
+    )
+    drawn = scanned._beneath(ground, line, letter)
+    drawn[letter > 0] = 24
+    texture = np.rint(drawn).astype(np.uint8)
+    lifted = scanned._lift_line(texture, line)
+    canvas = scanned._Layered(lifted, scanned._letters_only(lifted, line), line, [0])
+    found, changed = scanned._printed(texture, [canvas])
+    off = np.abs(found - ground).max(axis=2)
+    assert off.max() < 25 and off[changed].mean() < 3
+    assert not changed[40:72, 118:150].any()
 
 
 def test_the_soft_edge_of_a_letter_is_a_mixture_with_its_outline() -> None:
@@ -1039,7 +1258,7 @@ def test_the_greatest_value_nearby_is_found_in_a_disc() -> None:
         for row, column in np.ndindex(values.shape):
             near = (rows - row) ** 2 + (columns - column) ** 2 <= by * by
             wanted[row, column] = values[near].max()
-        assert (scanned._most(values, by) == wanted).all(), by
+        assert (most(values, by) == wanted).all(), by
 
 
 def test_letters_that_overlap_make_no_dark_spot() -> None:
@@ -1175,7 +1394,10 @@ def test_a_stripe_that_print_hides_is_filled_like_where_it_is_seen() -> None:
     lifted = scanned._lift(texture, [cell], 30, 10, [stripe])
     wanted = np.full_like(lifted.plate, (200, 160, 40))
     wanted[:, 50 - lifted.left : 70 - lifted.left] = (40, 60, 160)
-    assert np.abs(lifted.plate - wanted).max() < 1
+    # Next to the edges of the stripe the colours are mixed.
+    places = np.arange(wanted.shape[1]) + lifted.left + 0.5
+    beside = np.abs(np.abs(places - 60) - 10) > 3
+    assert np.abs(lifted.plate - wanted)[:, beside].max() < 1
     # If nothing of it can be seen, not even near, it is filled like the rest.
     hidden = [(50, 50), (70, 50), (70, 70), (50, 70)]
     lifted = scanned._lift(texture, [cell], 30, 10, [hidden])

@@ -41,6 +41,15 @@ def test_the_second_direction_covers_as_little_as_it_can() -> None:
         assert two[0] < 0
 
 
+def test_two_free_directions_side_by_side_are_better_than_one_over_print() -> None:
+    ink, busy, allowed = sheet()
+    busy[:80] = busy[126:] = busy[:, :99] = True
+    for seed in range(10):
+        ways = two_ways(ink, busy, allowed, 20.0, random.Random(seed))
+        turns = sorted(math.degrees(math.atan2(down, right)) for right, down in ways)
+        assert turns == pytest.approx([0, 15], abs=0.1)
+
+
 def test_a_logo_stays_where_it_is_allowed() -> None:
     ink, busy, allowed = sheet()
     allowed[:, :95] = False

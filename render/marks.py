@@ -132,13 +132,26 @@ class MarkedLine(Model):
         return self
 
 
+class MarkedPattern(Model):
+    """Part of a pattern that goes round a middle, where the logo hides it."""
+
+    outline: tuple[Spot, ...] = Field(min_length=3)
+    middle: Spot
+    turn: float
+    """The pattern looks the same this many degrees further, clockwise, and can be seen there."""
+
+
 class MarkedLogo(Model):
     outline: tuple[Spot, ...] = Field(min_length=3)
     """Around the logo, over plain background."""
     room: tuple[Spot, ...] = Field(min_length=3)
     """Around the part of the front in which it can be moved."""
+    solid: tuple[tuple[Spot, ...], ...] = ()
+    """Parts of the logo that hide everything beneath them, such as a badge. All inside belongs to
+    the logo, also what looks like the background around it."""
     grounds: tuple[tuple[Spot, ...], ...] = ()
     """The same as for a line: parts of the background that end behind the logo."""
+    patterns: tuple[MarkedPattern, ...] = ()
     turn: float = 0
     contrast: Length
     glow: Glow = (0, 0, 0)

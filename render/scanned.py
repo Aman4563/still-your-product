@@ -24,8 +24,18 @@ import numpy as np
 
 from render import invented
 from render.colour import Rgb, from_lab, new_colours, step, to_lab
+from render.grain import grain, most
 from render.invented import COLOUR_STEPS, REACH, SQUEEZE
-from render.marks import Glow, Glyph, MarkedColour, MarkedLine, Marks, Spot, load_marks
+from render.marks import (
+    Glow,
+    Glyph,
+    MarkedColour,
+    MarkedLine,
+    MarkedPattern,
+    Marks,
+    Spot,
+    load_marks,
+)
 from render.scene import (
     TORN,
     Altered,
@@ -92,6 +102,8 @@ PALE = 0.25
 """A pale part of a letter has at least this share of its colour."""
 BLURS = (3, 6, 12)
 """Light is scattered as by blurs of these widths, in standard deviations."""
+NAME_SIZES = tuple(round(0.9**k, 3) for k in range(12))
+"""A new brand name is this large, as a share of what fits into the old logo's place."""
 MIXED = 4
 """The edges of print on the main colour are mixed colours over up to this many pixels."""
 NEXT = 4
@@ -152,25 +164,6 @@ def _fill_in(picture: Singles, known: Bools, rounds: int = 12) -> Singles:
         mean = (edge[2:, 1:-1] + edge[:-2, 1:-1] + edge[1:-1, 2:] + edge[1:-1, :-2]) / 4
         found = np.where(known[..., None], picture, mean)
     return found.astype(np.float32)
-
-
-def _most(values: Singles, by: float) -> Singles:
-    """The greatest of the values within this many pixels. None may be negative."""
-    height, width = values.shape
-    found, steps = values.copy(), math.floor(by)
-    # The greatest of 1, 2, 4 and so on pixels in a row, from each one to the right.
-    runs = [np.pad(values, steps)]
-    while 2 ** len(runs) <= 2 * steps + 1:
-        last, half = runs[-1], 2 ** (len(runs) - 1)
-        runs.append(np.maximum(last[:, :-half], last[:, half:]))
-    for down in range(-steps, steps + 1):
-        # A row of the disc is covered by two runs that overlap.
-        reach = math.floor(math.sqrt(by * by - down * down))
-        k = (2 * reach + 1).bit_length() - 1
-        row = runs[k][steps + down : steps + down + height]
-        for start in (steps - reach, steps + reach + 1 - 2**k):
-            np.maximum(found, row[:, start : start + width], out=found)
-    return found
 
 
 def _reached(start: Bools, free: Bools) -> Bools:
@@ -256,10 +249,12 @@ def _lift(
     grounds: Sequence[Sequence[Spot]] = (),
     glow: Glow = (0, 0, 0),
     hidden: Callable[[Singles], Bools] | None = None,
+    solid: Sequence[Sequence[Spot]] = (),
 ) -> _Lifted:
     """Lift the print in some outlines, which lie side by side on plain background. Each part of the
     background in ``grounds`` is filled by itself, if anything of it can be seen there or near.
-    ``hidden`` tells where the background isn't plain, although it may look so."""
+    ``hidden`` tells where the background isn't plain, although it may look so. What lies in
+    ``solid`` is print in any case."""
     corners = np.array([corner for cell in cells for corner in cell])
     left, top = (max(0, math.floor(low) - margin) for low in corners.min(axis=0))
     right, bottom = (math.ceil(high) + margin for high in corners.max(axis=0))
@@ -269,7 +264,10 @@ def _lift(
     for i, cell in enumerate(cells):
         number[_inside(cell, left, top, shape)] = i
     area = number >= 0
-    free = area & ~hidden(picture) if hidden else area
+    whole: Bools = np.zeros(shape, dtype=bool)
+    for outline in solid:
+        whole |= _inside(outline, left, top, shape)
+    free = area & ~whole & ~hidden(picture) if hidden else area & ~whole
     # Start from the rim of the outlines, then use everything that isn't ink.
     known = free & spread(~area, 3)
     parts = [_inside(ground, left, top, shape) for ground in grounds]
@@ -281,8 +279,10 @@ def _lift(
         plate = _fill_in(clear, known & ~np.logical_or.reduce([~area, *parts, *edges]))
         least = np.full(shape, np.inf, dtype=np.float32)
         for part, edge in zip(parts, edges, strict=True):
-            seen = known & part & ~edge
-            seen = seen if seen.any() else ~area & part & ~edge
+            plain = part & ~edge
+            seen = known & plain
+            if not seen.any():
+                seen = (free if hidden else ~area) & plain
             if seen.any():
                 inner = _fill_in(clear, seen)
                 # No edge is quite as sharp as it is marked, or quite in its place.
@@ -290,10 +290,12 @@ def _lift(
                 least[edge] = np.minimum(least, np.linalg.norm(clear - mixed, axis=2))[edge]
                 plate += (inner - plate) * _softly(part, SOFT)[..., None]
         away = np.minimum(np.linalg.norm(clear - plate, axis=2), least)
-        ink = area & (away > contrast)
+        ink = area & (whole | (away > contrast))
         # A speck of what looks like background between letters is more likely part of the print.
-        known = free & ~spread(ink, EDGE)
+        known = free & ~spread(ink & (free | whole), EDGE)
         known &= spread(~spread(~known, SPECK), SPECK)
+        if not (known.any() or grounds):
+            raise ValueError("no background can be seen around the print")
         if more and any(glow):
             light = _shine((picture - plate) * spread(ink, GROW)[..., None], glow)
             clear = picture - light
@@ -303,7 +305,8 @@ def _lift(
         cover += wide
         wide = spread(wide, 1)
     cover = (cover * area / (SOFT + 1)).astype(np.float32)
-    share = cover * np.clip(away / np.maximum(FULL * _most(away * ink, EDGE), 1), 0, 1)
+    share = cover * np.clip(away / np.maximum(FULL * most(away * ink, EDGE), 1), 0, 1)
+    share[whole & area] = 1
     dark, plate = plate, plate + light
     layer = picture - (picture + (plate - picture) * cover[..., None]) * (1 - share[..., None])
     return _Lifted(left, top, picture, plate, dark, ink, cover, number, share, layer, glow)
@@ -345,6 +348,8 @@ class _Canvas:
         self.layer = np.zeros_like(lifted.picture)
         self.share = np.zeros_like(lifted.cover)
         """How much of what was here before the new print hides."""
+        self.kept = np.zeros_like(lifted.cover)
+        """1 where the new print brings its own surroundings along."""
 
     @property
     def window(self) -> tuple[slice, slice]:
@@ -365,16 +370,35 @@ class _Canvas:
             page[self.window] += more
             changed[self.window] |= np.abs(more).max(axis=2) > 0.5
 
-    def add(self, layer: Singles, share: Singles, left: int, top: int, back: Back) -> None:
-        """Set print on top of what is set already. Its corner was at ``left``, ``top``."""
+    def roughen(self, page: Singles, texture: Bytes) -> None:
+        """Give the background its grain where the old print hid it."""
+        bare = self.cover * (1 - self.kept)
+        if bare.any():
+            noise = grain(texture, self.plate, self.left, self.top, bare > 0)
+            page[self.window] += noise * bare[..., None]
+
+    def add(
+        self,
+        layer: Singles,
+        share: Singles,
+        left: int,
+        top: int,
+        back: Back,
+        where: Singles | None = None,
+    ) -> None:
+        """Set print on top of what is set already. Its corner was at ``left``, ``top``. Only a
+        share of it is set, if ``where`` is given."""
         rows, columns = np.mgrid[0 : self.cover.shape[0], 0 : self.cover.shape[1]]
         x, y = back(columns + self.left + 0.5, rows + self.top + 0.5)
         x, y = x - left - 0.5, y - top - 0.5
         near = (x > -1) & (x < share.shape[1]) & (y > -1) & (y < share.shape[0])
-        hides = _sample(share, x[near], y[near])
+        here = np.ones(int(near.sum()), dtype=np.float32) if where is None else where[near]
+        hides = _sample(share, x[near], y[near]) * here
         self.layer[near] *= 1 - hides[:, None]
-        self.layer[near] += _sample(layer, x[near], y[near])
+        self.layer[near] += _sample(layer, x[near], y[near]) * here[:, None]
         self.share[near] += (1 - self.share[near]) * hides
+        there = ((share > 0) | layer.any(axis=2)).astype(np.float32)
+        self.kept[near] = np.maximum(self.kept[near], _sample(there, x[near], y[near]))
 
     def paint(self, colour: Singles, cover: Singles, back: Back) -> None:
         """Set print of a colour of its own."""
@@ -395,6 +419,8 @@ def _printed(texture: Bytes, canvases: Sequence[_Canvas]) -> tuple[Bytes, Bools]
         canvas.clear(page, changed)
     for canvas in canvases:
         canvas.light(page, changed)
+    for canvas in canvases:
+        canvas.roughen(page, texture)
     for canvas in canvases:
         canvas.write(page, changed)
     found = texture.copy()
@@ -707,8 +733,11 @@ def _lift_line(texture: Bytes, line: MarkedLine) -> _Lifted:
     margin = 4 * EDGE + math.ceil(_trace(line) + 0.5 * line.cap) + _halo(line.glow)
     lifted = _lift(
         *(texture, _cells(line), line.contrast, margin, line.grounds, line.glow),
-        partial(_shaded, line),
+        partial(_shaded, line, line.face) if line.face else None,
     )
+    if line.face:
+        # An outline runs from one letter to the next. What comes over a cut is found without it.
+        return lifted
     whose = _whose(lifted.cells, lifted.share, _sliver(line))
     return replace(lifted, cells=np.where(whose >= 0, whose, lifted.cells))
 
@@ -719,12 +748,10 @@ def _solid(line: MarkedLine, core: Bools) -> Bools:
     return spread(~spread(~core, thin), thin)
 
 
-def _shaded(line: MarkedLine, picture: Singles) -> Bools:
+def _shaded(line: MarkedLine, face: MarkedColour, picture: Singles) -> Bools:
     """Where the background can't be seen, because of what is printed beneath the letters."""
-    if line.face is None:
-        return np.zeros(picture.shape[:2], dtype=bool)
-    letters = _solid(line, _near(line.face, picture)[0])
-    near: Bools = _most(letters.astype(np.float32), _trace(line)) > 0
+    letters = _solid(line, _near(face, picture)[0])
+    near: Bools = most(letters.astype(np.float32), _trace(line)) > 0
     return near
 
 
@@ -777,25 +804,24 @@ def _letters_only(lifted: _Lifted, line: MarkedLine) -> _Lifted:
         share = share * spread(_reached(_solid(line, core), share > PALE), SOFT)
         letters, face = core & (share > 0), _fill_in(lifted.picture, core)
         # Their soft edge is a mixture with what lies beneath them, which depends on where it ends.
-        edge = spread(letters, GROW) & ~letters & (lifted.cells >= 0)
         for _ in range(2):
+            edge = spread(letters | (share > 0.5), GROW) & ~letters & (lifted.cells >= 0)
             beneath = _beneath(lifted.plate, line, share)
             share[edge] = _mixture(lifted.picture, beneath, face)[edge]
         layer = face * share[..., None]
     whose = _whose(lifted.cells, share, _sliver(line))
-    own = whose == lifted.cells
     # The last of its soft edge is too pale to tell whose it is.
-    own |= (whose < 0) & (_grown(np.where(own, whose, -1), whose < 0, SOFT) == lifted.cells)
-    own &= lifted.cells >= 0
+    own = (whose >= 0) | (_grown(whose, whose < 0, SOFT) == lifted.cells) & (lifted.cells >= 0)
+    cells = np.where(whose >= 0, whose, lifted.cells)
     # Above and below a letter there can be a speck.
     rows, columns = np.nonzero(own & (share > 0))
-    number = lifted.cells[rows, columns]
+    number = cells[rows, columns]
     for i, glyph in enumerate(line.letters):
         y, x = rows[number == i], columns[number == i]
         spot = x + 0.5 + lifted.left - glyph.x, y + 0.5 + lifted.top - glyph.y
         high = _frame(glyph).of(*spot)[1]
         own[y, x] = (high < glyph.high + SPARE) & (high > -glyph.low - SPARE)
-    return replace(lifted, share=share * own, layer=layer * own[..., None])
+    return replace(lifted, cells=cells, share=share * own, layer=layer * own[..., None])
 
 
 def _beneath(ground: Singles, line: MarkedLine, letters: Singles) -> Singles:
@@ -807,7 +833,7 @@ def _beneath(ground: Singles, line: MarkedLine, letters: Singles) -> Singles:
         right = round(under.right * cos - under.down * sin)
         down = round(under.right * sin + under.down * cos)
         # Print ends well before the edge, so nothing comes round from the other side.
-        share = _most(letters, under.grow)
+        share = most(letters, under.grow)
         if under.full:
             share = np.where(_closed(share > 0.5), 1, share).astype(np.float32)
         share = np.roll(share, (down, right), axis=(0, 1))
@@ -824,15 +850,16 @@ class _Layered(_Canvas):
     """For letters with something printed beneath them. That is drawn when all letters stand."""
 
     def __init__(self, whole: _Lifted, letters: _Lifted, line: MarkedLine, gone: list[int]) -> None:
+        whole = replace(whole, cells=letters.cells)
         super().__init__(whole, gone)
         self.line = line
         self.stays: Bools = (whole.cells >= 0) & ~np.isin(whole.cells, gone)
         self.gone = letters.share * ~self.stays
-        self.near: Bools = self.stays & (_most(self.gone, _reach(line) + GROW) > 0)
+        self.near: Bools = self.stays & (most(self.gone, _reach(line) + GROW) > 0)
         """Around the old letters, as far as anything of them could be seen. Where they stood the
         shade that is too pale to be ink is only looked for if the marks tell of it."""
         if line.fade:
-            around = _most(self.gone, _trace(line) + GROW) > 0
+            around = most(self.gone, _trace(line) + GROW) > 0
             self.near |= around & (whole.cells >= 0) & ~self.stays
         self.old_share = letters.share * self.stays
         self.old_layer = letters.layer * self.stays[..., None]
@@ -999,10 +1026,8 @@ class _Axes:
         x, y = x - self.x, y - self.y
         return x * self.cos + y * self.sin, y * self.cos - x * self.sin
 
-    def within(self, x: Floats, y: Floats, width: float, height: float) -> tuple[Floats, Floats]:
-        """Places in an upright picture that lies over the middle of the logo."""
-        u, v = self.of(x, y)
-        return u + width / 2, v + height / 2
+    def spots(self, u: Floats, v: Floats) -> tuple[Floats, Floats]:
+        return self.x + u * self.cos - v * self.sin, self.y + u * self.sin + v * self.cos
 
     def spot(self, u: float, v: float) -> Spot:
         return self.x + u * self.cos - v * self.sin, self.y + u * self.sin + v * self.cos
@@ -1011,8 +1036,7 @@ class _Axes:
         """A change of u and v, as a change of places on the texture."""
 
         def moved(x: Floats, y: Floats) -> tuple[Floats, Floats]:
-            u, v = change(*self.of(x, y))
-            return self.x + u * self.cos - v * self.sin, self.y + u * self.sin + v * self.cos
+            return self.spots(*change(*self.of(x, y)))
 
         return moved
 
@@ -1033,14 +1057,19 @@ def _steps(values: Singles) -> Singles:
     return found
 
 
+def _taken(marks: Marks, lifted: _Lifted) -> Bools:
+    """Where other print is close to the logo, and a little around it."""
+    busy = (_steps(lifted.picture.mean(axis=2)) > 14) & (lifted.cells < 0)
+    return spread(busy, round(0.01 * marks.wide))
+
+
 def _ways(marks: Marks, lifted: _Lifted, key: str) -> tuple[Way, Way]:
     """The two directions in which the logo is shifted."""
     shape = (lifted.ink.shape[0], lifted.ink.shape[1])
-    busy = (_steps(lifted.picture.mean(axis=2)) > 14) & (lifted.cells < 0)
     allowed = _inside(marks.logo.room, lifted.left, lifted.top, shape)
-    near = spread(busy, round(0.01 * marks.wide))
     rng = random.Random(key)  # noqa: S311
-    return two_ways(lifted.ink, near, allowed, LOGO_SHIFT * marks.wide, rng)
+    step = LOGO_SHIFT * marks.wide
+    return two_ways(lifted.ink, _taken(marks, lifted), allowed, step, rng)
 
 
 def _main_ink(lifted: _Lifted) -> Singles:
@@ -1060,12 +1089,42 @@ def _part(product_id: str) -> str:
     return next(product.part for product in load_products() if product.id == product_id)
 
 
-def _other_name(product_id: str, change: Change, wide: float, tall: float) -> Singles:
-    """The brand name of an invented product of the same part, as large as fits: 1 where ink is."""
+def _other_name(
+    product_id: str, change: Change, axes: _Axes, taken: Callable[[Floats, Floats], bool]
+) -> tuple[Singles, float, float]:
+    """The brand name of an invented product of the same part: 1 where ink is, and how far its
+    middle is from that of the old logo. It is as large as the old logo's place allows without
+    running into what is ``taken``."""
     ids = [p.id for p in load_products() if p.origin == "invented" and p.part == _part(product_id)]
     two = random.Random(f"{change.seed} {product_id}").sample(ids, 2)  # noqa: S311
-    shapes = [invented.wordmark(two[change.variant - 1], rows, wide, tall) for rows in (1, 2)]
-    return max(shapes, key=lambda shape: shape.size)
+    found = []
+    for rows in (1, 2):
+        for share in NAME_SIZES:
+            name = two[change.variant - 1]
+            shape = invented.wordmark(name, rows, share * axes.wide, share * axes.tall)
+            v, u = (np.argwhere(shape > 0.02)[::5] + 0.5 - np.array(shape.shape) / 2).T
+            free = (axes.wide - shape.shape[1]) / 2, (axes.tall - shape.shape[0]) / 2
+            sides = ((r * free[0], d * free[1]) for r in (0, -1, 1) for d in (0, -1, 1))
+            clear = (side for side in sides if not taken(*axes.spots(u + side[0], v + side[1])))
+            if aside := next(clear, None):
+                found.append((shape, *aside))
+                break
+    if found:
+        return max(found, key=lambda one: one[0].size)
+    raise ValueError(f"a new name has no room on {product_id}")
+
+
+def _go_on(texture: Bytes, pattern: MarkedPattern, contrast: float, canvas: _Canvas) -> None:
+    """Set part of a pattern where the old logo hid it, from where it is the same."""
+    turn = math.radians(pattern.turn)
+    cos, sin, (x0, y0) = math.cos(turn), math.sin(turn), pattern.middle
+
+    def there(x: Floats, y: Floats) -> tuple[Floats, Floats]:
+        return x0 + (x - x0) * cos - (y - y0) * sin, y0 + (x - x0) * sin + (y - y0) * cos
+
+    x, y = there(*np.array(pattern.outline).T)
+    seen = _lift(texture, [list(zip(x.tolist(), y.tolist(), strict=True))], contrast, 4 * EDGE)
+    canvas.add(seen.layer, seen.share, seen.left, seen.top, there, where=canvas.cover)
 
 
 def _relogoed(product_id: str, change: Change, scene: Scene) -> Altered:
@@ -1078,6 +1137,7 @@ def _relogoed(product_id: str, change: Change, scene: Scene) -> Altered:
         math.ceil(far) + 4 * EDGE + _halo(logo.glow),
         logo.grounds,
         logo.glow,
+        solid=logo.solid,
     )
     axes, canvas = _Axes(lifted, logo.turn), _Canvas(lifted, [0])
     boxes = [axes.outline()]
@@ -1085,6 +1145,9 @@ def _relogoed(product_id: str, change: Change, scene: Scene) -> Altered:
     def move(back: Back) -> None:
         canvas.add(lifted.layer, lifted.share, lifted.left, lifted.top, back)
 
+    if not change.sham:
+        for pattern in logo.patterns:
+            _go_on(scene.texture, pattern, logo.contrast, canvas)
     if change.sham:
         move(lambda x, y: (x, y))
     elif change.size == 1:
@@ -1101,9 +1164,20 @@ def _relogoed(product_id: str, change: Change, scene: Scene) -> Altered:
         by = -1.0 if change.variant == 1 else 1 / SQUEEZE
         move(axes.back(lambda u, v: (u * by, v)))
     elif change.size == 3:
-        shape = _other_name(product_id, change, axes.wide, axes.tall)
+        near = _taken(marks, lifted)
+
+        def taken(x: Floats, y: Floats) -> bool:
+            row, column = np.floor(y).astype(int) - lifted.top, np.floor(x).astype(int)
+            return bool(near[row, column - lifted.left].any())
+
+        shape, right, down = _other_name(product_id, change, axes, taken)
         height, width = shape.shape
-        canvas.paint(_main_ink(lifted), shape, lambda x, y: axes.within(x, y, width, height))
+
+        def back(x: Floats, y: Floats) -> tuple[Floats, Floats]:
+            u, v = axes.of(x, y)
+            return u - right + width / 2, v - down + height / 2
+
+        canvas.paint(_main_ink(lifted), shape, back)
     texture, changed = _printed(scene.texture, [canvas])
     return Altered(texture, scene.mesh, changed, _outlines(boxes, changed))
 
