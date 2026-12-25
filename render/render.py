@@ -10,6 +10,8 @@ import io
 import resource
 import sys
 import time
+from collections import deque
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -45,6 +47,23 @@ LEAST_LETTER = 20.0
 """A changed word is clear only if its capitals are at least this tall in the picture, in pixels."""
 PATCHES = 1024
 """The texture is divided into this many patches each way to measure how much of it is seen."""
+
+
+class _Kept[T]:
+    """The last few results of something that takes long. Pictures that differ in their print alone
+    show the same places of the pack, and most of the time goes into finding out which."""
+
+    def __init__(self, most: int) -> None:
+        self.found: deque[tuple[tuple[object, ...], tuple[object, ...], T]] = deque(maxlen=most)
+
+    def get(self, same: tuple[object, ...], alike: tuple[object, ...], make: Callable[[], T]) -> T:
+        """The result for the very ``same`` objects and equal other values, made if need be."""
+        for known, values, result in self.found:
+            if values == alike and all(a is b for a, b in zip(known, same, strict=True)):
+                return result
+        result = make()
+        self.found.append((same, alike, result))
+        return result
 
 
 @dataclass(frozen=True)
@@ -93,8 +112,16 @@ def _fill(places: Floats, ahead: Floats, uv: Floats, size: int) -> Look:
     return Look(face, spots, depth)
 
 
+_LOOKS = _Kept[Look](3)
+
+
 def look(mesh: Mesh, camera: Camera, *, finer: int = 1) -> Look:
     """What each pixel shows. ``finer`` divides pixels, for smooth edges."""
+    view = camera.position.tobytes(), camera.axes.tobytes(), camera.focal, finer
+    return _LOOKS.get((mesh,), view, lambda: _look(mesh, camera, finer))
+
+
+def _look(mesh: Mesh, camera: Camera, finer: int) -> Look:
     places, ahead = camera.project(mesh.vertices)
     towards = camera.position - mesh.vertices[mesh.faces[:, 0]]
     facing = np.einsum("ij,ij->i", towards, mesh.normals) > 0
@@ -102,6 +129,8 @@ def look(mesh: Mesh, camera: Camera, *, finer: int = 1) -> Look:
     faces = mesh.faces[kept]
     found = _fill(places[faces] * finer, ahead[faces], mesh.uv[kept], SIZE * finer)
     face = np.where(found.face >= 0, kept[found.face], -1)
+    for part in (face, found.uv, found.ahead):
+        part.setflags(write=False)
     return Look(face, found.uv, found.ahead)
 
 
@@ -126,8 +155,15 @@ def _changed_pixels(mesh: Mesh, seen: Look, changed: Bools, finer: int) -> Bools
     return _coarse(hit, finer)
 
 
+_NOT_STEEP = _Kept[Bools](2)
+
+
 def _not_steep(mesh: Mesh, seen: Look, camera: Camera, finer: int) -> Bools:
     """Pixels that show the pack at under 60 degrees."""
+    return _NOT_STEEP.get((seen,), (), lambda: _open(mesh, seen, camera, finer))
+
+
+def _open(mesh: Mesh, seen: Look, camera: Camera, finer: int) -> Bools:
     middles = (np.arange(SIZE * finer) + 0.5) / finer - SIZE / 2
     rays = (
         camera.axes[2] * camera.focal
@@ -189,21 +225,45 @@ def _seen_patches(
     return visible, np.maximum(cosine, 0) / distance**2
 
 
+_PATCHES = _Kept[tuple[Ints, Ints, Ints]](1)
+
+
+def _patches(uv: Floats) -> tuple[Ints, Ints, Ints]:
+    """The patches of the texture that the pack shows, and the face on which each is."""
+    flat = _fill(uv * PATCHES, np.ones((len(uv), 3)), uv, PATCHES)
+    rows, columns = np.nonzero(flat.mask)
+    return rows, columns, flat.face[rows, columns]
+
+
+def _counts(changed: Bools, edges_y: Ints, edges_x: Ints) -> Ints:
+    """How many pixels of each patch have changed."""
+    rows, columns = (np.flatnonzero(changed.any(axis=axis)) for axis in (1, 0))
+    if not rows.size:
+        return np.zeros((len(edges_y) - 1, len(edges_x) - 1), dtype=np.int64)
+    # Sums over all of a large texture take long, and most changes are small.
+    (top, bottom), (left, right) = ((found[0], found[-1] + 1) for found in (rows, columns))
+    part = changed[top:bottom, left:right].astype(np.int32)
+    sums = np.pad(part.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    corners = np.ix_(
+        np.clip(edges_y - top, 0, bottom - top), np.clip(edges_x - left, 0, right - left)
+    )
+    found: Ints = np.diff(np.diff(sums[corners], axis=0), axis=1)
+    return found
+
+
 def changed_share(
     mesh: Mesh, changed: Bools, camera: Camera, reference: Camera | None = None
 ) -> Share:
     """How much of the changed part of the label a picture shows."""
     kept = np.flatnonzero(mesh.label_faces())
     uv = mesh.uv[kept]
-    flat = _fill(uv * PATCHES, np.ones((len(kept), 3)), uv, PATCHES)
-    rows, columns = np.nonzero(flat.mask)
-    face = flat.face[rows, columns]
+    # A pack that is stretched keeps its texture where it is.
+    rows, columns, face = _PATCHES.get((mesh.uv, mesh.material), (), lambda: _patches(uv))
     # Each patch counts for the changed part of it, at its size on the pack.
     height, width = changed.shape
     edges_y = (np.arange(PATCHES + 1) * height) // PATCHES
     edges_x = (np.arange(PATCHES + 1) * width) // PATCHES
-    sums = np.pad(changed.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
-    counts = np.diff(np.diff(sums[np.ix_(edges_y, edges_x)], axis=0), axis=1)
+    counts = _counts(changed, edges_y, edges_x)
     cells = np.maximum(np.outer(np.diff(edges_y), np.diff(edges_x)), 1)
     portion = (counts / cells)[rows, columns]
     corners = mesh.vertices[mesh.faces[kept]]

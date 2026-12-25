@@ -31,7 +31,7 @@ from render.colour import difference, to_lab
 from render.grain import most
 from render.invented import COLOUR_STEPS
 from render.marks import Marks, Spot, load_marks
-from render.render import render
+from render.render import _pixels, look, render
 from render.scene import (
     SCANS,
     SIZE,
@@ -43,6 +43,7 @@ from render.scene import (
     Ints,
     Scene,
     Shot,
+    aim,
     load_scene,
     reference_shot,
     scan_front,
@@ -315,14 +316,17 @@ def left(scan: Scan, change: Change, made: Made) -> dict[str, float]:
 
 
 def distance(scan: Scan, made: Made) -> float:
-    """How far the main colour moved, in CIEDE2000, on the texture as it was written."""
-    sums, count, rows = np.zeros((2, 3)), 0, 512
-    for top in range(0, made.altered.texture.shape[0], rows):
-        old, new = (t[top : top + rows] for t in (scan.scene.texture, made.altered.texture))
-        core = scanned._near(scan.marks.base, old.astype(np.float32))[0]
-        sums += [part[core].sum(axis=0, dtype=float) for part in (old, new)]
-        count += int(core.sum())
-    return difference(*(to_lab(total / count) for total in sums))
+    """How far the main colour of the front moved, in CIEDE2000, on the texture as it was
+    written."""
+    mesh = scan.scene.mesh
+    seen = look(mesh, aim(mesh, reference_shot(scan.product)))
+    shown = seen.uv[seen.mask & mesh.label_faces()[seen.face]]
+    old, new = (
+        texture[_pixels(shown, texture.shape)].astype(np.float32)
+        for texture in (scan.scene.texture, made.altered.texture)
+    )
+    core = scanned._near(scan.marks.base, old[None])[0][0]
+    return difference(*(to_lab(part[core].mean(axis=0, dtype=float)) for part in (old, new)))
 
 
 def measured(scan: Scan) -> dict[str, Any]:

@@ -5,12 +5,14 @@ import math
 import sys
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
 from PIL import Image, ImageFilter
 
 from render import blender
+from render import render as rendering
 from render.render import (
     LEAST_AREA,
     LEAST_SHARE,
@@ -421,6 +423,37 @@ def test_a_change_that_is_all_in_view_is_seen_in_full_and_never_more() -> None:
     for _ in range(8):
         share = changed_share(mesh, numbers.random((256, 256)) < 0.3, camera)
         assert 0 < share.whole <= 1 and 1 - 1e-9 < share.of_reference <= 1
+
+
+def test_what_a_view_shows_is_worked_out_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Pictures that differ in their print alone show the same places of the pack. To find out
+    which takes long."""
+    scene, spot, filled = load_scene(JAR, width=512), shot(JAR, turn=7), []
+    real = rendering._fill
+
+    def fill(*parts: Any) -> Any:
+        filled.append(parts)
+        return real(*parts)
+
+    def seen(change: Any, view: Shot = spot) -> tuple[Any, ...]:
+        told = render(JAR, view, change, engine=FlatEngine(), scene=scene)
+        parts = told.share, told.changed_area, told.changed.tobytes(), told.mask.tobytes()
+        return (*parts, told.sha256)
+
+    monkeypatch.setattr(rendering, "_fill", fill)
+    high, low = Patch((0.45, 0.2, 0.55, 0.4)), Patch((0.5, 0.5, 0.6, 0.7))
+    found = [seen(high)]
+    first = len(filled)
+    assert first > 0
+    found += [seen(low), seen(high)]
+    assert len(filled) == first
+    assert found[0] == found[2] != found[1]
+    for change, view in ((Stretch(0.08), spot), (low, shot(JAR, turn=8))):
+        before = len(filled)
+        assert seen(change, view) not in found
+        assert len(filled) > before
+    # Nothing of another view or another shape is left in it.
+    assert seen(high) == found[0]
 
 
 def test_the_camera_does_not_follow_a_stretch() -> None:

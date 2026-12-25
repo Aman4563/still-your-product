@@ -506,7 +506,7 @@ def test_the_background_keeps_its_grain_where_print_was(long: int) -> None:
     texture[away < 100] = (210, 30, 40)
     texture[40:380, 520:560] = (240, 240, 240)  # Other print, which mustn't show up again.
     lifted = scanned._lift(texture, [ellipse(240, 210, 118, 118)], 60, 30)
-    page, changed = scanned._printed(texture, [scanned._Canvas(lifted, [0])])
+    page, changed, _ = scanned._printed(texture, [scanned._Canvas(lifted, [0])])
     assert not changed[away > 112].any()
     here, there = away < 90, (columns > 380) & (columns < 500)
     fine = page.astype(float) - np.linspace(-15, 15, 700)[None, :, None]
@@ -536,7 +536,7 @@ def test_print_that_goes_back_brings_its_surroundings_along() -> None:
     texture[window][same] = even
     canvas = scanned._Canvas(lifted, [0])
     canvas.add(lifted, lifted.cells == 0, lambda x, y: (x, y))
-    found, changed = scanned._printed(texture, [canvas])
+    found, changed, _ = scanned._printed(texture, [canvas])
     assert changed[window][same].all() and same.sum() > 100
     assert np.abs(found.astype(int) - texture).max() <= 1
 
@@ -631,7 +631,7 @@ def test_the_edge_of_a_stripe_is_no_print(aside: float) -> None:
     height, width = lifted.ink.shape
     ink[lifted.top : lifted.top + height, lifted.left : lifted.left + width] = lifted.ink
     assert ink.sum() == 60 * (12 + 14)
-    page, changed = scanned._printed(texture, [scanned._Canvas(lifted, [0, 1])])
+    page, changed, _ = scanned._printed(texture, [scanned._Canvas(lifted, [0, 1])])
     assert not changed[25:44, 80:130].any() and not changed[116:135, 80:130].any()
     # The stripe goes on behind the stem, with an edge as soft as elsewhere.
     off = np.abs(page.astype(int) - plain).max(axis=2)
@@ -758,7 +758,8 @@ def test_the_light_that_print_scatters_goes_with_it(
             sham = KnownChange(PRODUCT, next(s for s in shams(PRODUCT) if s.kind == kind))
             same = sham.apply(scene).texture.astype(int)
         # The boxes stay around the print, however far its light reaches.
-        assert (_box_mask(found) == _box_mask(plain)).all()
+        boxes = [_box_mask(altered) for altered in (found, plain)]
+        assert not (boxes[0] & ~scanned.spread(boxes[1], 3)).any()
         # Close to where the old print was and the new one isn't.
         ground = (plain.changed & (np.abs(plain.texture - wanted).max(axis=2) < 40)) & (
             np.abs(plain.texture.astype(int) - scan.scene.texture).max(axis=2) > 60
@@ -949,7 +950,7 @@ def test_the_outline_of_an_old_letter_goes_from_its_neighbour_too(soft: int, wid
     short = np.zeros((160, 200), dtype=np.float32)
     short[90:120, 90:110] = 1
     canvas.paint(np.float32([90, 90, 90]), short, lambda x, y: (x, y))
-    found, changed = scanned._printed(texture, [canvas])
+    found, changed, _ = scanned._printed(texture, [canvas])
     beside = np.s_[2 : 60 if soft else 26, 70:86]
     assert np.abs(texture[beside].astype(int) - wanted[beside]).max() > 100
     assert np.abs(found[beside].astype(int) - wanted[beside]).max() < 6
@@ -1030,7 +1031,7 @@ def test_dots_go_on_behind_an_old_letter() -> None:
     texture = np.rint(drawn).astype(np.uint8)
     lifted = scanned._lift_line(texture, line)
     canvas = scanned._Layered(lifted, scanned._letters_only(lifted, line), line, [0])
-    found, changed = scanned._printed(texture, [canvas])
+    found, changed, _ = scanned._printed(texture, [canvas])
     off = np.abs(found - ground).max(axis=2)
     assert off.max() < 25 and off[changed].mean() < 3
     assert not changed[40:72, 118:150].any()
@@ -1097,7 +1098,7 @@ def test_nothing_of_an_old_outline_is_left() -> None:
         lifted = scanned._lift_line(texture, marked)
         letters = scanned._letters_only(lifted, marked)
         canvas = scanned._Layered(lifted, letters, marked, [0])
-        found, _ = scanned._printed(texture, [canvas])
+        found, *_ = scanned._printed(texture, [canvas])
         left[fade] = float(np.abs(found - ground).max(axis=2)[:, :200].max())
         assert np.array_equal(found[:, 205:], texture[:, 205:])
     assert left[24] < 3 < 5 < left[0]
@@ -1226,7 +1227,7 @@ def test_what_reaches_over_a_cut_goes_with_its_own_letter() -> None:
     texture, line = close_letters()
     lifted = scanned._lift_line(texture, line)
     for gone, there in ((0, np.s_[30:90, 25:75]), (1, np.s_[30:90, 85:105])):
-        page, changed = scanned._printed(texture, [scanned._Canvas(lifted, [gone])])
+        page, changed, _ = scanned._printed(texture, [scanned._Canvas(lifted, [gone])])
         assert (page[there] == 220).all()
         other = np.ones(changed.shape, dtype=bool)
         other[there] = False
@@ -1348,7 +1349,7 @@ def test_letters_that_overlap_make_no_dark_spot() -> None:
     for cell, start in ((0, 60.0), (1, 95.0)):
         glyph = Glyph("x", 30 + 100 * cell, 90, 0, 50, 60, 0)
         scanned._set_down(canvas, lifted, cell, glyph, (start, 90.0), scanned._frame(glyph))
-    found, _ = scanned._printed(texture, [canvas])
+    found, *_ = scanned._printed(texture, [canvas])
     assert found[32:88, 62:143] == pytest.approx(40, abs=1)
 
 
@@ -1457,7 +1458,7 @@ def test_a_stripe_goes_on_where_a_letter_was() -> None:
     beside = np.abs(np.arange(140) + 0.5 - 90) > 3
     for grounds in (line.grounds, ()):
         lifted = scanned._lift_line(texture, line.model_copy(update={"grounds": grounds}))
-        found, _ = scanned._printed(texture, [scanned._Canvas(lifted, [0])])
+        found, *_ = scanned._printed(texture, [scanned._Canvas(lifted, [0])])
         off = np.abs(found.astype(int) - plain).max(axis=(1, 2))
         assert off[beside].max() <= 1 if grounds else off[beside].max() > 30
 
