@@ -61,6 +61,8 @@ CODE = ("change", "colour", "grain", "invented", "joined", "marks", "render", "s
 
 ALIKE = 0.12
 """The same letters differ by no more than this in width and height, in heights of a capital."""
+LOOKED_AT = {("Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil", "i")}
+"""Letters that do differ more on the pack: the dot of one i stands higher than those of others."""
 MOST_CUT = 0.002
 """No more of any print than this share may touch the outline around it."""
 MOST_BESIDE = 0.005
@@ -91,7 +93,8 @@ def test_letters_of_one_print_are_alike(product: Product) -> None:
     odd = {}
     for letter, found in sizes.items():
         ends = np.array(found)
-        if (np.abs(ends - np.median(ends, axis=0)) > ALIKE).any():
+        alike = (np.abs(ends - np.median(ends, axis=0)) <= ALIKE).all()
+        if not alike and (product.id, letter[1]) not in LOOKED_AT:
             odd[letter] = ends.round(2).tolist()
     assert odd == {}
 
