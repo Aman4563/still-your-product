@@ -2,13 +2,25 @@
 
 import io
 import math
+import sys
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 import pytest
 from PIL import Image, ImageFilter
 
-from render.render import LEAST_AREA, LEAST_SHARE, FlatEngine, changed_share, look, point_on, render
+from render import blender
+from render.render import (
+    LEAST_AREA,
+    LEAST_SHARE,
+    FlatEngine,
+    changed_share,
+    letter_height,
+    look,
+    point_on,
+    render,
+)
 from render.scene import (
     BACKDROPS,
     LIGHTS,
@@ -17,6 +29,7 @@ from render.scene import (
     Box,
     Camera,
     Letter,
+    Outline,
     Scene,
     Shot,
     aim,
@@ -27,7 +40,7 @@ from render.scene import (
 from render.spike import legibility
 from render.targets import checkerboard, letter_bar, measured_bar, nearest_corner
 from stillyourproduct.labels import load_labels
-from stillyourproduct.products import Product, load_products
+from stillyourproduct.products import ROOT, Product, load_products
 
 DEV = {p.id: p for p in load_products("dev") if p.origin == "invented"}
 BOX = DEV["wattlerook"]
@@ -281,6 +294,57 @@ def test_a_box_must_hold_the_whole_change() -> None:
         render(JAR, reference_shot(JAR), Wrong(), engine=FlatEngine())
 
 
+def test_an_outline_holds_turned_print() -> None:
+    """Print can lie at any angle on the texture of a scan. A box around it would be too large."""
+    area = np.zeros((200, 400), dtype=bool)
+    Outline(((0.25, 0.2), (0.45, 0.6), (0.4, 0.7), (0.2, 0.3))).cover(area)
+    assert area[90, 130] and not area[50, 160] and not area[130, 90]
+    # It rounds outwards: every pixel that it touches counts.
+    square = np.zeros((10, 10), dtype=bool)
+    Outline(((0.21, 0.21), (0.39, 0.21), (0.39, 0.39), (0.21, 0.39))).cover(square)
+    assert square.sum() == 4 and square[2:4, 2:4].all()
+
+
+def test_outlines_count_like_boxes() -> None:
+    left, top, right, bottom = 0.42, 0.4, 0.58, 0.6
+    altered = Patch((left, top, right, bottom)).apply(load_scene(JAR))
+    corners = ((left, top), (right, top), (right, bottom), (left, bottom))
+
+    class Outlined:
+        def apply(self, scene: Scene) -> Altered:
+            return replace(altered, boxes=(Outline(corners),))
+
+    boxed = render(JAR, reference_shot(JAR), Patch((left, top, right, bottom)), engine=FlatEngine())
+    outlined = render(JAR, reference_shot(JAR), Outlined(), engine=FlatEngine())
+    assert outlined.box_area == pytest.approx(boxed.box_area, rel=0.01)
+
+
+def test_a_change_can_name_its_own_letter() -> None:
+    """The height that counts is that of the words that changed, not of the product's name."""
+    letter = Letter(u=0.5, top=0.4, bottom=0.6)
+
+    class Named:
+        def apply(self, scene: Scene) -> Altered:
+            return replace(Patch((0.4, 0.4, 0.6, 0.6)).apply(scene), letter=letter)
+
+    plain = render(JAR, reference_shot(JAR), engine=FlatEngine())
+    named = render(JAR, reference_shot(JAR), Named(), engine=FlatEngine())
+    asked = render(JAR, reference_shot(JAR), engine=FlatEngine(), letter=letter)
+    assert plain.letter_height is not None and named.letter_height is not None
+    assert named.letter_height > 1.5 * plain.letter_height
+    assert named.letter_height == asked.letter_height
+
+
+def test_a_letter_can_lie_on_its_side() -> None:
+    """On a scan's texture the top and the bottom of a letter needn't be above each other."""
+    scene = load_scene(BOX)
+    camera = aim(scene.mesh, reference_shot(BOX))
+    upright = letter_height(scene.mesh, camera, Letter(u=0.5, top=0.5, bottom=0.6))
+    across, down = 198, 182
+    lying = Letter(u=0.5, top=0.5, bottom=0.5, lean=0.1 * down / across)
+    assert letter_height(scene.mesh, camera, lying) == pytest.approx(upright, rel=0.001)
+
+
 def test_shape_counts_as_it_is() -> None:
     taller = render(BOX, reference_shot(BOX), Stretch(0.08), engine=FlatEngine())
     assert taller.box_area is None
@@ -382,3 +446,37 @@ def test_bar_height_is_steady_under_blur_and_a_gradient() -> None:
     half = (column[centre] + column.max()) / 2
     short = float((column < half).sum())
     assert short < (bottom - top) - 1
+
+
+# On the way to Blender
+
+STAND_IN = """
+import json, sys
+from pathlib import Path
+for line in sys.stdin:
+    job = json.loads(line)
+    texture = Path(job["texture"])
+    Path({seen!r}).write_text(f"{{texture}}\\n{{texture.is_file()}}\\n{{job['output']}}")
+    Path(job["output"]).write_bytes(texture.read_bytes())
+    print(json.dumps({{"peak_memory": 1}}), flush=True)
+"""
+
+
+def test_a_changed_texture_stays_in_the_cache_on_its_way_to_blender(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    worker, seen = tmp_path / "worker.py", tmp_path / "seen.txt"
+    worker.write_text(STAND_IN.format(seen=str(seen)), encoding="utf-8")
+    monkeypatch.setattr(blender, "PYTHON", Path(sys.executable))
+    monkeypatch.setattr(blender, "WORKER", worker)
+    scene = load_scene(BOX, width=256)
+    wanted = reference_shot(BOX)
+    with blender.BlenderEngine("raster") as engine:
+        drawn = engine.draw(scene, aim(scene.mesh, wanted), wanted)
+    assert np.array_equal(drawn, scene.texture)
+    texture, was_there, output = seen.read_text(encoding="utf-8").splitlines()
+    assert was_there == "True"
+    for place in (Path(texture), Path(output)):
+        assert place.is_relative_to(ROOT / ".cache")
+        # Nothing is left behind.
+        assert not place.parent.exists()

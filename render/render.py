@@ -41,6 +41,8 @@ LEAST_SHARE = 0.80
 LEAST_AREA = 0.01
 """A visible change must also cover at least this share of the pack's area in the picture. For words
 and logos, the boxes around them are counted."""
+LEAST_LETTER = 20.0
+"""A changed word is clear only if its capitals are at least this tall in the picture, in pixels."""
 PATCHES = 1024
 """The texture is divided into this many patches each way to measure how much of it is seen."""
 
@@ -254,8 +256,9 @@ def point_on(mesh: Mesh, u: float, v: float) -> Floats:
 
 def letter_height(mesh: Mesh, camera: Camera, letter: Letter) -> float:
     """How tall a capital comes out in the picture, in pixels."""
-    ends = np.stack([point_on(mesh, letter.u, v) for v in (letter.top, letter.bottom)])
-    places, _ = camera.project(ends)
+    top = point_on(mesh, letter.u, letter.top)
+    bottom = point_on(mesh, letter.u + letter.lean, letter.bottom)
+    places, _ = camera.project(np.stack([top, bottom]))
     return float(np.linalg.norm(places[1] - places[0]))
 
 
@@ -332,8 +335,9 @@ class RenderResult:
     box_area: float | None
     """The same for the boxes around changed words or a logo. None for any other change."""
     letter_height: float | None
-    """Capitals of the name or of the given letter, in pixels. None if no letter is known. Small
-    letters are reported like any others: whether a change counts as clear is decided later."""
+    """Capitals of the given letter, of the words that changed, or else of the name, in pixels.
+    None if no letter is known. Small letters are reported like any others: whether a change counts
+    as clear is decided later."""
     seconds: float
     """To draw and compress the picture, without the calculations for scoring."""
     peak_memory: int
@@ -370,11 +374,11 @@ def render(
     if shot.product_id != product.id:
         raise ValueError(f"this shot is for {shot.product_id}, not for {product.id}")
     scene = scene or load_scene(product)
-    letter = letter or scene.letter
     # The camera is set by the unchanged pack. A pair of pictures then differs in the change alone.
     camera = aim(scene.mesh, shot)
     altered = change.apply(scene) if change else None
     drawn = scene.with_change(altered) if altered else scene
+    letter = letter or (altered.letter if altered else None) or scene.letter
 
     start = time.perf_counter()
     pixels = engine.draw(drawn, camera, shot)
