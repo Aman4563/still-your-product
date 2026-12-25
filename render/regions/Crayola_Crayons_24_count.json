@@ -23,7 +23,7 @@
       "print": "line 1",
       "cap": 229.2,
       "contrast": 15.0,
-      "face": {"colour": [205.0, 208.0, 212.0], "near": 25.0, "far": 60.0},
+      "face": {"colour": [205.0, 208.0, 212.0], "near": 20.0, "far": 44.0},
       "under": [{"colour": [161.0, 96.0, 36.0], "grow": 26.0, "right": 1.0, "down": 1.0, "soft": 2, "full": false}, {"colour": [195.0, 56.0, 52.0], "grow": 21.0, "right": 0.0, "down": 1.0, "soft": 2, "full": true}],
       "fade": 18.0,
       "glow": [0.0, 0.0, 0.0],
