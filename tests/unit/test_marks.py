@@ -69,6 +69,10 @@ def test_scattered_light_is_known_only_for_print_on_plain_ground() -> None:
         line(face=FACE, under=SHADOW, glow=glow)
     with pytest.raises(ValidationError, match="less than or equal to 1"):
         line(glow=(0, 0, 1.2, 0, 0, 0))
+    # Taking off more light than that would leave less of the letters than of what surrounds them.
+    for much in ((0.3, 0.2, 0.2, 0, 0, 0), (0, 0, 0, 0.7, 0, 0)):
+        with pytest.raises(ValidationError, match="scatter"):
+            line(glow=much)
 
 
 def test_lines_of_one_print_can_share_their_letters() -> None:

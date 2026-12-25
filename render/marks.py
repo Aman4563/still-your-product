@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 from typing import Annotated, NamedTuple
 
-from pydantic import Field, model_validator
+from pydantic import AfterValidator, Field, model_validator
 
 from stillyourproduct.products import Model, Text
 
@@ -18,7 +18,17 @@ REGIONS = Path(__file__).parent / "regions"
 
 Length = Annotated[float, Field(gt=0)]
 Share = Annotated[float, Field(ge=0, le=1)]
-Glow = tuple[Share, Share, Share, Share, Share, Share]
+MOST_SCATTERED = 0.6
+"""Print scatters no more than this share of its brightness, or of its colour."""
+
+
+def _mostly_kept(glow: tuple[float, ...]) -> tuple[float, ...]:
+    if max(sum(glow[:3]), sum(glow[3:])) > MOST_SCATTERED + 0.002:
+        raise ValueError("no print scatters so much of its light")
+    return glow
+
+
+Glow = Annotated[tuple[Share, Share, Share, Share, Share, Share], AfterValidator(_mostly_kept)]
 """How much of the light of some print is scattered around it: of its brightness narrowly, further
 and widely, then the same of its colour. These are shares of what the print adds to its background
 as it is seen. A scan that isn't quite sharp shows it, most of all where the background is dark.
