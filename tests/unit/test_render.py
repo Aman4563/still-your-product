@@ -443,10 +443,10 @@ def test_what_a_view_shows_is_worked_out_once(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr(rendering, "_fill", fill)
     high, low = Patch((0.45, 0.2, 0.55, 0.4)), Patch((0.5, 0.5, 0.6, 0.7))
     found = [seen(high)]
-    first = len(filled)
-    assert first > 0
+    needed = len(filled)
+    assert needed > 0
     found += [seen(low), seen(high)]
-    assert len(filled) == first
+    assert len(filled) == needed
     assert found[0] == found[2] != found[1]
     for change, view in ((Stretch(0.08), spot), (low, shot(JAR, turn=8))):
         before = len(filled)
