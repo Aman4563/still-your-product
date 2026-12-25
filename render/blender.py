@@ -13,6 +13,8 @@ from PIL import Image
 from render.scene import ASSETS, FIELD_OF_VIEW, SIZE, Bytes, Camera, Scene, Shot
 from stillyourproduct.products import ROOT
 
+WORK = ROOT / ".cache" / "blender-work"
+"""Textures on their way to Blender. A scan that was changed never leaves ``.cache``."""
 PYTHON = ROOT / ".cache" / "blender-env" / "bin" / "python"
 """A Python 3.13 with ``bpy``. docs/renderer.md says how to make it."""
 WORKER = Path(__file__).with_name("blender_worker.py")
@@ -27,7 +29,8 @@ class BlenderEngine:
         self.samples = samples or SAMPLES[kind]
         self.name = f"blender {kind}, {self.samples} samples"
         self._peak = 0
-        self._folder = tempfile.TemporaryDirectory(prefix="render-")
+        WORK.mkdir(parents=True, exist_ok=True)
+        self._folder = tempfile.TemporaryDirectory(prefix="render-", dir=WORK)
         self._log = (Path(self._folder.name) / "log.txt").open("w+", encoding="utf-8")
         self._process = subprocess.Popen(  # noqa: S603
             [PYTHON, "-I", WORKER],

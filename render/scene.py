@@ -18,10 +18,12 @@ from numpy.typing import NDArray
 from PIL import Image
 from pydantic import Field
 
+from render.joined import join_front
 from stillyourproduct.labels import Label, draw_label, load_labels
 from stillyourproduct.products import ROOT, SEED, Model, Product
 
 Floats = NDArray[np.float64]
+Singles = NDArray[np.float32]
 Ints = NDArray[np.int64]
 Bools = NDArray[np.bool_]
 Bytes = NDArray[np.uint8]
@@ -147,6 +149,8 @@ class Letter:
     u: float
     top: float
     bottom: float
+    lean: float = 0
+    """How much further to the right the bottom is than the top. Scans have print at any angle."""
 
 
 @dataclass(frozen=True)
@@ -182,14 +186,46 @@ class Box:
 
 
 @dataclass(frozen=True)
+class Outline:
+    """An area of the texture with straight sides at any angle, in parts of its width and height."""
+
+    corners: tuple[tuple[float, float], ...]
+
+    def cover(self, area: Bools) -> None:
+        """Mark this area, and every pixel that its sides pass through."""
+        height, width = area.shape
+        x, y = np.array(self.corners).T * [[width], [height]]
+        left, right = max(math.floor(x.min()), 0), min(math.ceil(x.max()), width)
+        top, bottom = max(math.floor(y.min()), 0), min(math.ceil(y.max()), height)
+        across, down = np.arange(left, right) + 0.5, np.arange(top, bottom)[:, None] + 0.5
+        inside = np.zeros((bottom - top, right - left), dtype=bool)
+        for x0, y0, x1, y1 in zip(x, y, np.roll(x, -1), np.roll(y, -1), strict=True):
+            if y0 != y1:
+                crossed = (down >= min(y0, y1)) & (down < max(y0, y1))
+                inside ^= crossed & (across < x0 + (down - y0) * (x1 - x0) / (y1 - y0))
+            steps = np.linspace(0, 1, 4 * math.ceil(math.hypot(x1 - x0, y1 - y0)) + 2)
+            columns = np.floor(x0 + (x1 - x0) * steps).astype(int)
+            rows = np.floor(y0 + (y1 - y0) * steps).astype(int)
+            kept = (columns >= 0) & (columns < width) & (rows >= 0) & (rows < height)
+            area[rows[kept], columns[kept]] = True
+        area[top:bottom, left:right] |= inside
+
+
+@dataclass(frozen=True)
 class Altered:
     texture: Bytes
     mesh: Mesh
     changed: Bools
-    """Where the texture differs. All of it, when the shape changed."""
-    boxes: tuple[Box, ...] | None
+    """Where the texture differs. All of it, when the shape changed. For a sham, the places that
+    were worked on."""
+    boxes: tuple[Box | Outline, ...] | None
     """Around the changed words or logo, one for each separate place. None for a change of colour or
     shape, which counts as it is."""
+    letter: Letter | None = None
+    """A capital of the changed words, if words changed."""
+    light: Bools | None = None
+    """Where nothing differs but the faint light that print scatters. It may lie outside the boxes,
+    which are around the print."""
 
 
 class Change(Protocol):
@@ -419,9 +455,10 @@ def _letter(label: Label) -> Letter:
     return Letter(u=line.x / across, top=top / down, bottom=line.baseline / down)
 
 
-def label_texture(label: Label, width: int = TEXTURE_WIDTH) -> Bytes:
-    """The flat label as a picture. The empty corners of a box label take the main colour."""
-    drawn = draw_label(label, width)
+def label_texture(label: Label, width: int = TEXTURE_WIDTH, *, svg: str | None = None) -> Bytes:
+    """The flat label as a picture. The empty corners of a box label take the main colour.
+    ``svg`` replaces the label's own drawing."""
+    drawn = draw_label(label, width, svg=svg)
     flat = Image.new("RGBA", drawn.size, label.main_colour)
     flat.alpha_composite(drawn)
     return np.asarray(flat.convert("RGB"))
@@ -429,12 +466,25 @@ def label_texture(label: Label, width: int = TEXTURE_WIDTH) -> Bytes:
 
 # Scans
 
-
-def _fronts() -> dict[str, float]:
-    found: dict[str, float] = json.loads(
-        (Path(__file__).parent / "fronts.json").read_text(encoding="utf-8")
+TORN = frozenset(
+    (
+        "Brother_Printing_Cartridge_PC501",
+        "Crayola_Washable_Sidewalk_Chalk_16_pack",
+        "Fresca_Peach_Citrus_Sparkling_Flavored_Soda_12_PK",
+        "Samsung_CLTC406S_Toner_Cartridge_Cyan_1pack",
+        "Twinlab_100_Whey_Protein_Fuel_Chocolate",
     )
-    return found
+)
+"""Scans whose texture is cut into pieces right through the print of the front, or bent there."""
+
+
+def scan_front(product_id: str) -> float:
+    """How far a scanned pack must be turned for its front to face the camera, in degrees."""
+    path = Path(__file__).parent / "fronts.json"
+    found: dict[str, float] = json.loads(path.read_text(encoding="utf-8"))
+    if product_id not in found:
+        raise ValueError(f"the front of {product_id} isn't recorded in render/fronts.json")
+    return found[product_id]
 
 
 def read_obj(text: str) -> tuple[Floats, Ints, Floats]:
@@ -457,9 +507,7 @@ def read_obj(text: str) -> tuple[Floats, Ints, Floats]:
 
 
 def _scan(product: Product, folder: Path) -> Scene:
-    front = _fronts().get(product.id)
-    if front is None:
-        raise ValueError(f"the front of {product.id} isn't recorded in render/fronts.json")
+    front = scan_front(product.id)
     model = (folder / "meshes" / "model.obj").read_text(encoding="utf-8")
     vertices, faces, uv = read_obj(model)
     a = math.radians(front)
@@ -468,17 +516,22 @@ def _scan(product: Product, folder: Path) -> Scene:
     )
     low, high = vertices.min(axis=0), vertices.max(axis=0)
     vertices = vertices - [(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, low[2]]
-    mesh = Mesh(vertices, faces, uv, np.zeros(len(faces), dtype=np.int64), (Material("paper"),))
     file = folder / "materials" / "textures" / "texture.png"
     with Image.open(file) as picture:
         texture = np.asarray(picture.convert("RGB"))
-    return Scene(mesh, texture, texture_file=file)
+    torn = product.id in TORN
+    if torn:
+        uv, texture = join_front(
+            vertices, faces, uv, texture, rolled=product.shape in ("bottle", "jar", "can")
+        )
+    mesh = Mesh(vertices, faces, uv, np.zeros(len(faces), dtype=np.int64), (Material("paper"),))
+    return Scene(mesh, texture, texture_file=None if torn else file)
 
 
-def load_scene(product: Product, *, scans: Path = SCANS) -> Scene:
-    """The unchanged pack and its texture."""
+def load_scene(product: Product, *, scans: Path = SCANS, width: int = TEXTURE_WIDTH) -> Scene:
+    """The unchanged pack and its texture. ``width`` is for the label of an invented product."""
     if product.origin == "scanned":
         return _scan(product, scans / product.id)
     label = next(label for label in load_labels() if label.id == product.id)
     build = {"box": _box, "tube": _tube}.get(label.shape, _round)
-    return Scene(build(label), label_texture(label), _letter(label))
+    return Scene(build(label), label_texture(label, width), _letter(label))
