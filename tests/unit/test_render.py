@@ -389,6 +389,15 @@ def test_half_a_label_is_half_visible() -> None:
     assert share.of_reference == pytest.approx(1, abs=0.001)
 
 
+def test_a_change_that_is_all_in_view_is_seen_in_full_and_never_more() -> None:
+    """The sum of the parts that are seen can come out a little above the sum of all parts."""
+    mesh = load_scene(BOX, width=512).mesh
+    camera, numbers = aim(mesh, reference_shot(BOX)), np.random.default_rng(1)
+    for _ in range(8):
+        share = changed_share(mesh, numbers.random((256, 256)) < 0.3, camera)
+        assert 0 < share.whole <= 1 and 1 - 1e-9 < share.of_reference <= 1
+
+
 def test_the_camera_does_not_follow_a_stretch() -> None:
     """The changed picture keeps the camera of the unchanged one, so the pack comes out taller."""
     spot = shot(BOX, scale=0.6)

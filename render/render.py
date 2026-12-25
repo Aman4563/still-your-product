@@ -232,7 +232,8 @@ def changed_share(
     shown, at_size = _seen_patches(points, normals, mesh, reference)
     there = weight * at_size * shown
     part = float(there[visible].sum() / there.sum()) if there.sum() > 0 else 0.0
-    return Share(share, part)
+    # A sum of many small numbers depends a little on which zeros are among them.
+    return Share(min(1.0, share), min(1.0, part))
 
 
 def point_on(mesh: Mesh, u: float, v: float) -> Floats:
